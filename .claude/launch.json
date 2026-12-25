@@ -1,0 +1,52 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "design-system",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4317",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design-system"
+      ],
+      "port": 4317
+    },
+    {
+      "name": "portal",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "portal"
+      ],
+      "port": 4320
+    },
+    {
+      "name": "portal-v1-old",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/private/tmp/claude-501/s/981932055260/scratchpad/portal-v1"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "portal-colors",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "portal-colors"
+      ],
+      "port": 4322
+    }
+  ]
+}

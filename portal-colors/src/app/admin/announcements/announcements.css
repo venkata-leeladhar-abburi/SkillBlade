@@ -1,0 +1,18 @@
+/* Admin announcements: the write form with its feed preview beside it. */
+.an-write{display:grid;gap:24px}
+.an-fields{display:grid;gap:16px;align-content:start;min-width:0}
+.an-when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.an-count{display:flex;justify-content:space-between;gap:12px}
+.an-count .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-prev{display:grid;align-self:start;gap:12px;align-content:start;min-width:0;padding:16px;background:var(--sunk);border:1px solid var(--rule2)}
+.an-prev .post b,.an-prev .post p{overflow-wrap:anywhere}
+.an-prev .ph{color:var(--fg3)}
+.an-row{flex-wrap:wrap}
+.an-row .t{white-space:normal}
+.an-row .who-said{min-width:min(100%,200px)}
+.an-row .do{display:flex;align-items:center;gap:12px}
+#reported{scroll-margin-top:24px}
+@media (min-width:1024px){
+  .an-write{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:1023px){#reported{scroll-margin-top:84px}}

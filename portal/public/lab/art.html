@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skillblade · 3D toy art kit generator</title>
+<style>
+body{margin:0;background:#E9E6DC;font:14px/1.4 system-ui;color:#222;padding:20px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;color:#555}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+figure{margin:0;background:#fff;border-radius:14px;padding:8px;text-align:center}
+figure img{width:100%;aspect-ratio:1;object-fit:contain;background:conic-gradient(#f4f4f4 25%,#fff 0 50%,#f4f4f4 0 75%,#fff 0) 0 0/16px 16px;border-radius:10px}
+figcaption{font-size:12px;color:#555;margin-top:4px}
+button{font:600 14px system-ui;padding:8px 14px;border-radius:10px;border:0;background:#097526;color:#fff;cursor:pointer;margin-bottom:14px}
+</style>
+</head>
+<body>
+<h1>3D toy art kit</h1>
+<p>Rendered in the browser with three.js in brand colours (Blade Green ramp, Royal Gold). Transparent WebP, 640 px. Files go to <code>portal/public/art/</code>. Re-run after changes: open this page on the dev server and press Save (needs the dev-only save route), or right-click an image to save it.</p>
+<button id="save" type="button">Save all to public/art</button> <span id="status"></span>
+<div id="grid"></div>
+<script type="module">
+import * as THREE from "./vendor/three/three.module.js";
+
+const SIZE = 640;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(SIZE, SIZE);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+
+/* ── studio environment: gradient dome + softboxes, baked to PMREM ── */
+function makeEnv() {
+  const env = new THREE.Scene();
+  const domeGeo = new THREE.SphereGeometry(50, 48, 24);
+  const cols = [];
+  const pos = domeGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i) / 50; // -1..1
+    const c = new THREE.Color().lerpColors(new THREE.Color(0x3a3a36), new THREE.Color(0xfff6e6), (y + 1) / 2);
+    cols.push(c.r, c.g, c.b);
+  }
+  domeGeo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
+  env.add(new THREE.Mesh(domeGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  const box = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  box(30, 18, -22, 30, 16, 4.2);   // key, top left
+  box(10, 40, 34, 8, -6, 2.2);    // rim, right
+  box(40, 8, 0, -4, 40, 1.4);     // front fill, low
+  const pm = new THREE.PMREMGenerator(renderer);
+  return pm.fromScene(env, 0.035).texture;
+}
+const ENV = makeEnv();
+
+/* ── materials ── */
+const M = {
+  green: () => new THREE.MeshPhysicalMaterial({ color: 0x24a843, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12 }),
+  greenBright: () => new THREE.MeshPhysicalMaterial({ color: 0x4cc468, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, emissive: 0x0b3a16, emissiveIntensity: 0.25 }),
+  greenDeep: () => new THREE.MeshPhysicalMaterial({ color: 0x0b6b27, roughness: 0.34, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.15 }),
+  gold: () => new THREE.MeshPhysicalMaterial({ color: 0xf2bd3c, roughness: 0.24, metalness: 0.38, clearcoat: 1, clearcoatRoughness: 0.08 }),
+  toyGold: () => new THREE.MeshPhysicalMaterial({ color: 0xf6c53f, roughness: 0.3, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.1 }),
+  ember: () => new THREE.MeshPhysicalMaterial({ color: 0xe2542c, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1 }),
+  steel: () => new THREE.MeshPhysicalMaterial({ color: 0xc9cfcb, roughness: 0.22, metalness: 0.9, clearcoat: 0.4 }),
+  cream: () => new THREE.MeshPhysicalMaterial({ color: 0xefeadc, roughness: 0.5, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+  stone: () => new THREE.MeshPhysicalMaterial({ color: 0xd9d4c4, roughness: 0.55, metalness: 0, clearcoat: 0.3 }),
+  night: () => new THREE.MeshPhysicalMaterial({ color: 0x1b261f, roughness: 0.4, metalness: 0.1, clearcoat: 0.8 }),
+  ink: () => new THREE.MeshPhysicalMaterial({ color: 0x0e1511, roughness: 0.4, metalness: 0 }),
+  white: () => new THREE.MeshPhysicalMaterial({ color: 0xfffdf6, roughness: 0.3, clearcoat: 1 }),
+};
+
+/* ── geometry helpers ── */
+function roundedRect(w, h, r) {
+  const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+/** Rounded box: footprint w × d, height h, corner r, bevel b. Sits on y = 0. */
+function rbox(w, h, d, r = 0.2, b = 0.08, mat) {
+  const g = new THREE.ExtrudeGeometry(roundedRect(w - 2 * b, d - 2 * b, Math.max(0.01, r - b)), { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 16 });
+  g.rotateX(-Math.PI / 2); g.translate(0, b, 0);
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
+/* tiny SVG path parser (M L H V C S Q Z, abs + rel) → THREE.ShapePath, y flipped */
+function svgShapes(d) {
+  const tok = d.match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/g); let i = 0, cmd = "", x = 0, y = 0, sx = 0, sy = 0, cx = 0, cy = 0;
+  const p = new THREE.ShapePath(); const n = () => parseFloat(tok[i++]);
+  while (i < tok.length) {
+    if (/[a-zA-Z]/.test(tok[i])) cmd = tok[i++];
+    const rel = cmd === cmd.toLowerCase(); const C = cmd.toUpperCase();
+    if (C === "Z") { p.currentPath && p.currentPath.closePath && p.currentPath.closePath(); x = sx; y = sy; continue; }
+    if (C === "M") { let nx = n(), ny = n(); if (rel) { nx += x; ny += y; } p.moveTo(nx, -ny); x = sx = nx; y = sy = ny; cmd = rel ? "l" : "L"; continue; }
+    if (C === "L") { let nx = n(), ny = n(); if (rel) { nx += x; ny += y; } p.lineTo(nx, -ny); x = nx; y = ny; continue; }
+    if (C === "H") { let nx = n(); if (rel) nx += x; p.lineTo(nx, -y); x = nx; continue; }
+    if (C === "V") { let ny = n(); if (rel) ny += y; p.lineTo(x, -ny); y = ny; continue; }
+    if (C === "C") { let a = [n(), n(), n(), n(), n(), n()]; if (rel) a = a.map((v, k) => v + (k % 2 ? y : x)); p.bezierCurveTo(a[0], -a[1], a[2], -a[3], a[4], -a[5]); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+    if (C === "S") { let a = [n(), n(), n(), n()]; if (rel) a = a.map((v, k) => v + (k % 2 ? y : x)); const c1x = 2 * x - cx, c1y = 2 * y - cy; p.bezierCurveTo(c1x, -c1y, a[0], -a[1], a[2], -a[3]); cx = a[0]; cy = a[1]; x = a[2]; y = a[3]; continue; }
+    if (C === "Q") { let a = [n(), n(), n(), n()]; if (rel) a = a.map((v, k) => v + (k % 2 ? y : x)); p.quadraticCurveTo(a[0], -a[1], a[2], -a[3]); x = a[2]; y = a[3]; continue; }
+    i++;
+  }
+  return p.toShapes(false);
+}
+function extrude(d, mat, depth = 2.6, bevel = 0.55) {
+  const g = new THREE.ExtrudeGeometry(svgShapes(d), { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.7, bevelSegments: 6, curveSegments: 28 });
+  g.center(); const m = new THREE.Mesh(g, mat); m.castShadow = true; return m;
+}
+
+/* ── objects (each returns a Group standing on y = 0) ── */
+const OBJ = {};
+const tile = (top, side) => () => {
+  const g = new THREE.Group();
+  const base = rbox(2.2, 0.62, 2.2, 0.34, 0.12, side()); g.add(base);
+  const cap = rbox(2.0, 0.16, 2.0, 0.28, 0.06, top()); cap.position.y = 0.58; g.add(cap);
+  return g;
+};
+OBJ["tile-done"] = tile(M.green, M.greenDeep);
+OBJ["tile-next"] = tile(M.greenBright, M.green);
+OBJ["tile-gold"] = tile(M.toyGold, () => new THREE.MeshPhysicalMaterial({ color: 0xc98a1c, roughness: 0.32, clearcoat: 1 }));
+OBJ["tile-locked"] = tile(M.cream, M.stone);
+OBJ["tile-night"] = tile(M.night, () => new THREE.MeshPhysicalMaterial({ color: 0x111813, roughness: 0.45, clearcoat: 0.6 }));
+
+OBJ.chest = () => {
+  const g = new THREE.Group(); const W = 2.4, H = 1.25, D = 1.6;
+  g.add(rbox(W, H, D, 0.18, 0.08, M.green()));
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(D / 2, D / 2, W - 0.04, 48, 1, false, 0, Math.PI), M.greenBright());
+  lid.rotation.set(0, 0, Math.PI / 2); lid.position.y = H - 0.02; lid.castShadow = true; g.add(lid);
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(D / 2, 48, 0, Math.PI), M.greenBright());
+  for (const s of [-1, 1]) { const c = cap.clone(); c.rotation.set(0, s * Math.PI / 2, Math.PI / 2); c.position.set(s * (W / 2 - 0.02), H - 0.02, 0); g.add(c); }
+  for (const x of [-W / 2 + 0.3, W / 2 - 0.3]) {
+    const band = rbox(0.28, H + 0.02, D + 0.08, 0.06, 0.03, M.gold()); band.position.x = x; g.add(band);
+    const over = new THREE.Mesh(new THREE.CylinderGeometry(D / 2 + 0.05, D / 2 + 0.05, 0.28, 48, 1, false, 0, Math.PI), M.gold());
+    over.rotation.set(0, 0, Math.PI / 2); over.position.set(x, H - 0.02, 0); over.castShadow = true; g.add(over);
+  }
+  const plate = rbox(0.6, 0.66, 0.18, 0.1, 0.05, M.gold()); plate.position.set(0, H - 0.4, D / 2 + 0.02); g.add(plate);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 16), M.ink()); hole.rotation.x = Math.PI / 2; hole.position.set(0, H - 0.1, D / 2 + 0.12); g.add(hole);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), M.toyGold()); gem.position.set(0, H + D / 2 + 0.12, 0); gem.scale.set(1, 1.3, 1); g.add(gem);
+  return g;
+};
+OBJ.gift = () => {
+  const g = new THREE.Group(); const S = 1.8;
+  g.add(rbox(S, S * 0.9, S, 0.2, 0.08, M.green()));
+  const lid = rbox(S + 0.16, 0.34, S + 0.16, 0.2, 0.08, M.greenBright()); lid.position.y = S * 0.9 - 0.06; g.add(lid);
+  const r1 = rbox(0.34, S * 0.9 + 0.32, S + 0.2, 0.05, 0.03, M.toyGold()); r1.position.y = -0.01; g.add(r1);
+  const r2 = rbox(S + 0.2, S * 0.9 + 0.32, 0.34, 0.05, 0.03, M.toyGold()); r2.position.y = -0.01; g.add(r2);
+  const top = S * 0.9 + 0.32;
+  for (const s of [-1, 1]) { const loop = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.13, 16, 40), M.toyGold()); loop.position.set(s * 0.34, top + 0.26, 0); loop.rotation.set(0, s * 0.5, s * 0.7); loop.scale.set(1, 0.75, 1); loop.castShadow = true; g.add(loop); }
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), M.toyGold()); knot.position.y = top + 0.12; g.add(knot);
+  return g;
+};
+OBJ.mystery = () => {
+  const g = new THREE.Group(); const S = 1.9;
+  g.add(rbox(S, S, S, 0.32, 0.14, M.toyGold()));
+  const q = extrude("M8.6 8.4c0-2.3 1.6-3.9 3.6-3.9 2.1 0 3.6 1.4 3.6 3.3 0 1.6-.9 2.5-2.1 3.3-1 .7-1.4 1.2-1.4 2.2v.6h-2.3v-.9c0-1.6.6-2.6 1.9-3.4 1-.7 1.5-1.1 1.5-1.9 0-.9-.6-1.5-1.3-1.5-.9 0-1.4.7-1.4 1.9ZM10.7 15.6h2.6v2.6h-2.6Z", M.white(), 1.0, 0.3);
+  q.scale.setScalar(0.12); q.position.set(0, S / 2 + 0.06, S / 2 + 0.06); g.add(q);
+  const q2 = q.clone(); q2.rotation.y = Math.PI / 2; q2.position.set(S / 2 + 0.02, S / 2 + 0.06, 0); g.add(q2);
+  const glow = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), M.greenBright()); glow.position.set(0, S + 0.28, 0); glow.scale.set(1, 1.4, 1); g.add(glow);
+  return g;
+};
+OBJ.trophy = () => {
+  const g = new THREE.Group();
+  const base = rbox(1.5, 0.42, 1.5, 0.18, 0.06, M.greenDeep()); g.add(base);
+  const plinth = rbox(1.05, 0.24, 1.05, 0.12, 0.05, M.gold()); plinth.position.y = 0.4; g.add(plinth);
+  const prof = [[0, 0], [0.18, 0], [0.16, 0.1], [0.12, 0.5], [0.16, 0.62], [0.5, 0.8], [0.72, 1.15], [0.82, 1.6], [0.84, 1.95], [0.78, 1.98], [0.7, 1.7], [0.58, 1.3], [0.3, 1.02], [0, 0.98]].map(([x, y]) => new THREE.Vector2(x, y));
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), M.gold()); cup.position.y = 0.62; cup.castShadow = true; g.add(cup);
+  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.075, 14, 40), M.gold()); h.position.set(s * 0.84, 2.05, 0); h.scale.set(0.9, 1.1, 1); h.castShadow = true; g.add(h); }
+  const star = extrude("M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z", M.greenBright(), 1.2, 0.35); star.scale.setScalar(0.034); star.position.set(0, 2.05, 0.62); g.add(star);
+  return g;
+};
+OBJ.flame = () => {
+  const g = new THREE.Group();
+  const outer = extrude("M12 22c-4.6 0-7.6-3.1-7.6-7.2 0-3.6 2.4-5.8 4-8.2.4 2 1.2 3.2 2.5 4 .1-3.8 1.9-6.8 4.7-9 .2 4 4 6.8 4 13 0 4.3-3.2 7.4-7.6 7.4Z", M.ember(), 3.2, 0.9);
+  const inner = extrude("M12 19.6c-1.9 0-3.2-1.3-3.2-3 0-2 1.6-3.2 2.8-5 .6 1.8 3.6 2.8 3.6 5 0 1.7-1.3 3-3.2 3Z", M.toyGold(), 3.2, 0.7);
+  outer.scale.setScalar(0.12); inner.scale.setScalar(0.12); inner.position.set(0.0, -0.62, 0.32);
+  const w = new THREE.Group(); w.add(outer, inner); w.position.y = 1.25; g.add(w); return g;
+};
+OBJ.shield = () => {
+  const g = new THREE.Group();
+  const rim = extrude("M12 1.8 20.5 4.6V12l-3.7 6.6-4.8 3.6-4.8-3.6L3.5 12V4.6Z", M.steel(), 2.4, 0.6);
+  const face = extrude("M12 4.4 18 6.4v5.3l-3 5.4-3 2.4-3-2.4-3-5.4V6.4Z", M.green(), 2.4, 0.5);
+  const mark = extrude("M12 7.2l3.2 1.1v3.1L13.7 14 12 15.4 10.3 14l-1.5-2.6V8.3Z", M.toyGold(), 1.6, 0.4);
+  for (const m of [rim, face, mark]) m.scale.setScalar(0.12);
+  face.position.z = 0.16; mark.position.z = 0.3;
+  const w = new THREE.Group(); w.add(rim, face, mark); w.position.y = 1.3; g.add(w); return g;
+};
+OBJ.bolt = () => { const g = new THREE.Group(); const b = extrude("M14.6 1.4 4.6 13.6h6l-1.8 9 10.6-13h-6.2Z", M.toyGold(), 3.2, 0.8); b.scale.setScalar(0.12); b.position.y = 1.4; g.add(b); return g; };
+OBJ.crown = () => {
+  const g = new THREE.Group(); const c = extrude("M2.8 6.8 7.4 11 12 3.4l4.6 7.6 4.6-4.2-1.8 10.1H4.6Z", M.gold(), 3.4, 0.7); c.scale.setScalar(0.12); c.position.y = 1.1; g.add(c);
+  for (const [x, y] of [[-1.1, 1.55], [0, 2.0], [1.1, 1.55]]) { const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.15), M.greenBright()); gem.position.set(x, y, 0.32); g.add(gem); }
+  const band = rbox(1.9, 0.26, 0.5, 0.08, 0.04, M.greenDeep()); band.position.set(0, 0.28, 0.02); g.add(band);
+  return g;
+};
+OBJ.xp = () => {
+  const g = new THREE.Group(); const mats = [M.greenBright(), M.green(), M.greenDeep()];
+  ["M3 6.6 12 2l9 4.6v3.2L12 5.2 3 9.8Z", "M3 12.6 12 8l9 4.6v3.2l-9-4.6-9 4.6Z", "M3 18.6l9-4.6 9 4.6v3.2l-9-4.6-9 4.6Z"].forEach((d, k) => { const m = extrude(d, mats[k], 3, 0.6); m.scale.setScalar(0.12); m.position.y = 2.0 - k * 0.72; g.add(m); });
+  return g;
+};
+OBJ.zp = () => {
+  const g = new THREE.Group();
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.36, 64), M.gold()); coin.rotation.x = Math.PI / 2; coin.position.y = 1.25; coin.castShadow = true; g.add(coin);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.12, 16, 64), M.gold()); rim.position.y = 1.25; g.add(rim);
+  const dia = extrude("M12 1.5 22.5 12 12 22.5 1.5 12ZM8 7.6v2.2h5.1L8 14.2v2.2h8v-2.2h-5.1L16 9.8V7.6Z", M.greenDeep(), 1.0, 0.25); dia.scale.setScalar(0.075); dia.position.set(0, 1.25, 0.24); g.add(dia);
+  return g;
+};
+OBJ.blades = () => {
+  const g = new THREE.Group();
+  const bladeShape = "M12 0 13.3 2.2V15H10.7V2.2Z";
+  for (const s of [-1, 1]) {
+    const sw = new THREE.Group();
+    const blade = extrude(bladeShape, M.steel(), 0.9, 0.25); blade.scale.set(0.16, 0.16, 0.16); blade.position.y = 1.2; sw.add(blade);
+    const guard = rbox(1.0, 0.16, 0.26, 0.07, 0.04, M.gold()); guard.rotation.x = Math.PI / 2; guard.position.set(0, 0.0, 0); sw.add(guard);
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.6, 20), M.greenDeep()); grip.position.y = -0.32; grip.castShadow = true; sw.add(grip);
+    const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), M.gold()); pommel.position.y = -0.68; sw.add(pommel);
+    sw.rotation.z = s * 0.72; sw.position.set(0, 1.25, s * 0.14); g.add(sw);
+  }
+  return g;
+};
+const STAR = "M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z";
+OBJ.star = () => { const g = new THREE.Group(); const st = extrude(STAR, M.toyGold(), 3.2, 0.9); st.scale.setScalar(0.12); st.position.y = 1.2; g.add(st); return g; };
+OBJ["star-empty"] = () => { const g = new THREE.Group(); const st = extrude(STAR, M.stone(), 3.2, 0.9); st.scale.setScalar(0.12); st.position.y = 1.2; g.add(st); return g; };
+OBJ.lock = () => {
+  const g = new THREE.Group();
+  const body = rbox(1.5, 1.2, 0.7, 0.22, 0.1, M.toyGold()); g.add(body);
+  const sh = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.13, 18, 40, Math.PI), M.steel()); sh.position.set(0, 1.18, 0); sh.castShadow = true; g.add(sh);
+  for (const s of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.3, 18), M.steel()); leg.position.set(s * 0.48, 1.12, 0); g.add(leg); }
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 18), M.ink()); hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.68, 0.36); g.add(hole);
+  return g;
+};
+OBJ.banner = () => {
+  const g = new THREE.Group();
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.0, 20), M.gold()); pole.position.set(-0.95, 1.5, 0); pole.castShadow = true; g.add(pole);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), M.gold()); knob.position.set(-0.95, 3.05, 0); g.add(knob);
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 16), M.gold()); bar.rotation.z = Math.PI / 2; bar.position.set(0, 2.75, 0); g.add(bar);
+  const flag = extrude("M3 2h18v15l-9 5-9-5Z", M.green(), 0.7, 0.25); flag.scale.set(0.088, 0.088, 0.088); flag.position.set(0, 1.75, 0); g.add(flag);
+  const mark = extrude("M12 6 15.5 9.5 12 13 8.5 9.5Z", M.toyGold(), 0.8, 0.2); mark.scale.setScalar(0.09); mark.position.set(0, 1.9, 0.09); g.add(mark);
+  return g;
+};
+OBJ.podium = () => {
+  const g = new THREE.Group();
+  const steps = [[0, 1.5, M.toyGold()], [-1.25, 1.0, M.steel()], [1.25, 0.7, M.ember()]];
+  for (const [x, h, top] of steps) { const b = rbox(1.2, h, 1.2, 0.16, 0.06, M.green()); b.position.x = x; g.add(b); const c = rbox(1.14, 0.14, 1.14, 0.14, 0.05, top); c.position.set(x, h - 0.04, 0); g.add(c); }
+  return g;
+};
+OBJ.code = () => {
+  const g = new THREE.Group();
+  const l = extrude("M8.4 6 2.4 12l6 6 1.6-1.6L5.6 12 10 7.6Z", M.greenBright(), 3, 0.6);
+  const r = extrude("M15.6 6l6 6-6 6-1.6-1.6 4.4-4.4L14 7.6Z", M.greenBright(), 3, 0.6);
+  const sl = extrude("M13.4 4h2.3L10.6 20H8.3Z", M.toyGold(), 3, 0.6);
+  for (const m of [l, r, sl]) m.scale.setScalar(0.12);
+  l.position.x = -0.6; r.position.x = 0.6;
+  const w = new THREE.Group(); w.add(l, r, sl); w.position.y = 1.1; g.add(w); return g;
+};
+OBJ.pen = () => {
+  const g = new THREE.Group();
+  const nib = extrude("M12 1.5 18.5 10 15.6 20H8.4L5.5 10Z", M.toyGold(), 2.6, 0.6);
+  nib.scale.setScalar(0.12); nib.position.y = 1.35; g.add(nib);
+  const slit = rbox(0.1, 0.9, 0.1, 0.02, 0.01, M.ink()); slit.rotation.x = Math.PI / 2; slit.position.set(0, 1.62, 0.34); g.add(slit);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), M.greenDeep()); dot.position.set(0, 1.22, 0.33); dot.scale.set(1, 1, 0.5); g.add(dot);
+  return g;
+};
+OBJ.timer = () => {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.46, 64), M.green()); body.rotation.x = Math.PI / 2; body.position.y = 1.2; body.castShadow = true; g.add(body);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.13, 16, 64), M.gold()); ring.position.y = 1.2; g.add(ring);
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 0.1, 64), M.cream()); face.rotation.x = Math.PI / 2; face.position.set(0, 1.2, 0.22); g.add(face);
+  const hand = rbox(0.1, 0.06, 0.62, 0.02, 0.01, M.ink()); hand.rotation.x = Math.PI / 2; hand.position.set(0, 1.2, 0.3); hand.geometry.translate(0, 0, -0.26); hand.rotation.z = -0.7; g.add(hand);
+  const knob = rbox(0.34, 0.3, 0.34, 0.08, 0.04, M.gold()); knob.position.set(0, 2.3, 0); g.add(knob);
+  const pip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), M.ember()); pip.position.set(0, 1.2, 0.32); g.add(pip);
+  return g;
+};
+OBJ.medal = () => {
+  const g = new THREE.Group();
+  for (const s of [-1, 1]) { const r = rbox(0.5, 0.08, 1.4, 0.04, 0.02, s < 0 ? M.green() : M.greenDeep()); r.rotation.set(Math.PI / 2, 0, s * 0.32); r.position.set(s * 0.26, 2.1, -0.1); g.add(r); }
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.24, 64), M.gold()); disc.rotation.x = Math.PI / 2; disc.position.y = 1.05; disc.castShadow = true; g.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.1, 14, 64), M.gold()); rim.position.y = 1.05; g.add(rim);
+  const star = extrude("M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z", M.greenBright(), 1.0, 0.3); star.scale.setScalar(0.06); star.position.set(0, 1.05, 0.18); g.add(star);
+  return g;
+};
+OBJ.target = () => {
+  const g = new THREE.Group(); const rings = [[1.1, M.white()], [0.86, M.green()], [0.62, M.white()], [0.38, M.greenBright()], [0.16, M.toyGold()]];
+  rings.forEach(([r, m], k) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3 + k * 0.05, 64), m); c.rotation.x = Math.PI / 2; c.position.set(0, 1.2, k * 0.04); c.castShadow = true; g.add(c); });
+  return g;
+};
+
+OBJ.pencil = () => {
+  const g = new THREE.Group(); const w = new THREE.Group(); const R = 0.46;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 1.9, 6), M.toyGold()); body.castShadow = true; w.add(body);
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.006, R + 0.006, 1.9, 6, 1, true, 0, Math.PI / 3), M.greenBright()); w.add(stripe);
+  const wood = new THREE.Mesh(new THREE.ConeGeometry(R, 0.95, 6), M.cream()); wood.position.y = -1.42; wood.rotation.x = Math.PI; w.add(wood);
+  const lead = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.34, 18), M.ink()); lead.position.y = -1.73; lead.rotation.x = Math.PI; w.add(lead);
+  const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.03, R + 0.03, 0.42, 28), M.steel()); ferrule.position.y = 1.15; w.add(ferrule);
+  for (const y of [1.02, 1.28]) { const r = new THREE.Mesh(new THREE.TorusGeometry(R + 0.035, 0.035, 8, 28), M.steel()); r.rotation.x = Math.PI / 2; r.position.y = y; w.add(r); }
+  const eraser = new THREE.Mesh(new THREE.CapsuleGeometry(R, 0.18, 8, 24), M.green()); eraser.position.y = 1.55; w.add(eraser);
+  w.rotation.z = -0.75; w.rotation.x = 0.3; w.position.y = 1.3; g.add(w); return g;
+};
+OBJ.screen = () => {
+  const g = new THREE.Group(); const w = new THREE.Group();
+  const body = rbox(1.5, 0.22, 2.7, 0.24, 0.08, M.night()); w.add(body);
+  const glass = rbox(1.32, 0.04, 2.5, 0.18, 0.015, M.white()); glass.position.y = 0.2; w.add(glass);
+  const block = (x, z, bw, bd, mat, h = 0.06) => { const b = rbox(bw, h, bd, 0.06, 0.02, mat); b.position.set(x, 0.24, z); w.add(b); };
+  block(0, -0.82, 1.1, 0.5, M.greenBright(), 0.1);
+  block(-0.28, -0.3, 0.54, 0.08, M.ink(), 0.05); block(0.1, -0.16, 0.9, 0.06, M.stone(), 0.04);
+  block(-0.3, 0.2, 0.5, 0.5, M.toyGold(), 0.12); block(0.3, 0.2, 0.5, 0.5, M.green(), 0.12);
+  block(0, 0.82, 1.0, 0.24, M.green(), 0.1);
+  const notch = rbox(0.4, 0.05, 0.08, 0.04, 0.01, M.night()); notch.position.set(0, 0.24, -1.15); w.add(notch);
+  w.rotation.x = Math.PI / 2 - 0.25; w.rotation.y = -0.5; w.position.y = 1.4; g.add(w); return g;
+};
+
+/* ── render each object ── */
+function shoot(name) {
+  const scene = new THREE.Scene(); scene.environment = ENV;
+  const obj = OBJ[name](); scene.add(obj);
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 9, 6); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -5; key.shadow.camera.right = 5; key.shadow.camera.top = 5; key.shadow.camera.bottom = -5; key.shadow.radius = 6; key.shadow.bias = -0.0004;
+  scene.add(key, new THREE.HemisphereLight(0xfff8ec, 0x5a5a50, 0.5));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.18 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+  const tileLike0 = name.startsWith("tile"); if (tileLike0) scene.add(floor);
+  const box = new THREE.Box3().setFromObject(obj); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3());
+  const tileLike = name.startsWith("tile");
+  const cam = new THREE.PerspectiveCamera(tileLike ? 20 : 26, 1, 0.1, 200);
+  const dir = tileLike ? new THREE.Vector3(1, 1.05, 1).normalize() : new THREE.Vector3(0.62, 0.55, 1).normalize();
+  const radius = Math.max(sz.x, sz.y, sz.z) * 0.62;
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * (tileLike ? 1.16 : 1.2);
+  cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c);
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/webp", 0.92);
+}
+
+const out = {};
+const grid = document.getElementById("grid");
+for (const name of Object.keys(OBJ)) {
+  const url = shoot(name); out[name] = url;
+  const f = document.createElement("figure"); f.innerHTML = `<img alt="${name}" src="${url}"><figcaption>${name}.webp</figcaption>`; grid.append(f);
+}
+window.__art = out;
+document.getElementById("save").onclick = async () => {
+  const st = document.getElementById("status"); let ok = 0;
+  for (const [name, data] of Object.entries(out)) { const r = await fetch("/api/lab-save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: name + ".webp", data }) }); if (r.ok) ok++; }
+  st.textContent = `${ok} of ${Object.keys(out).length} saved`;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Your matches: result cards on the same four columns as Match formats. One bright picture for every card; match.py prints where the numbers stand. */
+.am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.am-card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card-solid);color:var(--fg);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.am-pic{position:relative;aspect-ratio:4/3;overflow:hidden;container-type:inline-size;background:var(--color-stone)}
+.am-hall{display:block;width:100%;height:100%;object-fit:cover}
+.am-num{--h:37cqw;position:absolute;left:22%;bottom:13cqw;display:flex;transform:translateX(-50%)}
+.am-num.rival{left:78%}
+.am-num.long{--h:26cqw}
+.am-num i{position:relative;width:calc(var(--h) * .674);height:var(--h);margin-inline:calc(var(--h) * -.088);background:url(/arena/digits-you.webp) calc(var(--d) / 9 * 100%) 0/1000% 100%}
+.am-num.rival i{background-image:url(/arena/digits-rival.webp)}
+.am-num [data-d="1"]{margin-inline:calc(var(--h) * -.13)}
+.am-num::before{content:"";position:absolute;left:3%;right:3%;bottom:-3%;height:9%;border-radius:50%;background:rgba(28,19,3,.5);filter:blur(1.3cqw)}
+.am-crown{position:absolute;z-index:1;left:50%;bottom:calc(100% - 1.6cqw);width:24cqw;height:auto;transform:translateX(-50%);filter:drop-shadow(0 1cqw .8cqw rgba(28,19,3,.35))}
+/* the crown lands on the winner when the card comes into view */
+.am-card[data-seen="wait"] .am-crown{translate:0 -16cqw;opacity:0}
+.am-card[data-seen="go"] .am-crown{animation:am-crown .75s cubic-bezier(.3,1.45,.5,1) .15s backwards}
+.am-card[data-seen="go"] .am-num:has(.am-crown){animation:am-take .3s ease-out .48s}
+@keyframes am-crown{0%{translate:0 -22cqw;rotate:-14deg;opacity:0}35%{opacity:1}100%{translate:0 0;rotate:0deg}}
+@keyframes am-take{40%{translate:0 .9cqw}}
+
+.am-who{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.am-who b{display:grid;place-items:center;min-height:42px;padding:2px 6px 0;font:800 24px/1 var(--font-display);text-transform:uppercase;white-space:nowrap}
+.am-who b:first-child{color:var(--green-ink)}
+.am-who b+b{border-left:1px solid var(--rule)}
+.am-in{display:flex;flex-direction:column;flex:1;padding:18px 20px 12px}
+.am-res{font:600 17px/1 var(--font-label);color:var(--fg2);white-space:nowrap}
+.am-res b{margin-right:3px;font:800 clamp(30px,3.3cqw,40px)/.9 var(--font-display);text-transform:uppercase;color:var(--fg)}
+.won .am-res b{color:var(--green-ink)}
+.am-card h3{margin:9px 0 14px;font:500 15.5px/1.4 var(--font-body,inherit);text-wrap:pretty}
+.am-meta{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid var(--rule);font:600 15px/1.2 var(--font-label);color:var(--fg2)}
+.am-meta b{font-weight:700;color:var(--fg)}
+.won .am-meta b{color:var(--green-ink)}
+.am-link{display:inline-flex;align-items:center;align-self:flex-start;gap:8px;min-height:44px;font:700 15px/1 var(--font-label);color:var(--fg);text-decoration:underline;text-decoration-color:var(--green-ink);text-decoration-thickness:2px;text-underline-offset:5px}
+.am-link::after{content:"";position:absolute;inset:0}
+.am-link:focus-visible{outline:0}.am-link:focus-visible::after{box-shadow:inset 0 0 0 3px var(--focus)}
+.am-link .ic{transition:transform var(--t-fast) var(--ease)}.am-card:hover .am-link .ic{transform:translateX(4px)}
+@container (max-width:959px){.am{grid-auto-columns:clamp(258px,40cqw,320px);gap:14px}.am-res b{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.am-card[data-seen] :is(.am-crown,.am-num){animation:none!important;translate:none;opacity:1}}

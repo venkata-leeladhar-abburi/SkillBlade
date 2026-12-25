@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">
+<!-- The sample project: Menu item card. The same card is live on the result page (MenuCard.tsx + result.css .mc-*). -->
+<style>
+@font-face{font-family:Saira;src:url(../../../../portal/public/fonts/saira-semi-condensed-600-latin.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#F4EEE2;color:#24170F;font-family:"Avenir Next",Avenir,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;container-type:size}
+header{display:flex;align-items:center;justify-content:space-between;padding:60px 24px 16px;font:400 27px/1 "Bodoni 72",Didot,serif}header i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0B3A1A;color:#F4EEE2;font:600 16px/1 "Avenir Next"}
+.card{margin:0 16px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px #3a24121f}
+.ph{position:relative;height:52cqh;background:url(img/coffee.webp) 40% 50%/cover}
+.veg{position:absolute;left:18px;top:18px;width:36px;height:36px;border:3.5px solid #1f8a3f;display:grid;place-items:center}.veg::after{content:"";width:16px;height:16px;border-radius:50%;background:#1f8a3f}
+.in{padding:22px 22px 24px}h1{font:400 40px/1 "Bodoni 72",Didot,serif;letter-spacing:-.01em}p{font-size:19px;line-height:1.36;color:#5A4638;margin:10px 0 20px}
+.row{display:flex;align-items:center;justify-content:space-between}.row b{font:600 31px/1 "Avenir Next"}
+.add{display:flex;align-items:center;gap:0;background:#0B5A24;color:#fff;border-radius:99px;height:60px;font-weight:600;font-size:23px}.add span{width:58px;text-align:center}.add em{font-style:normal;min-width:22px;text-align:center}
+.next{display:none}
+@container (min-width:700px){header{padding:34px 48px 24px;font-size:36px}header i{width:52px;height:52px;font-size:19px}.card{margin:0 40px;display:grid;grid-template-columns:1.12fr 1fr}.ph{height:72cqh;background-size:cover;background-position:46% 50%}.in{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}h1{font-size:80px;line-height:.92}p{font-size:31px;line-height:1.32;margin:22px 0 38px}.row b{font-size:54px}.add{height:84px;font-size:34px}.add span{width:78px}.veg{width:58px;height:58px;left:28px;top:28px;border-width:5.5px}.veg::after{width:25px;height:25px}}
+</style>
+<header>Brew &amp; Bloom<i>2</i></header>
+<div class=card><div class=ph><div class=veg></div></div><div class=in><h1>Filter coffee</h1><p>Strong decoction, hot milk, poured high for the froth.</p><div class=row><b>₹60</b><div class=add><span>−</span><em>2</em><span>+</span></div></div></div></div>

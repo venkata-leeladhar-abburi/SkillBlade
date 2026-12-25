@@ -1,0 +1,8 @@
+/* Depth and light for pictures. Live.tsx sets --px, --py (-1 to 1) and --gx, --gy (where the light falls) on the element it sits in. */
+.lv-flecks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* a picture window: put `lv` on the box around the image */
+.lv{position:relative;overflow:hidden}
+.lv>img{scale:1.07;translate:calc(var(--px,0)*-1.9%) calc(var(--py,0)*-1.9%)}
+.lv::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;mix-blend-mode:soft-light;background:radial-gradient(34% 46% at var(--gx,50%) var(--gy,40%),#fff,transparent)}
+[data-glow] .lv::after,.lv[data-glow]::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.lv>img{scale:none;translate:none}.lv::after{display:none}}

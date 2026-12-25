@@ -1,0 +1,131 @@
+/* Missions. Hero and card frames come from the quest-board styles in globals.css (.q-*); this file adds the pictures and layout.
+   Colours carry a hex fallback so this file works in portal/ and, tokenised, in portal-colors/. */
+.msn-art{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden}
+img.msn-art,.msn-art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── Current mission beside the next rank ── */
+.q-top.msn-hero{grid-template-columns:minmax(0,1fr) 350px;gap:18px;margin-bottom:42px}
+.q-top.msn-hero[data-solo]{grid-template-columns:minmax(0,1fr)}
+.msn-hero .q-now{min-height:440px}
+.msn-hero .q-now::after{background:linear-gradient(90deg,color-mix(in srgb,var(--k-020e07,#020e07) 88%,transparent),color-mix(in srgb,var(--k-020e07,#020e07) 58%,transparent) 32%,transparent 58%)}
+.msn-hero .msn-art img{object-position:100% 60%}
+.msn-hero .q-now-in{gap:15px;padding:34px}
+.msn-hero .q-meta{font-size:14px;letter-spacing:.05em}.msn-hero .q-meta .mr .nm{font-size:14px;letter-spacing:.05em}
+.msn-hero .q-steps{width:min(100%,370px)}.msn-hero .q-steps li{font-size:13.5px;letter-spacing:.05em}
+/* next rank: a paper card beside the hero, one slim row under it on smaller screens */
+.mnx{display:grid;justify-items:center;align-content:space-between;gap:16px;padding:28px 24px 24px;text-align:center;color:var(--fg);background:var(--card-solid);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.mnx-prize{width:168px;height:168px;filter:drop-shadow(0 12px 14px color-mix(in srgb,var(--k-08140c,#08140c) 30%,transparent))}
+.mnx .k{font:700 14px/1 var(--font-label);color:var(--green-ink)}
+.mnx h2{margin-top:9px;font:800 28px/1 var(--font-blade);text-transform:uppercase}
+.mnx .need{margin-top:10px;font:600 15px/1.35 var(--font-label);color:var(--fg2)}
+.mnx-run{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;gap:4px;width:100%}
+.mnx-run>span{display:grid;justify-items:center;gap:7px}
+.mnx-run img{width:34px;height:34px;filter:grayscale(1) opacity(.55)}.mnx-run .on img{filter:none}
+.mnx-run i{width:100%;height:10px;background:color-mix(in srgb,var(--fg) 14%,transparent)}.mnx-run .on i{background:var(--color-g500)}
+[data-theme="dark"] .mnx-run .on i{background:var(--color-g300)}
+.mnx-run small{font:700 13px/1 var(--font-label);color:var(--fg2)}.mnx-run .on small{color:var(--fg)}
+.msn-hero[data-solo] .mnx{grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:28px;text-align:left}
+
+/* ── Filters: tier first, because it decides how much time a mission needs ── */
+.msn-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.msn-top>p{margin-right:auto;font:600 15px/1 var(--font-label);color:var(--fg2)}
+.msn-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
+.msn-tiers{display:flex;border:1px solid var(--hair);background:var(--sunk)}
+.msn-tiers button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;min-height:58px;padding:0 20px 0 14px;color:var(--fg);transition:background var(--t-fast),color var(--t-fast)}
+.msn-tiers button:first-child{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding-left:20px}
+.msn-tiers button>span:last-child{display:grid;gap:5px}
+.msn-tiers b{font:700 16px/1 var(--font-label)}
+.msn-tiers small{font:500 13.5px/1 var(--font-label);color:var(--fg2)}
+.msn-tiers button+button{border-left:1px solid var(--rule)}
+.msn-tiers button:hover{background:var(--sunk-hover)}
+.msn-tiers button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.msn-tiers button[aria-pressed="true"] small{color:inherit}
+.msn-tiers button:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;z-index:1}
+.msn-segs{display:flex;flex-wrap:wrap;gap:12px}
+.msn-segs .seg>button{padding:13px 15px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+
+/* ── Mission cards ── */
+.msn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.msn-grid>li{display:grid;min-width:0;filter:drop-shadow(0 12px 18px color-mix(in srgb,var(--k-08140c,#08140c) 24%,transparent));transition:transform var(--t-base) var(--ease),filter var(--t-base) var(--ease)}
+.msn-card .q-in{min-height:0;justify-content:flex-start;background:linear-gradient(180deg,color-mix(in srgb,var(--k-0a2b16,#0a2b16) 62%,var(--k-050b07,#050b07)),var(--k-050b07,#050b07) 70%)}
+.msn-card .q-in::after{content:none}
+.msn-pic{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;background:var(--k-050b07,#050b07)}
+.msn-pic .msn-art img{transition:transform .7s var(--ease)}
+.msn-card .q-xp{position:absolute;left:0;bottom:0;padding:9px 18px 8px 16px;font-size:27px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.msn-card .q-xp small{font-size:14px}
+.msn-card .q-st{position:absolute;top:14px;right:14px;min-height:33px;padding:0 13px;font-size:13.5px;letter-spacing:.04em}
+.msn-score{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:92px;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--k-000000,#000000) 60%,transparent))}
+.msn-score img{width:100%;height:auto}
+.msn-score b{position:absolute;inset:0;display:grid;place-items:center;font:800 29px/1 var(--font-display);color:var(--k-ffffff,#ffffff)}
+.msn-card .q-body{flex:1;align-content:start;grid-template-rows:auto auto 1fr auto auto;gap:12px;padding:18px 20px 20px}
+.msn-card .q-tier{font-size:13.5px;letter-spacing:.05em}
+.msn-card h3{font-size:36px}
+.msn-card .q-sum{font-size:15px;line-height:1.5;text-wrap:pretty;color:var(--k-d3dad5,#d3dad5)}
+.msn-card .q-facts{padding-top:13px;font-size:14px;letter-spacing:.02em;border-top:1px solid color-mix(in srgb,var(--k-f5f5f0,#f5f5f0) 15%,transparent)}
+.msn-card .msn-go{justify-self:start;margin-top:4px}
+.msn-grid>li:active{transform:scale(.99)}
+.msn-grid>li:has(.msn-card:focus-visible){outline:3px solid var(--focus);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .msn-grid>li:hover{transform:translateY(-5px);filter:drop-shadow(0 20px 26px color-mix(in srgb,var(--k-08140c,#08140c) 34%,transparent))}
+  .msn-card:hover .msn-art img{transform:scale(1.04)}
+}
+
+/* ── Card design B ── */
+.msn-pick{display:flex;align-items:center;gap:12px;font:600 14.5px/1 var(--font-label);color:var(--fg2)}
+.msn-pick .seg>button{display:grid;place-items:center;min-width:44px;min-height:44px;box-sizing:border-box;padding:0 14px;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.mcb{display:flex;flex-direction:column;min-width:0;color:var(--fg);text-decoration:none;background:var(--card-solid);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.mcb:focus-visible{outline:none}
+.msn-grid>li:has(.mcb:focus-visible){outline:3px solid var(--focus);outline-offset:4px}
+.mcb-pic{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;background:var(--k-050b07,#050b07)}
+.mcb-pic .msn-art img{transition:transform .8s var(--ease)}
+.mcb-in{display:flex;flex:1;flex-direction:column;padding:0 22px 22px}
+.mcb-tier{display:flex;align-items:flex-end;gap:12px;margin-top:-26px;position:relative;z-index:1;font:700 15px/1 var(--font-label);color:var(--fg2)}
+.mcb-tier>span:last-child{padding-bottom:3px}
+.mcb h3{margin-top:15px;font:800 40px/.92 var(--font-display);text-transform:uppercase;text-wrap:balance}
+.mcb-sum{margin:10px 0 16px;font-size:15.5px;line-height:1.5;text-wrap:pretty;color:var(--fg2)}
+.mcb-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;font:600 15px/1 var(--font-label);color:var(--fg)}
+.mcb-facts span{display:inline-flex;align-items:center;gap:6px}.mcb-facts .ic{color:var(--fg2)}
+.mcb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 4px;margin-top:auto;font:600 15px/1 var(--font-label)}
+.mcb-steps i{height:6px;background:color-mix(in srgb,var(--fg) 14%,transparent)}.mcb-steps span{grid-column:1/-1}
+.mcb-steps[data-at="1"] i:first-child,.mcb-steps[data-at="2"] i:nth-child(-n+2),.mcb-steps:is([data-at="3"],[data-at="4"]) i{background:var(--color-g500)}
+.mcb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.mcb-foot p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font:700 16px/1 var(--font-label);color:var(--fg2)}
+.mcb-foot b{font:800 42px/.8 var(--font-display);color:var(--green-ink)}
+.mcb-foot small{font:600 15px/1 var(--font-label)}
+.mcb .btn-ghost,.msn-card .btn-ghost{gap:10px}
+@media (hover:hover) and (pointer:fine){
+  .mcb:hover .msn-art img{transform:scale(1.05)}
+  .mcb:hover .btn-main,.msn-card:hover .btn-main{--end-bg:var(--color-g400)}
+  :is(.mcb,.msn-card):hover .btn>.ic-arrow use{animation:arrow-go .42s var(--ease)}
+}
+
+/* ── Narrower screens: rank panel under the hero, cards two up, then one ── */
+@media (max-width:1320px){.msn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:1580px){
+  .q-top.msn-hero{grid-template-columns:minmax(0,1fr)}
+  .msn-hero .q-now{min-height:400px}
+  .mnx,.msn-hero[data-solo] .mnx{grid-template-columns:auto auto minmax(0,1fr);align-items:center;justify-items:start;gap:20px;padding:14px 26px 14px 22px;text-align:left}
+  .mnx-prize{width:76px;height:76px}.mnx h2{font-size:24px}.mnx .need{margin-top:7px}
+  .mnx-run{justify-self:end;max-width:620px;margin-left:20px}.mnx-run img{width:26px;height:26px}.mnx-run>span{gap:5px}
+}
+@media (max-width:700px){
+  .q-top.msn-hero{gap:14px;margin-bottom:34px}
+  .msn-hero .q-now{display:block;min-height:0}
+  .msn-hero .msn-art{position:relative;inset:auto;aspect-ratio:3/2}
+  .msn-hero .msn-art img{object-position:50% 50%}
+  .msn-hero .q-now::after{content:none}
+  .msn-hero .q-now-in{justify-items:stretch;max-width:none;padding:20px 18px 24px}
+  .msn-hero .q-now h2{max-width:none;font-size:46px}
+  .msn-hero .q-steps{width:100%}
+  .mnx,.msn-hero[data-solo] .mnx{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:18px 16px 20px}
+  .mnx-run{grid-column:1/-1;max-width:none;margin:0}
+  .msn-top{flex-wrap:wrap}.msn-pick{width:100%;justify-content:space-between}
+  .msn-tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+  .msn-tiers button,.msn-tiers button:first-child{flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:8px 2px;text-align:center}
+  .msn-tiers button>span:last-child{justify-items:center;gap:0}
+  .msn-tiers b{font-size:13.5px}.msn-tiers small{display:none}
+  .msn-segs{display:grid;width:100%;gap:10px}
+  .msn-segs .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.msn-segs .seg>button{text-align:center;padding:14px 4px}
+  .msn-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.mcb .btn>.ic-arrow use,.msn-card .btn>.ic-arrow use{animation:none!important}.mcb-pic .msn-art img,.msn-pic .msn-art img,.msn-grid>li{transition:none}}

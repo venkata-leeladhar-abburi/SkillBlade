@@ -1,0 +1,20 @@
+/* Shared picture hero and picture card (see Pic.tsx). Same build as the Missions hero and mission cards. */
+.pic-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);min-height:380px;overflow:hidden;background:#020E07;color:#F5F5F0;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.pic-hero-art{grid-area:1/2;position:relative;margin-left:-90px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 130px);mask-image:linear-gradient(90deg,transparent,#000 130px)}
+.pic-hero-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic-hero-in{grid-area:1/1;z-index:1;display:grid;align-content:center;justify-items:start;gap:15px;padding:34px}
+.pic-hero h2{font:800 clamp(40px,4.4vw,66px)/.9 var(--font-display);text-transform:uppercase;text-wrap:balance;color:#F5F5F0}
+.pic-k{font:700 12.5px/1.2 var(--font-label);letter-spacing:.13em;text-transform:uppercase;color:#8AD99A}
+.pic-card{display:flex;flex-direction:column;min-width:0;background:var(--card-solid);color:var(--fg);box-shadow:inset 0 0 0 1px var(--hair);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.pic-card-art{overflow:hidden;background:#020E07}
+.pic-card-art img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.pic-card:hover .pic-card-art img{transform:scale(1.04)}
+.pic-card[data-off] .pic-card-art img{filter:saturate(.45) brightness(.72)}
+.pic-card-in{display:grid;gap:10px;align-content:start;flex:1;padding:18px 20px 22px}
+@media (max-width:760px){
+  .pic-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .pic-hero-art{grid-area:auto;margin:0;height:230px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .pic-hero-in{grid-area:auto;padding:4px 18px 26px}
+  .pic-hero-in .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.pic-card-art img{transition:none}}

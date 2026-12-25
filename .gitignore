@@ -1,0 +1,42 @@
+# system and tool files
+.DS_Store
+__pycache__/
+*.pyc
+.playwright-mcp/
+.impeccable/
+
+# builds and packages
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env*
+
+# client briefs, chat images and original posters: kept on this Mac only
+/*.pdf
+/*.jpeg
+/*.mp4
+/*.zip
+/SB Assets/
+
+# other people's work, collected as inspiration
+/design-system/references/
+/design-system/assets/font-options/refs/
+
+# old copies and review screenshots
+/docs/backup/
+/docs/screens/
+/docs/colour-designs/
+/docs/review-*/
+
+# not public: real judges and players (written permission needed), and planning notes
+/design-system/assets/library/
+/design-system/assets/people/
+/design-system/index.html
+/design-system/archive/
+/design-system/hall/
+/docs/
+/PRODUCT.md
+/DESIGN.md

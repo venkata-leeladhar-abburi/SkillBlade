@@ -1,0 +1,188 @@
+/* Mission result. Prefix mrs- for the page, mc- for the sample project (Menu item card) that is really built inside it. */
+.mrs{display:grid;gap:clamp(44px,5vw,76px)}
+.mrs h2{font:800 clamp(30px,3vw,44px)/.95 var(--font-display);text-transform:uppercase;letter-spacing:.005em;color:var(--fg);text-wrap:balance}
+.mrs p{text-wrap:pretty}
+.mrs-h{display:grid;gap:8px;margin-bottom:24px}.mrs-h p{color:var(--fg2);font-size:16px}
+
+/* ── Opening: the words on paper, the work on the winners' stage ── */
+.mrs-hero{display:grid;grid-template-columns:minmax(330px,.56fr) minmax(0,1fr);align-items:stretch;background:var(--card-solid)}
+.mrs-words{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(26px,3vw,52px) clamp(10px,1.4vw,28px) clamp(26px,3vw,48px) clamp(24px,2.8vw,52px);min-width:0}
+.mrs-words .crumb{margin-bottom:12px;min-height:44px}
+.mrs-name{margin-top:8px;font:800 25px/1 var(--font-display);letter-spacing:.01em;text-transform:uppercase;color:var(--fg2)}
+/* The score is poured in ink: the level is the score, the pale rest is what is left to win. */
+.mrs-big{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px -8px;font:800 clamp(230px,21.5vw,390px)/.76 var(--font-display);letter-spacing:-.025em;color:var(--fg);font-variant-numeric:tabular-nums}
+.mrs-big>span{position:relative;display:block;height:.76em;padding-right:.03em;color:color-mix(in srgb,var(--fg) 7%,var(--card-solid));-webkit-text-stroke:2px color-mix(in srgb,var(--fg) 34%,var(--card-solid));paint-order:stroke fill}
+.mrs-big>span::after{content:attr(data-n);position:absolute;inset:0;color:transparent;-webkit-text-stroke:0;background:url(/results/fill-l.webp) 0 calc((100 - var(--s))*.0070em - .125em)/100% auto no-repeat;background-size:max(100%,.86em) auto;-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .mrs-big>span::after{background-image:url(/results/fill-d.webp)}
+.mrs-big small{font-size:.17em;line-height:1;letter-spacing:0;color:var(--fg2)}
+.mrs-verdict{margin-top:26px;font:800 clamp(34px,2.9vw,46px)/.95 var(--font-display);text-transform:uppercase;color:var(--fg)}
+.mrs-verdict-s{margin-top:8px;max-width:38ch;font-size:17px;line-height:1.5;color:var(--fg2)}
+.mrs-facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:18px;color:var(--fg2)}
+.mrs-facts b{font:800 32px/1 var(--font-display);color:var(--green-ink)}
+.mrs-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mrs-pic{position:relative;min-height:clamp(480px,44vw,760px);overflow:hidden;-webkit-mask:url(/results/edge.webp) 0 0/100% 100% no-repeat;mask:url(/results/edge.webp) 0 0/100% 100% no-repeat}
+.mrs-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 60%;z-index:0}
+.mrs-wait .mrs-pic img{object-position:50% 50%}
+.mrs-steps{display:grid;gap:0;margin-top:24px;padding:0;list-style:none}
+.mrs-steps li{position:relative;display:flex;align-items:center;gap:14px;padding-bottom:20px;font:700 17px/1.2 var(--font-label);color:var(--fg2)}
+.mrs-steps li:last-child{padding-bottom:0}
+.mrs-steps i{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--fg3);border-radius:50%;background:var(--card-solid)}
+.mrs-steps li:not(:last-child)::before{content:"";position:absolute;left:12px;top:22px;bottom:-4px;width:2px;background:var(--rule)}
+.mrs-steps [data-s]{color:var(--fg)}
+.mrs-steps [data-s="done"] i{background:var(--color-g500);border-color:var(--color-g500);color:var(--color-pearl)}
+.mrs-steps [data-s="now"] i{border-color:var(--green-ink)}.mrs-steps [data-s="now"] i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green-ink)}
+
+/* ── The score: 100 plates in seven towers, on a polished black floor ── */
+.mrs-score{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,3.4vw,60px) clamp(24px,3vw,60px) clamp(24px,2.4vw,40px);background:radial-gradient(60% 46% at 50% 62%,color-mix(in srgb,var(--color-silver) 24%,transparent),transparent 72%),var(--color-obsidian);color:var(--fg)}
+.mrs-score-w{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px clamp(32px,4vw,80px);max-width:71%}
+.mrs-score-w h2{font-size:clamp(34px,3.9vw,60px)}
+.mrs-score-w p{margin-top:10px;color:var(--fg2);font-size:16px;max-width:46ch}
+.mrs-score dl{display:flex;gap:clamp(24px,3.4vw,60px);margin:4px 0 0}
+.mrs-score dt{display:flex;align-items:center;gap:10px;font:700 14px/1 var(--font-label);color:var(--fg2)}
+.mrs-score dt::before{content:"";width:34px;height:34px;margin:-10px 0;background:url(/results/plate-green-top.webp) 50%/cover}
+.mrs-score [data-tone="next"] dt::before{background-image:url(/results/plate-amber-top.webp)}
+.mrs-score dd{margin:12px 0 0;font:800 34px/1 var(--font-display);text-transform:uppercase}.mrs-score dd span{margin-left:6px;font-size:20px;color:var(--fg2);text-transform:none}
+.mrs-towers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(0px,.9vw,20px);align-items:end;margin-top:clamp(-30px,-1vw,0px)}
+.mrs-towers button{display:grid;justify-items:center;min-width:0;padding:8px 0 12px;border:0;background:none;color:var(--fg);cursor:pointer;border-bottom:3px solid transparent;transition:border-color var(--t-fast)}
+.mrs-tw{position:relative;display:block;width:100%;max-width:138px}
+.mrs-tw svg{display:block;width:100%;height:auto;overflow:visible}
+.mrs-tw .mrs-mirror{position:absolute;left:0;top:100%;overflow:hidden;opacity:.34;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent 82%);mask:linear-gradient(#000,transparent 82%)}
+.mrs-tw image{transition:transform var(--t-base) var(--ease)}
+.mrs-tw .is-open{opacity:.9}
+.mrs-towers button:is(:hover,[aria-pressed="true"]) .is-top{transform:translateY(-7px)}
+.mrs-towers button:is(:hover,[aria-pressed="true"]) .is-open{transform:translateY(-12px)}
+/* the towers land plate by plate, the stairs are laid one by one */
+[data-seen="wait"] .mrs-tw svg:first-child image{transform:translateY(calc(var(--i)*-6px))}
+[data-seen="go"] .mrs-tw svg:first-child image{animation:mrs-land .85s cubic-bezier(.3,1.3,.5,1) calc(var(--t)*80ms + var(--i)*12ms) backwards}
+@keyframes mrs-land{from{transform:translateY(calc(var(--i)*-6px))}}
+.mrs-stair[data-seen="go"]>img{animation:mrs-step .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*48ms) backwards}
+@keyframes mrs-step{from{transform:translateY(1.9cqw)}}
+.mrs-towers button[aria-pressed="true"]{border-bottom-color:var(--fg)}
+.mrs-tw-n{position:relative;display:flex;align-items:baseline;margin-top:clamp(18px,2.7vw,44px);font:800 clamp(24px,3.1vw,50px)/1 var(--font-display);font-variant-numeric:tabular-nums}.mrs-tw-n small{font-size:.46em;color:var(--fg2)}
+.mrs-tw-l{margin-top:5px;font:600 clamp(12px,1.05vw,16px)/1.15 var(--font-label);color:var(--fg2);text-align:center}
+.mrs-ask{margin-top:20px;min-height:26px;font-size:17px;color:var(--fg2);text-align:center}.mrs-ask b{margin-right:6px;font:800 24px/1 var(--font-display);text-transform:uppercase;color:var(--fg)}.mrs-ask span{color:var(--fg)}
+
+/* ── The judge's table: the live project laid on the screens of the rendered devices ── */
+.mrs-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:22px}.mrs-h p{margin-top:8px;color:var(--fg2);font-size:16px}
+.mrs-desk{position:relative;aspect-ratio:2400/1180;overflow:hidden;background:var(--color-stone)}
+/* the whole picture with the screens laid on it, framed a little closer than it was rendered */
+.mrs-set{position:absolute;container-type:inline-size;width:124%;left:-12.5%;top:-25%;aspect-ratio:2400/1400}
+.mrs-desk picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mrs-lap,.mrs-phone{position:absolute;container-type:size}
+.mrs-lap{left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);--lx:21.664%;--ly:26.93%;--lw:37.825%;--lh:42.137%}
+.mrs-phone{left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);--px:69.247%;--py:28.628%;--pw:12.872%;--ph:48.125%}
+.mrs-lap .mc{height:100%;border-radius:2.1cqw}
+.mrs-phone .mc{height:100%;border-radius:12.8cqw}
+.mrs-lap::after,.mrs-phone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,color-mix(in srgb,#fff 15%,transparent),transparent 34%)}
+.mrs-isle{position:absolute;z-index:3;left:37.4%;top:1.9%;width:25.2%;height:3%;border-radius:99px;background:var(--color-ink);pointer-events:none}
+
+/* A pin = a ring round the exact spot + a line + its number. --r = ring size, --l = line length, in units of the design. */
+.mrs-pin{--u:calc(100cqw/390);--c:var(--color-au400);position:absolute;z-index:4;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border-radius:50%;text-decoration:none}
+.mrs-pin[data-ok]{--c:var(--color-g300)}
+.mrs-pin i{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--color-ink);color:var(--color-pearl);font:800 21px/1 var(--font-display);box-shadow:0 0 0 2.5px var(--color-ink),0 0 0 5px var(--c),0 8px 14px color-mix(in srgb,var(--color-ink) 45%,transparent);transition:transform var(--t-base) var(--spring)}
+.mrs-pin[data-on] i{transform:scale(1.2)}
+.mrs-pin::before{content:"";position:absolute;z-index:-1;height:3px;background:var(--c);box-shadow:0 0 0 1px var(--color-ink)}
+.mrs-pin::after{content:"";position:absolute;pointer-events:none;border:3px solid var(--c);border-radius:var(--rr,50%);box-shadow:0 0 0 1px var(--color-ink),inset 0 0 0 1px var(--color-ink)}
+
+/* Phone design is 390 x 848 units, laptop 1280 x 832. */
+.mrs-pin.at-veg{left:calc(-46*var(--u));top:calc(152*var(--u))}
+.mrs-pin.at-veg::before{left:50%;width:calc(68*var(--u))}
+.mrs-pin.at-veg::after{left:calc(50% + 68*var(--u));top:calc(50% - 30*var(--u));width:calc(60*var(--u));height:calc(60*var(--u))}
+.mrs-pin.at-add{left:calc(158*var(--u));top:calc(var(--row)*var(--u))}
+.mrs-pin.at-add::before{left:50%;width:calc(52*var(--u))}
+.mrs-pin.at-add::after{--rr:99px;left:calc(50% + 52*var(--u));top:calc(50% - 36*var(--u));width:calc(148*var(--u));height:calc(72*var(--u))}
+.mrs-pin.at-focus{left:calc(436*var(--u));top:calc(var(--row)*var(--u))}
+.mrs-pin.at-focus::before{right:50%;width:calc(86*var(--u))}
+.mrs-pin.at-focus::after{right:calc(50% + 82*var(--u));top:calc(50% - 30*var(--u));width:calc(60*var(--u));height:calc(60*var(--u))}
+.mrs-phone{--row:724}
+/* the laptop note measures the full width of the screen */
+.mrs-pin.at-wide{left:50%;top:-8.5%}
+.mrs-pin.at-wide::before{left:calc(50% - 50cqw);width:100cqw}
+.mrs-pin.at-wide::after{left:calc(50% - 50cqw);top:calc(50% - 9px);width:100cqw;height:18px;border-width:0 3px;border-radius:0;box-shadow:none}
+
+.mrs-seg{display:grid;grid-template-columns:1fr 1fr;width:min(100%,380px);border:1.5px solid var(--fg);background:var(--card-solid)}
+.mrs-seg button{min-height:46px;padding:0 10px;border:0;background:none;color:var(--fg);font:700 15px/1.1 var(--font-label);cursor:pointer}
+.mrs-seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.mrs-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);margin:26px 0 0;padding:0;list-style:none}
+.mrs-notes li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;outline-offset:6px}
+.mrs-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--color-au500);color:var(--fg);font:800 21px/1 var(--font-display);transition:background var(--t-fast),color var(--t-fast)}
+.mrs-notes [data-ok] .mrs-num{box-shadow:inset 0 0 0 3px var(--color-g400)}
+.mrs-notes [data-on] .mrs-num{background:var(--fg);color:var(--bg)}
+.mrs-tag{font:700 14px/1 var(--font-label);color:var(--gold-ink)}.mrs-notes [data-ok] .mrs-tag{color:var(--green-ink)}
+.mrs-notes h3{margin:6px 0 5px;font:800 25px/1 var(--font-display);color:var(--fg)}
+.mrs-notes li p:last-child{color:var(--fg2);line-height:1.5}
+.mrs-sum{margin-top:30px;font:800 clamp(28px,2.7vw,40px)/1.05 var(--font-display);color:var(--fg)}.mrs-sum span{margin-left:8px;font:600 15px/1 var(--font-label);color:var(--fg2)}
+
+/* ── The stairs to the next rank: one plate = one step ── */
+.mrs-xp{position:relative;padding-top:clamp(20px,2vw,32px)}
+.mrs-xp-w{position:relative;z-index:2;max-width:min(560px,54%)}
+.mrs-xp h2{font-size:clamp(34px,3.9vw,60px)}
+.mrs-xp-n{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:800 clamp(96px,10vw,176px)/.8 var(--font-display);letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}.mrs-xp-n em{font-size:.3em;letter-spacing:0;font-style:normal;color:var(--fg2)}
+.mrs-xp-t{margin-top:16px;max-width:36ch;font-size:17px;line-height:1.5;color:var(--fg2)}.mrs-xp-t b{color:var(--fg)}
+.mrs-stair{--p:11.4%;--dx:4.28%;position:relative;aspect-ratio:1000/400;margin-top:-24.5%;container-type:inline-size}
+.mrs-stair>img{position:absolute;left:calc(var(--i)*var(--dx));bottom:calc((var(--i)*.86 + var(--i)*var(--i)*.036)*1cqw - 2.4cqw);width:var(--p);height:auto;filter:drop-shadow(0 1.1cqw .8cqw color-mix(in srgb,var(--color-ink) 26%,transparent))}
+.mrs-plus{position:absolute;left:calc((var(--had) + var(--now) - 1)/2*var(--dx) + var(--p)/2);bottom:calc((var(--now)*.86 + var(--now)*var(--now)*.036)*1cqw + 7.6cqw);transform:translateX(-50%);font:800 clamp(32px,3.6cqw,58px)/1 var(--font-display);color:var(--green-ink)}
+.mrs-goal{position:absolute;right:0;top:0}.mrs-goal img{width:17cqw!important;height:17cqw!important;filter:drop-shadow(0 16px 18px color-mix(in srgb,var(--color-ink) 34%,transparent))}
+
+/* ── The portfolio picture, hung in a frame ── */
+.mrs-port{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+.mrs-frame{position:relative;padding:clamp(10px,1.1vw,18px);background:linear-gradient(135deg,var(--color-night3),var(--color-ink) 45%,var(--color-night2));box-shadow:0 0 0 1px var(--color-ink),0 30px 50px color-mix(in srgb,var(--color-ink) 34%,transparent)}
+.mrs-frame{transform:perspective(1200px) rotateY(calc(var(--px,0)*4.5deg)) rotateX(calc(var(--py,0)*-3.5deg))}
+.mrs-frame::after{content:"";position:absolute;inset:clamp(7px,.8vw,13px);border:1.5px solid var(--color-au400);pointer-events:none}
+.mrs-frame>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:filter var(--t-base)}
+.mrs-port:has(.switch[aria-checked="false"]) .mrs-frame>img{filter:grayscale(1) brightness(.55)}
+.mrs-pub p{margin-top:12px;max-width:40ch;font-size:16px;line-height:1.5;color:var(--fg2)}
+.mrs-pub .mrs-pub-n b{display:block;font:800 28px/1 var(--font-display);text-transform:uppercase;color:var(--fg)}.mrs-pub-n span{display:block;margin-top:5px}
+.mrs-pub .switch{margin-top:22px;overflow:visible}.mrs-pub .switch::before{content:"";position:absolute;inset:-9px -2px}
+
+/* ── The sample project (its own brand: Brew & Bloom). 1u = 1px of the 390 or 1280 wide design ── */
+.mc{container-type:inline-size;overflow:hidden;background:#F4EEE2;color:#24170F}
+.mc-in{--u:calc(100cqi/390);height:100%;display:flex;flex-direction:column;font-family:"Avenir Next",Avenir,"Segoe UI",Inter,sans-serif;line-height:1}
+.mc-top{display:flex;align-items:center;justify-content:space-between;padding:calc(58*var(--u)) calc(24*var(--u)) calc(16*var(--u))}
+.mc-brand,.mc-name{font-family:"Bodoni 72","Bodoni MT",Didot,Georgia,serif;font-weight:400}
+.mc-brand{font-size:calc(27*var(--u))}
+.mc-bag{display:grid;place-items:center;width:calc(42*var(--u));height:calc(42*var(--u));border-radius:50%;background:#0B3A1A;color:#F4EEE2;font-size:calc(17*var(--u));font-weight:600}
+.mc-card{margin:0 calc(16*var(--u));border-radius:calc(26*var(--u));overflow:hidden;background:#fff;box-shadow:0 calc(18*var(--u)) calc(40*var(--u)) #3a24121f}
+.mc-ph{position:relative;height:calc(436*var(--u))}.mc-ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block}
+.mc-veg{position:absolute;left:calc(18*var(--u));top:calc(18*var(--u));display:grid;place-items:center;width:calc(36*var(--u));height:calc(36*var(--u));border:calc(3.2*var(--u)) solid #16632D;transition:box-shadow .2s,background .2s}
+.mc-veg::after{content:"";width:50%;height:50%;border-radius:50%;background:#16632D}
+[data-fixed] .mc-veg{background:#fff;border-color:#0B6B28;box-shadow:0 0 0 calc(6*var(--u)) #fff}[data-fixed] .mc-veg::after{background:#0B6B28}
+.mc-body{display:flex;flex-direction:column;padding:calc(20*var(--u)) calc(22*var(--u)) calc(22*var(--u))}
+.mc-name{font-size:calc(40*var(--u));letter-spacing:-.01em}
+.mc-line{margin:calc(10*var(--u)) 0 calc(20*var(--u));font-size:calc(19*var(--u));line-height:1.36;color:#5A4638}
+.mc-row{display:flex;align-items:center;justify-content:space-between}.mc-row b{font-size:calc(31*var(--u));font-weight:600}
+.mc-add{display:flex;align-items:center;height:calc(60*var(--u));border-radius:99px;background:#0B5A24;color:#fff;font-size:calc(22*var(--u));font-weight:600}
+.mc-add>:is(button,span){display:grid;place-items:center;width:calc(60*var(--u));height:100%;padding:0;border:0;border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}
+.mc-add button{position:relative;min-width:25px;min-height:25px}.mc-add button::after{content:"";position:absolute;inset:-6px 0}.mc-add button:active{background:#0B3A1A}.mc-add em{min-width:calc(24*var(--u));text-align:center;font-style:normal}
+[data-fixed] .mc-plus{box-shadow:inset 0 0 0 calc(4.5*var(--u)) #fff}
+.mc[data-wide] .mc-in{--u:calc(100cqi/1280)}
+.mc[data-wide] .mc-top{padding:calc(34*var(--u)) calc(48*var(--u)) calc(24*var(--u))}.mc[data-wide] .mc-brand{font-size:calc(40*var(--u))}.mc[data-wide] .mc-bag{width:calc(56*var(--u));height:calc(56*var(--u));font-size:calc(22*var(--u))}
+.mc[data-wide] .mc-card{display:grid;grid-template-columns:1.12fr 1fr;margin:0 calc(40*var(--u))}
+.mc[data-wide] .mc-ph{height:calc(600*var(--u))}.mc[data-wide] .mc-body{justify-content:center;padding:0 calc(46*var(--u))}
+.mc[data-wide] .mc-name{font-size:calc(80*var(--u))}.mc[data-wide] .mc-line{margin:calc(22*var(--u)) 0 calc(38*var(--u));font-size:calc(31*var(--u));line-height:1.32}.mc[data-wide] .mc-row b{font-size:calc(54*var(--u))}
+.mc[data-wide] .mc-add{height:calc(84*var(--u));font-size:calc(34*var(--u))}.mc[data-wide] .mc-add>span{width:calc(78*var(--u))}
+.mc[data-wide] .mc-veg{left:calc(28*var(--u));top:calc(28*var(--u));width:calc(58*var(--u));height:calc(58*var(--u));border-width:calc(5*var(--u))}
+
+/* ── Smaller screens keep the picture and the order ── */
+@media (max-width:1240px){.mrs-notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .mrs-hero{grid-template-columns:minmax(0,1fr)}.mrs-pic{order:-1;min-height:0;aspect-ratio:7/5;-webkit-mask-image:url(/results/edge-b.webp);mask-image:url(/results/edge-b.webp)}.mrs-words{padding:6px 24px 30px}
+  .mrs-big{font-size:clamp(220px,62vw,360px)}
+  .mrs-port{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .mrs-score{padding:28px 12px 20px}.mrs-score-w{padding:0 6px;max-width:none}.mrs-score dl{width:100%;justify-content:space-between;gap:16px}.mrs-score dd{font-size:28px}.mrs-score dd span{display:block;margin:4px 0 0;font-size:18px}
+  .mrs-towers{gap:0;margin-top:44px}.mrs-tw-l{min-height:2.3em}.mrs-tw{width:112%;margin-inline:-6%}.mrs-ask{text-align:left;padding:0 6px;min-height:76px}
+  .mrs-desk{aspect-ratio:1110/2000}.mrs-set{width:100%;left:0;top:-9%;aspect-ratio:1110/2220}
+  .mrs-lap{--lx:7.118%;--ly:24.527%;--lw:85.764%;--lh:27.838%}
+  .mrs-phone{--px:33.111%;--py:42.779%;--pw:40.988%;--ph:44.65%}
+  .mrs-pin:is(.at-add,.at-focus){width:28px;height:34px;margin:-17px 0 0 -14px}
+  .mrs-seg{width:100%}
+  .mrs-notes{grid-template-columns:minmax(0,1fr)}
+  .mrs-xp-w{max-width:none}
+  .mrs-stair{--p:19%;--dx:4%;aspect-ratio:1000/860;margin-top:-4%}
+  .mrs-stair>img{bottom:calc((var(--i)*1.9 + var(--i)*var(--i)*.05)*1cqw - 4cqw)}
+  .mrs-plus{bottom:calc((var(--now)*1.9 + var(--now)*var(--now)*.05)*1cqw + 11cqw)}
+  .mrs-goal{right:0;top:2%}.mrs-goal img{width:30cqw!important;height:30cqw!important}
+}
+@media (prefers-reduced-motion:reduce){.mrs *{transition:none!important;animation:none!important}.mrs-frame{transform:none}}

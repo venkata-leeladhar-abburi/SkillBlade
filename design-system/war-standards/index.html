@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>War Standards · Tribe cards preview · Skillblade</title>
+<meta name="description" content="Preview: Skillblade tribe and role cards redesigned as real war standards in velvet, gold bullion and embroidery.">
+<style>
+@font-face{font-family:"Saira Extra Condensed";font-weight:700;font-display:swap;src:url("../assets/fonts/saira-extra-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Extra Condensed";font-weight:800;font-display:swap;src:url("../assets/fonts/saira-extra-condensed-800-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url("../assets/fonts/saira-semi-condensed-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url("../assets/fonts/saira-semi-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira";font-weight:100 900;font-style:italic;font-display:swap;src:url("../assets/fonts/saira-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("../assets/fonts/inter-latin.woff2") format("woff2")}
+
+:root{
+  --ink:#030504; --obsidian:#080B09; --night:#0E1511;
+  --pearl:#F5F5F0; --silver:#B7BEB9; --steel:#8E9691;
+  --g900:#011A08; --g800:#01320F; --g700:#024B18; --g600:#056221; --g500:#097526; --g400:#259F3C; --g300:#4CC468; --g200:#8AD99A;
+  --au900:#3F2908; --au800:#6D4913; --au700:#8A5E14; --au600:#B07A1C; --au500:#D29C27; --au400:#E7CA56; --au300:#F3DB7A; --au200:#FAEE9A;
+  --foil:linear-gradient(180deg,#FFF8D2 0%,#F7E08A 16%,#E7CA56 30%,#D29C27 49%,#8A5E14 52%,#B98522 64%,#E5C25A 82%,#FBF0AC 100%);
+  --foil-x:linear-gradient(100deg,#8A5E14 0%,#D29C27 16%,#FAEE9A 32%,#D29C27 48%,#8A5E14 64%,#E7CA56 82%,#A87412 100%);
+  --jade:linear-gradient(180deg,#F1FFF5 0%,#B5F0C4 18%,#5FD484 36%,#139A3E 50%,#05561D 53%,#1E8C3E 66%,#7FDC98 86%,#E6FBEA 100%);
+  --edge:linear-gradient(180deg,#FBEFB6 0%,#D29C27 14%,#6D4913 34%,#B98522 58%,#F3DB7A 76%,#8A5E14 100%);
+  --gem1:#7FE39A; --gem2:#1E9A47; --gem3:#0A4F1F; --gem4:#032A10;
+  --f-display:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --f-label:"Saira Semi Condensed","Arial Narrow",sans-serif;
+  --f-brand:"Saira",sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(18px,4.6vw,64px);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#01200A;color:var(--pearl);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font:400 16px/1.6 var(--f-body);min-height:100vh;
+  background:radial-gradient(90% 60% at 15% 0%,#0C7A2C 0%,rgba(5,98,33,.9) 26%,transparent 66%),radial-gradient(70% 50% at 100% 70%,rgba(210,156,39,.10),transparent 60%),linear-gradient(180deg,#024B18 0%,#01200A 70%,#011507 100%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.label{font:600 11.5px/1.35 var(--f-label);letter-spacing:.18em;text-transform:uppercase}
+
+/* preview strip */
+.strip{position:sticky;top:0;z-index:20;background:rgba(1,18,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(231,202,86,.22)}
+.strip .wrap{display:flex;align-items:center;gap:14px;min-height:48px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.strip .tag{font:700 11px/1 var(--f-label);letter-spacing:.2em;text-transform:uppercase;color:#1a1204;background:var(--foil);padding:6px 9px 5px}
+.strip p{font-size:13.5px;color:#C9DDCD;flex:1;min-width:220px}
+.strip a{font:600 12px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--au300);text-decoration:none;border-bottom:1px solid rgba(243,219,122,.4);padding-bottom:3px}
+.strip a:hover{color:var(--au200)}
+
+/* section head */
+.sec{padding:72px 0 40px}
+.sh{display:grid;gap:14px;max-width:760px}
+.kick{font:600 12px/1 var(--f-label);letter-spacing:.22em;text-transform:uppercase;color:var(--au400)}
+.sh h2{font:800 clamp(64px,9vw,112px)/.86 var(--f-display);text-transform:uppercase;letter-spacing:.005em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.lede{font-size:17.5px;line-height:1.6;color:#C9DDCD;max-width:600px}
+
+/* gradient hairline that follows any radius */
+.edge{position:absolute;inset:0;z-index:5;padding:1.5px;border-radius:inherit;background:var(--edge);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:filter .5s var(--ease)}
+.edge.in{inset:7px;padding:1px;opacity:.38;background:linear-gradient(180deg,#F3DB7A,#8A5E14 50%,#D29C27)}
+
+/* ───────── the war hall: two standards face each other ───────── */
+.war{position:relative;margin-top:44px;background:#040705;isolation:isolate;box-shadow:0 50px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.55)}
+.war-art{position:relative;aspect-ratio:1.8/1;overflow:hidden;
+  background:
+    radial-gradient(30% 62% at 26% 40%,rgba(52,190,92,.30),rgba(52,190,92,.08) 55%,transparent 75%),
+    radial-gradient(30% 62% at 74% 40%,rgba(232,170,64,.27),rgba(232,170,64,.07) 55%,transparent 75%),
+    radial-gradient(50% 42% at 50% 0%,rgba(255,226,170,.13),transparent 70%),
+    linear-gradient(180deg,#0a110c 0%,#060a07 62%,#030504 100%)}
+.war-art::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+.war-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,#040705 8%,rgba(4,7,5,0));pointer-events:none;z-index:2}
+.war-art canvas,.niche-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.keystone{position:absolute;left:50%;top:0;transform:translate(-50%,-52%);z-index:6;width:46px;height:32px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.war>.keystone{width:58px;height:40px}
+
+.war-plaques{position:relative;z-index:3;display:grid;grid-template-columns:1fr minmax(110px,auto) 1fr;align-items:start;gap:clamp(10px,3vw,40px);padding:0 clamp(16px,5%,64px) clamp(30px,4vw,48px);margin-top:-8px;text-align:center}
+.plaque{display:grid;justify-items:center;gap:10px}
+.plaque .lab{color:var(--au300);opacity:.9}
+.plaque h3{font:800 clamp(30px,4.3vw,58px)/.88 var(--f-display);white-space:nowrap;text-transform:uppercase;letter-spacing:.01em;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+.plaque.gg h3{background-image:var(--jade)}
+.plaque.ym h3{background-image:var(--foil)}
+.virt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--pearl);opacity:.86}
+.virt i{width:5px;height:5px;transform:rotate(45deg) translateY(-1px);align-self:center;display:inline-block}
+.gg .virt i{background:#5FD484}
+.ym .virt i{background:#E7CA56}
+.plaque p.say{font-size:15px;line-height:1.55;color:var(--silver);max-width:34ch}
+.vs{display:grid;justify-items:center;gap:8px;padding-top:6px}
+.vs b{font:italic 800 clamp(34px,4vw,46px)/.9 var(--f-brand);letter-spacing:-.01em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6));padding-right:.08em}
+.vs span{color:var(--au300);opacity:.8}
+.capnote{margin-top:14px;font-size:13.5px;color:rgba(201,221,205,.72)}
+
+/* ───────── inside a tribe: arched niches ───────── */
+.court-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 32px;margin-top:88px}
+.court-head h3{font:800 clamp(40px,5vw,60px)/.9 var(--f-display);text-transform:uppercase;color:var(--pearl);filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.court-head p{color:#C9DDCD;max-width:46ch;margin-top:10px}
+.seg{display:inline-flex;padding:4px;gap:4px;background:rgba(0,12,4,.55);border:1px solid rgba(231,202,86,.3)}
+.seg button{font:700 12px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:#C9DDCD;background:transparent;border:0;padding:12px 16px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:color .2s,background .2s}
+.seg button img{width:20px;height:20px;object-fit:contain}
+.seg button:hover{color:var(--pearl)}
+.seg button[aria-pressed="true"]{color:#140e03;background:var(--foil)}
+.seg button[aria-pressed="true"] img{filter:brightness(.25) sepia(1) saturate(2)}
+.seg button:focus-visible{outline:2px solid var(--au300);outline-offset:2px}
+
+.court{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:44px}
+.court{--pool:rgba(60,200,105,.24);--pool2:rgba(60,200,105,.07);--gem1:#7FE39A;--gem2:#1E9A47;--gem3:#0A4F1F;--gem4:#032A10}
+.court[data-tribe="ym"]{--pool:rgba(240,186,80,.22);--pool2:rgba(240,186,80,.06);--gem1:#FFF1B8;--gem2:#E7B23A;--gem3:#9A6410;--gem4:#4A2E05}
+.niche{position:relative;display:flex;flex-direction:column;border-radius:999px 999px 0 0;background:#050806;box-shadow:0 34px 60px -30px rgba(0,0,0,.85)}
+.niche-art{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;
+  background:
+    radial-gradient(70% 40% at 50% 14%,var(--pool),var(--pool2) 60%,transparent 82%),
+    radial-gradient(80% 70% at 42% 46%,rgba(255,226,170,.075),transparent 72%),
+    linear-gradient(180deg,#0b120d 0%,#070b08 70%,#050806 100%);transition:background .6s var(--ease)}
+.niche-art::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+.niche-art::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 26px 46px -10px rgba(0,0,0,.6),inset 0 -40px 40px -30px rgba(0,0,0,.7)}
+.plate{position:relative;flex:1;padding:22px clamp(14px,1.6vw,22px) 26px;text-align:center;display:grid;align-content:start;justify-items:center;gap:8px;background:linear-gradient(180deg,#0d140f 0%,#070a08 100%)}
+.plate::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--foil-x);box-shadow:0 1px 0 rgba(0,0,0,.85),0 -8px 18px rgba(255,214,120,.10)}
+.plate .flag{color:var(--au300)}
+.plate h4{font:800 clamp(28px,2.6vw,36px)/.92 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.niche.top .plate h4{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.niche.mid .plate h4{color:var(--pearl)}
+.niche.low .plate h4{color:var(--silver)}
+.count{display:inline-flex;align-items:center;gap:8px;color:var(--pearl);opacity:.9}
+.count i{width:6px;height:6px;transform:rotate(45deg);background:var(--gem2);display:inline-block}
+.plate .desc{font-size:14.5px;line-height:1.55;color:var(--silver);max-width:28ch}
+.niche:hover .edge{filter:brightness(1.3) saturate(1.1)}
+
+/* stars and gems inside the keystone take the tribe colour */
+
+
+/* what changed */
+.notes{padding:72px 0 110px}
+.notes h3{font:800 34px/.95 var(--f-display);text-transform:uppercase;color:var(--pearl)}
+.notes ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px;counter-reset:n}
+.notes li{border-top:1px solid rgba(231,202,86,.35);padding-top:16px;counter-increment:n}
+.notes li::before{content:"0" counter(n);display:block;font:700 12px/1 var(--f-label);letter-spacing:.18em;color:var(--au400);margin-bottom:12px}
+.notes b{display:block;font:700 15px/1.3 var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--pearl);margin-bottom:6px}
+.notes li p{font-size:15px;color:#C9DDCD}
+
+/* no WebGL: still readable, with the crests on plain banners */
+.fb{display:none}
+.no-gl .fb{display:block;position:absolute;inset:8% 10% 18%;z-index:1}
+.no-gl .war-art .fb{display:grid;grid-template-columns:1fr 1fr;gap:20%;inset:6% 18% 22%}
+.no-gl .fb span{display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 84%,83% 100%,67% 84%,50% 100%,33% 84%,17% 100%,0 84%);box-shadow:inset 0 0 0 6px #b88a3a}
+.no-gl .fb .gg{background:linear-gradient(90deg,#022a12,#04431f 50%,#022a12)}
+.no-gl .fb .ym{background:linear-gradient(90deg,#0d0803,#1d1208 50%,#0d0803)}
+.no-gl .fb img{width:62%;height:auto}
+
+@media (max-width:980px){
+  .court{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .notes ol{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .war-art{aspect-ratio:1/.92}
+  .plaque h3{white-space:normal;font-size:clamp(28px,8.6vw,40px)}
+  .strip p{display:none}
+  .strip a{margin-left:auto}
+  .war-plaques{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .vs{grid-column:1/-1;grid-row:1;padding:0 0 4px}
+  .plaque p.say{font-size:14px}
+  .virt{font-size:10.5px;gap:4px 8px}
+  .plate{padding:18px 12px 22px}
+  .plate .desc{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6CC"/><stop offset=".3" stop-color="#E7CA56"/><stop offset=".5" stop-color="#B07A1C"/><stop offset=".56" stop-color="#6D4913"/><stop offset=".8" stop-color="#D29C27"/><stop offset="1" stop-color="#FAEE9A"/>
+    </linearGradient>
+    <symbol id="gem" viewBox="0 0 46 32">
+      <path d="M9 1.5H37L45 16 37 30.5H9L1 16Z" fill="url(#bezel)"/>
+      <path d="M9 1.5H37L45 16 37 30.5H9L1 16Z" fill="none" stroke="#3F2908" stroke-width=".9"/>
+      <path d="M11.4 5.4H34.6L40.6 16 34.6 26.6H11.4L5.4 16Z" fill="#2a1a05"/>
+      <path style="fill:var(--gem3)" d="M12.2 6.4H33.8L39.4 16 33.8 25.6H12.2L6.6 16Z"/>
+      <path style="fill:var(--gem1)" d="M12.2 6.4H33.8L29.4 11H16.6Z"/>
+      <path style="fill:var(--gem2)" d="M12.2 6.4 16.6 11 13.8 16H6.6Z"/>
+      <path style="fill:var(--gem2)" d="M33.8 6.4 39.4 16H32.2L29.4 11Z" opacity=".75"/>
+      <path style="fill:var(--gem2)" d="M16.6 11H29.4L32.2 16 29.4 21H16.6L13.8 16Z"/>
+      <path style="fill:var(--gem3)" d="M6.6 16H13.8L16.6 21 12.2 25.6Z"/>
+      <path style="fill:var(--gem4)" d="M16.6 21H29.4L33.8 25.6H12.2Z"/>
+      <path style="fill:var(--gem4)" d="M32.2 16H39.4L33.8 25.6 29.4 21Z"/>
+      <path d="M18.6 12.4H24.2L20.6 15.2Z" fill="#fff" opacity=".55"/>
+      <path d="M15.6 9.6 16.3 8 17 9.6 18.6 10.3 17 11 16.3 12.6 15.6 11 14 10.3Z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="tag">Preview</span>
+    <p>Tribe and role cards, redesigned as war standards. Nothing in the main design system has changed.</p>
+    <a href="../index.html#tribes">Current cards</a>
+  </div>
+</div>
+
+<main>
+<section class="sec" id="tribes" aria-labelledby="h-tribes">
+  <div class="wrap">
+    <header class="sh">
+      <p class="kick">Picked, not joined</p>
+      <h2 id="h-tribes">Tribes</h2>
+      <p class="lede">You don't join a tribe, you are picked for one. Tribes train together, fight Weekly Wars together and carry each other's names into the finale.</p>
+    </header>
+
+    <article class="war" aria-label="The two founding tribes: Green Greats and Yellow Mavericks">
+      <span class="edge" aria-hidden="true"></span><span class="edge in" aria-hidden="true"></span>
+      <svg class="keystone" aria-hidden="true" style="--gem1:#7FE39A;--gem2:#1E9A47;--gem3:#0A4F1F;--gem4:#032A10"><use href="#gem"/></svg>
+      <div class="war-art" data-view="stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="fb" aria-hidden="true"><span class="gg"><img src="../assets/tribes/crest-dragon-green.png" alt=""></span><span class="ym"><img src="../assets/tribes/crest-lion-gold.png" alt=""></span></div>
+      </div>
+      <div class="war-plaques">
+        <div class="plaque gg">
+          <p class="label lab">Founding tribe · Dragon</p>
+          <h3>Green Greats</h3>
+          <p class="label virt">Endurance <i></i> Strategy <i></i> Strength</p>
+          <p class="say">Six founding players. Green velvet, a jade dragon couched in gold.</p>
+        </div>
+        <div class="vs" aria-hidden="true"><b>VS</b><span class="label">Weekly War</span></div>
+        <div class="plaque ym">
+          <p class="label lab">Founding tribe · Crowned lion</p>
+          <h3>Yellow Mavericks</h3>
+          <p class="label virt">Courage <i></i> Leadership <i></i> Dominance</p>
+          <p class="say">Six founding players. Sable velvet, a lion worked in gold thread.</p>
+        </div>
+      </div>
+    </article>
+    <p class="capnote">Crests are cut from the Weekly War poster and embroidered onto the cloth. Commission vector crests before large print.</p>
+
+    <div class="court-head">
+      <div>
+        <h3>Inside a tribe</h3>
+        <p>Each role flies its own flag. The bigger the flag, the higher the role.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Show the flags of">
+        <button type="button" data-tribe="gg" aria-pressed="true"><img src="../assets/tribes/crest-dragon-green.png" alt="">Green Greats</button>
+        <button type="button" data-tribe="ym" aria-pressed="false"><img src="../assets/tribes/crest-lion-gold.png" alt="">Yellow Mavericks</button>
+      </div>
+    </div>
+
+    <ol class="court" data-tribe="gg">
+      <li class="niche top">
+        <span class="edge" aria-hidden="true"></span><span class="edge in" aria-hidden="true"></span>
+        <svg class="keystone" aria-hidden="true"><use href="#gem"/></svg>
+        <div class="niche-art" data-view="role-leader"><canvas aria-hidden="true"></canvas></div>
+        <div class="plate">
+          <p class="label flag">Flies the gonfalon</p>
+          <h4>Leader</h4>
+          <p class="label count"><i></i>Captain title</p>
+          <p class="desc">Runs the tribe day to day and picks the squad with the Coach.</p>
+        </div>
+      </li>
+      <li class="niche top">
+        <span class="edge" aria-hidden="true"></span><span class="edge in" aria-hidden="true"></span>
+        <svg class="keystone" aria-hidden="true"><use href="#gem"/></svg>
+        <div class="niche-art" data-view="role-coach"><canvas aria-hidden="true"></canvas></div>
+        <div class="plate">
+          <p class="label flag">Flies the banner</p>
+          <h4>Coach</h4>
+          <p class="label count"><i></i>1 per tribe</p>
+          <p class="desc">Trains the tribe and co-picks the Weekly Wars squad.</p>
+        </div>
+      </li>
+      <li class="niche mid">
+        <span class="edge" aria-hidden="true"></span><span class="edge in" aria-hidden="true"></span>
+        <svg class="keystone" aria-hidden="true"><use href="#gem"/></svg>
+        <div class="niche-art" data-view="role-elite"><canvas aria-hidden="true"></canvas></div>
+        <div class="plate">
+          <p class="label flag">Fly four pennons</p>
+          <h4>Elite Four</h4>
+          <p class="label count"><i></i>4 players</p>
+          <p class="desc">The tribe's strongest Bladers. They lead in Weekly Wars.</p>
+        </div>
+      </li>
+      <li class="niche low">
+        <span class="edge" aria-hidden="true"></span><span class="edge in" aria-hidden="true"></span>
+        <svg class="keystone" aria-hidden="true"><use href="#gem"/></svg>
+        <div class="niche-art" data-view="role-members"><canvas aria-hidden="true"></canvas></div>
+        <div class="plate">
+          <p class="label flag">Fly the guidon</p>
+          <h4>Members</h4>
+          <p class="label count"><i></i>Selected</p>
+          <p class="desc">Everyone else. Earn a squad place by results.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="notes" aria-labelledby="h-notes">
+  <div class="wrap">
+    <h3 id="h-notes">What changed</h3>
+    <ol>
+      <li><b>Real cloth and metal</b><p>Velvet, gold thread, fringe and tassels are lit in 3D, so they catch the light as they sway. Move over a flag to stir it.</p></li>
+      <li><b>The flag shows the rank</b><p>Gonfalon for the Leader, banner for the Coach, four pennons for the Elite Four, a silk guidon for Members. Gold thins out as you go down.</p></li>
+      <li><b>No corner ornaments</b><p>One gem sits at the top centre of every card, and the flag hangs from it. The same arched card can hold a portrait, an emblem or a reward.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script type="module" src="standards.js"></script>
+</body>
+</html>

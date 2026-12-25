@@ -1,0 +1,179 @@
+/* Leaderboards. Art comes from design-system/tools/leaderboard (see README there). */
+.lb-page{display:grid;gap:24px;min-width:0}
+
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* ── Top three ── */
+.ls{--cut:22px;overflow:hidden;background:var(--color-g900);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.ls-pic{position:relative;aspect-ratio:2200/980;overflow:hidden;background:var(--color-stone)}
+.ls-pic img{position:absolute;max-width:none}
+.ls-pic .ls-hall{inset:0;width:100%;height:100%;object-fit:cover}
+/* daylight on the wall behind first place */
+.ls-pic::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(48% 78% at 50% 42%,rgba(255,255,255,.9),rgba(250,238,154,.34) 46%,transparent 74%)}
+/* each player: --h height, --x where the body stands, --b where the body is inside the picture */
+.ls-p{bottom:0;left:calc(var(--x)*100%);height:calc(var(--h)*100%);width:auto;translate:calc(var(--b)*-100%) 0;animation:ls-in .9s var(--ease) both}
+.ls-p.a1{--h:.99;--x:.5;--b:.492;z-index:3;animation-delay:.3s}
+.ls-p.a2{--h:.94;--x:.158;--b:.47;z-index:2;animation-delay:.12s}
+.ls-p.a3{--h:.9;--x:.872;--b:.6;z-index:2}
+.ls-num{z-index:4;bottom:-1px;height:30%;width:auto;filter:drop-shadow(0 10px 12px rgba(3,5,4,.5))}
+.ls-num.n2{left:1.6%}.ls-num.n1{left:33.7%;height:32%}.ls-num.n3{left:68.4%}
+/* the light comes up on them; they are never hidden, so a paused animation still shows the top three */
+@keyframes ls-in{from{filter:brightness(.35);transform:translateY(3%)}}
+[data-theme="dark"] .ls-hall{filter:brightness(.8)}
+.ls-names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr)}
+.ls-names li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 14px;padding:16px clamp(12px,2vw,28px) 18px}
+.ls-names .p1{order:2;background:var(--color-au500);color:var(--color-ink)}
+.ls-names .p2{order:1}.ls-names .p3{order:3}
+.ls-names a,.ls-names .open b{font:800 clamp(24px,2.5vw,38px)/.95 var(--font-display);text-transform:uppercase;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-names a::after{content:"";position:absolute;inset:0}
+.ls-names a:focus-visible{outline:0}.ls-names li:has(a:focus-visible){outline:3px solid currentColor;outline-offset:-5px}
+.ls-names li:hover a{text-decoration:underline;text-decoration-thickness:2px}
+.ls-names li>b{justify-self:end;font:800 clamp(24px,2.5vw,38px)/.95 var(--font-display);white-space:nowrap}
+.ls-names li>b small{font:700 13px/1 var(--font-label);letter-spacing:.08em}
+.ls-names li>span:not(.sr),.ls-names em{font:600 14px/1.25 var(--font-label);font-style:normal;color:var(--color-silver)}
+.ls-names li>span:not(.sr){grid-row:2;grid-column:1}.ls-names em{grid-row:2;grid-column:2;justify-self:end;white-space:nowrap}
+.ls-names li>a,.ls-names .open b{grid-row:1;grid-column:1;justify-self:start;max-width:100%}
+.ls-names .p1>span:not(.sr),.ls-names .p1 em{color:var(--color-ink)}
+
+/* ── The halls ── */
+.hl{display:grid;gap:18px;min-width:0;margin-top:12px;container:hl/inline-size}
+.hl-head h2{font:800 34px/1 var(--font-display);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.hl-head p{margin-top:7px;color:var(--fg2);font-size:15.5px;max-width:70ch}
+.hl-wrap{display:grid;gap:16px;min-width:0}
+.hl-all{position:relative;display:grid;gap:16px;min-width:0}
+.hall{display:grid;grid-template-columns:clamp(210px,24%,340px) minmax(0,1fr);min-width:0;background:var(--card-solid);box-shadow:0 0 0 1px var(--rule)}
+
+/* the hall's picture and its colour plate. Words stay on the plate, never on the picture. */
+.hall-side{display:grid;grid-template-rows:minmax(130px,1fr) auto;min-width:0;background:var(--pl)}
+.hall-pic{width:100%;height:100%;min-height:0;object-fit:cover;object-position:var(--op,50% 40%);contain:size}
+.hall-plate{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;padding:12px 16px;color:var(--pt)}
+.hall-plate img{grid-row:1/3}
+.hall-plate :is(h3,p){color:inherit}
+.hall-plate h3{align-self:end;font:800 27px/.95 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.hall-plate p{align-self:start;margin-top:5px;font:600 14px/1.2 var(--font-label)}
+.hall{--pl:var(--color-night2);--pt:var(--color-pearl)}
+.hall.elite{--pl:var(--color-au500);--pt:var(--color-ink);--op:78% 60%}
+.hall.rider{--pl:var(--color-g500);--op:42% 40%}
+.hall.blader{--pl:var(--color-obsidian);--op:50% 30%}
+.hall.challenger{--pl:var(--color-silver);--pt:var(--color-ink);--op:50% 45%}
+.hall.gold{--pl:var(--color-g800)}.hall.green{--pl:var(--color-g700)}.hall.steel,.hall.low{--pl:var(--color-night)}
+/* ZP halls: the group's number sits inside the shield, like the project scores on the profile */
+.hall-crest{display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
+.hall-crest>div{--s:min(94cqw,100cqh,280px);position:relative;width:var(--s);height:var(--s);margin-bottom:-12px}
+.hall-crest img{width:100%;height:100%;object-fit:contain}
+.hall-crest h3{position:absolute;left:50%;top:55%;translate:-50% -50%;font:800 calc(var(--s)*.118)/1 var(--font-display);text-transform:uppercase;color:var(--color-pearl);white-space:nowrap}
+.hall:is(.gold,.green,.steel,.low) .hall-plate{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding-top:0}
+.hall:is(.gold,.green,.steel,.low) .hall-plate p{margin:0;font-size:15px}
+
+/* a player */
+.hall-rows{display:grid;grid-auto-rows:minmax(86px,1fr);min-width:0}
+.hr{position:relative;display:grid;grid-template-columns:52px 92px minmax(130px,1.15fr) minmax(160px,1fr) 84px 168px;align-items:center;column-gap:14px;padding:6px 24px 6px 14px;border-top:1px solid var(--rule2);background:var(--card-solid);transition:background var(--t-fast)}
+.hr:first-child{border-top:0}
+.hr:hover{background:color-mix(in srgb,var(--color-au400) 13%,var(--card-solid))}
+.hr-n{font:800 40px/.8 var(--font-display);color:var(--fg2);text-align:center}
+.hr-em{width:74px;height:74px;justify-self:center;transition:transform .4s var(--ease)}
+.hr:hover .hr-em{transform:scale(1.1)}
+.hr-who{min-width:0}
+.hr-who a{font:800 28px/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
+.hr-who a::after{content:"";position:absolute;inset:0;z-index:2}
+.hr-who a:focus-visible{outline:0}.hr:has(a:focus-visible){outline:2.5px solid var(--focus);outline-offset:-3px}
+.hr-who i{margin-left:8px;padding:3px 7px;font:700 12px/1 var(--font-label);vertical-align:4px;background:var(--color-g500);color:var(--color-pearl)}
+.hr small{font:600 14px/1.25 var(--font-label);color:var(--fg2)}
+.hr-who small{display:block;margin-top:5px}
+.hr-bar{display:grid;gap:8px;min-width:0}
+.hr-bar small{white-space:nowrap}
+.hr-wl{display:block;height:12px;background:linear-gradient(90deg,var(--color-g400) calc(var(--w)*100% - 1.5px),var(--card-solid) 0 calc(var(--w)*100% + 1.5px),var(--color-steel) 0)}
+.hr-wl[data-none]{background:var(--rule)}
+.hr-fact{display:grid;justify-items:center;gap:3px}
+.hr-fact b{font:800 25px/1 var(--font-display)}
+.hr-val{display:grid;gap:4px;justify-items:end;white-space:nowrap}
+.hr-val b{font:800 34px/1 var(--font-display)}
+.hr-val b small{font:700 13px/1 var(--font-label);letter-spacing:.06em}
+
+/* the first three: bigger, in the metal of their numeral on the stage */
+.hr:is(.t1,.t2,.t3){min-height:112px}
+.hr:is(.t1,.t2,.t3) .hr-n{font-size:66px}.hr:is(.t1,.t2,.t3) .hr-em{width:92px;height:92px}
+.hr:is(.t1,.t2,.t3) .hr-who a{font-size:36px}.hr:is(.t1,.t2,.t3) .hr-val b{font-size:44px}
+.t1 .hr-n{color:var(--color-au600)}.t2 .hr-n{color:var(--fg3)}.t3 .hr-n{color:var(--color-au800)}
+[data-theme="dark"] .t1 .hr-n{color:var(--color-au400)}[data-theme="dark"] .t2 .hr-n{color:var(--color-silver)}[data-theme="dark"] .t3 .hr-n{color:var(--color-au600)}
+
+/* the player's own row */
+.hr.me{background:linear-gradient(var(--you-row),var(--you-row)),var(--card-solid);box-shadow:inset 0 0 0 2px var(--you-edge)}
+.hr.me .hr-n{color:var(--green-ink)}
+.hr.trying{z-index:3;background:color-mix(in srgb,var(--color-g400) 24%,var(--card-solid));box-shadow:inset 0 0 0 2px var(--color-g400),0 12px 24px rgba(3,5,4,.2)}
+.hall-more{display:grid;place-items:center;border-top:1px solid var(--rule2)}
+
+/* narrower columns drop the mission count, it is on the player's page */
+@container hl (max-width:1080px){
+  .hr{grid-template-columns:44px 64px minmax(110px,1fr) minmax(140px,1fr) 136px;column-gap:12px;padding-right:18px}
+  .hr-fact{display:none}
+  .hr-em,.hr:is(.t1,.t2,.t3) .hr-em{width:64px;height:64px}
+  .hr:is(.t1,.t2,.t3) .hr-n{font-size:54px}.hr:is(.t1,.t2,.t3) .hr-who a{font-size:31px}.hr:is(.t1,.t2,.t3) .hr-val b{font-size:36px}
+}
+@container hl (max-width:760px){
+  .hall{grid-template-columns:minmax(0,1fr)}
+  .hall-side{grid-template-rows:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hall-pic,.hall-crest{min-height:112px}.hall-crest{min-height:132px;overflow:hidden;place-content:center}.hall-crest>div{--s:min(100cqw,128cqh);margin:0}
+  .hall:is(.gold,.green,.steel,.low) .hall-plate{padding-top:12px}
+  .hall-plate{order:-1;align-content:center;padding:12px 14px}
+}
+
+/* try a move: stays in reach while the halls scroll */
+.rk-try{position:sticky;bottom:16px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 24px;padding:12px 18px 12px 22px;background:var(--color-g800);box-shadow:0 14px 30px rgba(3,5,4,.34)}
+.rk-you{display:flex;align-items:center;gap:16px;min-width:0}
+.rk-you>b{min-width:62px;font:800 50px/.8 var(--font-display);color:var(--color-au400)}
+.rk-you span{font:500 14.5px/1.35 var(--font-label);color:var(--color-silver)}
+.rk-you strong{display:block;font:700 17px/1.25 var(--font-label);color:var(--color-pearl)}
+.rk-moves{display:flex;gap:6px}
+.rk-moves button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;min-width:92px;min-height:50px;align-content:center;padding:7px 12px;background:rgba(245,245,240,.09);transition:background var(--t-fast),color var(--t-fast)}
+.rk-moves b{font:800 19px/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.rk-moves span{font:600 13px/1 var(--font-label);color:var(--color-silver);white-space:nowrap}
+.rk-moves button:hover{background:rgba(245,245,240,.18)}
+.rk-moves button:focus-visible{outline:2.5px solid var(--color-au400);outline-offset:2px}
+.rk-moves button[aria-pressed="true"]{background:var(--color-pearl);color:var(--color-g800)}.rk-moves button[aria-pressed="true"] span{color:var(--color-g800)}
+.rk-none{color:var(--fg2)}
+
+/* ── Boards that open later ── */
+.lb-soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);min-height:420px;background:var(--color-g800);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.lb-soon>div{display:grid;align-content:center;justify-items:start;gap:16px;padding:36px clamp(20px,3vw,44px)}
+.lb-soon h2{font:800 clamp(34px,3.6vw,52px)/.95 var(--font-display);text-transform:uppercase;text-wrap:balance}
+.lb-soon p{color:var(--color-silver);max-width:44ch}
+.lb-soon img{width:100%;height:100%;object-fit:cover}
+
+@media (max-width:1279px){.rk-try{grid-template-columns:minmax(0,1fr) auto}.rk-go{display:none}}
+@media (max-width:1023px){.rk-try{bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+/* phones: same stage, same halls; the bar sits under the name */
+@media (max-width:719px){
+  .lb-page{gap:18px}
+  .lb-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lb-bar .seg{grid-column:1/-1;display:grid;grid-template-columns:auto auto auto auto}
+  .lb-bar .seg>button{padding:13px 4px;text-align:center;letter-spacing:.05em;white-space:nowrap}
+  .lb-bar .inp{width:100%!important;min-width:0}
+  .ls{margin:0 -16px}
+  .ls-pic{aspect-ratio:1300/1080}
+  .ls-p.a1{--h:.74;--x:.545}.ls-p.a2{--h:.93;--x:.2}.ls-p.a3{--h:.87;--x:.82}
+  .ls-num,.ls-num.n1{height:27%}.ls-num.n2{left:2%}.ls-num.n1{left:33.6%}.ls-num.n3{left:69%}
+  .ls-names li{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 10px 14px;justify-items:center;text-align:center}
+  .ls-names li>*{grid-row:auto!important;grid-column:1!important;justify-self:center!important}
+  .ls-names em{display:none}
+  .hl-head h2{font-size:29px}
+  .hl-all{margin:0 -16px;gap:18px}
+  .hall-plate{column-gap:10px;padding:12px 10px}.hall-plate img{width:42px;height:42px}.hall-plate h3{font-size:26px}
+  .hr{grid-template-columns:40px 60px minmax(0,1fr) auto;gap:8px 10px;padding:12px 16px 14px 8px;min-height:0}
+  .hr-n{font-size:34px}.hr-em,.hr:is(.t1,.t2,.t3) .hr-em{width:60px;height:60px}
+  .hr-n,.hr-em{grid-row:1/3}
+  .hr-who a{font-size:25px}.hr-val b{font-size:28px}
+  .hr:is(.t1,.t2,.t3) .hr-who a{font-size:29px}.hr:is(.t1,.t2,.t3) .hr-val b{font-size:32px}
+  .hr small{font-size:13px}
+  .hr-val{align-self:start}.hr-who{align-self:start}
+  .hr-val>small{display:none}
+  .hr-bar{grid-column:3/5;grid-row:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+  .rk-try{grid-template-columns:minmax(0,1fr);margin:0 -8px;padding:12px 12px 12px;gap:10px;bottom:calc(68px + env(safe-area-inset-bottom))}
+  .rk-you>b{min-width:50px;font-size:40px}.rk-you span{font-size:13.5px}.rk-you strong{font-size:16px}
+  .rk-moves{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+  .rk-moves button{min-width:0;padding:7px 8px;min-height:46px}.rk-moves b{font-size:17px}.rk-moves span{font-size:12px;letter-spacing:-.01em}
+  .lb-soon{grid-template-columns:1fr;margin:0 -16px;clip-path:none}
+  .lb-soon img{order:-1;height:240px}
+}
+@media (prefers-reduced-motion:reduce){.ls-p{animation:none}.hr,.hr-em{transition:none}}

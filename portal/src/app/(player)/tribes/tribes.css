@@ -1,0 +1,55 @@
+/* Tribes overview: two equal cards, mirrored, so dragon and lion face each other. No words on the pictures. */
+.tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tw-card{--fw:52%;position:relative;display:grid;grid-template-columns:var(--fw) minmax(0,1fr);grid-template-rows:clamp(220px,19.5vw,340px) auto;grid-template-areas:"b b" "f i";container-type:inline-size;min-width:0;background:var(--card-solid);color:var(--fg);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.tw-card[data-t="gold"]{grid-template-columns:minmax(0,1fr) var(--fw);grid-template-areas:"b b" "i f"}
+.tw-beast{grid-area:b;overflow:hidden;background:#F4F2EA}
+.tw-beast img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 60%;transition:transform 1s var(--ease)}
+.tw-card[data-t="green"] .tw-beast{transform:scaleX(-1)}
+.tw-card:hover .tw-beast img{transform:scale(1.035)}
+/* the flag hangs from the top edge of the card, over picture and paper */
+.tw-flag{position:absolute;top:12px;left:0;width:var(--fw);padding:0 10px 0 18px;box-sizing:border-box}
+.tw-card[data-t="gold"] .tw-flag{left:auto;right:0;padding:0 18px 0 10px}
+.tw-flag img{max-width:400px;margin-inline:auto}
+.tw-in{grid-area:i;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:24px 22px 28px 8px}
+.tw-card[data-t="gold"] .tw-in{padding:24px 6px 28px 26px}
+.tw-in h2{font:800 clamp(34px,8.6cqw,58px)/.9 var(--font-display);text-transform:uppercase;text-wrap:balance}
+.tw-want{display:flex;align-items:center;gap:12px;font:600 16px/1.35 var(--font-label);color:var(--fg2)}
+.tw-want>b{font:800 64px/.8 var(--font-display);color:var(--fg)}
+.tw-want strong{font-weight:700;color:var(--fg)}
+.tw-when{display:flex;gap:7px;font:600 15px/1.35 var(--font-label);color:var(--fg2)}
+.tw-when:has(.ic){color:var(--green-ink)}.tw-when .ic{flex:none;margin-top:1px}
+.tw-in .btn{margin-top:auto}
+
+.tw-two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px 56px;margin-top:52px}
+.tw-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
+.tw-steps li{padding:15px 12px 0 0;border-top:6px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.tw-steps li[data-s="done"]{border-color:var(--color-g500)}
+.tw-steps li[data-s="now"]{border-color:var(--fg)}
+.tw-steps b{display:flex;align-items:center;gap:6px;font:800 25px/1 var(--font-display);text-transform:uppercase;color:var(--fg2)}
+.tw-steps [data-s="done"] b{color:var(--green-ink)}.tw-steps [data-s="now"] b{color:var(--fg)}
+.tw-steps span{display:block;margin-top:7px;font:600 15px/1.35 var(--font-label);color:var(--fg2);text-wrap:pretty}
+.tw-note{max-width:66ch;margin-top:20px;font-size:15.5px;line-height:1.55;color:var(--fg2)}
+.tw-table{margin-top:14px}
+.tw-table li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;border-bottom:1px solid var(--rule)}
+.tw-table img{width:44px;height:44px;object-fit:contain}
+.tw-table b{font:800 25px/1 var(--font-display);text-transform:uppercase}
+.tw-table span{font:600 15px/1 var(--font-label);color:var(--fg2)}
+.tw-table strong{margin-right:3px;font:800 30px/1 var(--font-display);color:var(--fg)}
+.tw-table+.tw-note{margin-top:14px}
+
+@media (max-width:1180px){.tw-two{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (max-width:820px){
+  .tw{grid-template-columns:minmax(0,1fr);gap:18px}
+  .tw-card{grid-template-rows:clamp(200px,52vw,360px) auto}
+}
+@media (max-width:640px){
+  .tw-card{--fw:50%}
+  .tw-in{gap:13px;padding:20px 16px 26px 8px}.tw-card[data-t="gold"] .tw-in{padding:20px 6px 26px 16px}
+  .tw-flag{padding:0 6px 0 10px}.tw-card[data-t="gold"] .tw-flag{padding:0 10px 0 6px}
+  .tw-want{flex-direction:column;align-items:flex-start;gap:8px;font-size:15px}
+  .tw-in .btn{padding-left:12px;letter-spacing:.06em}
+  .tw-two{margin-top:40px}
+  .tw-steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .tw-steps li{padding:0 0 20px 18px;border-top:0;border-left:6px solid color-mix(in srgb,var(--fg) 14%,transparent)}.tw-steps li:last-child{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.tw-beast img{transition:none}}

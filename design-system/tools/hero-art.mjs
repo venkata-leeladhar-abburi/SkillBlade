@@ -1,0 +1,12 @@
+// crops player art out of the brand posters: paints out the lettering with paper, turns the red rider green
+// Run: PLAYWRIGHT=<playwright-core folder> CHROME=<chrome executable> node design-system/tools/hero-art.mjs
+import fs from "node:fs";import path from "node:path";import {createRequire} from "node:module";import {fileURLToPath} from "node:url";
+const P=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..")+"/";const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT||"playwright-core");const b=await chromium.launch({executablePath:process.env.CHROME});const p=await b.newPage();
+const J=[{n:'blader',f:'IMG-20261218-WA0042.jpg',k:1024/733,c:[106,133,516,610],hide:[[60,205,200,205,208,300,206,324,182,384,60,384],[50,120,243,120,243,168,50,168]]},{n:'rider',f:'IMG-20261218-WA0049.jpg',k:1024/767,c:[205,246,580,700],hide:[[195,230,352,230,351,330,347,392,349,440,330,449,303,500,195,505]],green:1}];
+for(const j of J){const u='data:image/jpeg;base64,'+fs.readFileSync(P+'SB Assets/'+j.f).toString('base64');const o=await p.evaluate(async([u,j])=>{const i=new Image();i.src=u;await i.decode();const k=j.k,[x0,y0,x1,y1]=j.c.map(v=>v*k),w=Math.round(x1-x0),h=Math.round(y1-y0),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(i,-x0,-y0);
+ // paper colour: brightest common tone near the hidden area
+ const d=x.getImageData(0,0,w,h),a=d.data;let s=[0,0,0],n=0;for(let q=0;q<a.length;q+=4){const l=a[q]+a[q+1]+a[q+2];if(l>680&&l<720){s[0]+=a[q];s[1]+=a[q+1];s[2]+=a[q+2];n++}}const pc=s.map(v=>v/n);
+ for(const g of j.hide){const m=document.createElement('canvas');m.width=w;m.height=h;const y=m.getContext('2d');y.filter='blur(5px)';y.fillStyle=`rgb(${pc})`;y.beginPath();for(let q=0;q<g.length;q+=2)y.lineTo(g[q]*k-x0,g[q+1]*k-y0);y.fill();x.drawImage(m,0,0)}
+ if(j.green){const face=q=>{const X=(q/4%w+x0)/k,Y=(Math.floor(q/4/w)+y0)/k;return Math.max(0,1-Math.max(0,Math.hypot((X-398)/38,(Y-312)/34)-.75)*4)};const e=x.getImageData(0,0,w,h),z=e.data;for(let q=0;q<z.length;q+=4){const [r,gg,bb]=[z[q],z[q+1],z[q+2]],sat=Math.max(0,r-Math.max(gg,bb)*(1+.75*face(q)))/255;z[q]=r-(r-bb)*Math.min(1,sat*3.2)*.95;z[q+1]=gg+(r*.78-gg)*Math.min(1,sat*3.2);z[q+2]=bb+(r*.3-bb)*Math.min(1,sat*2.4)}x.putImageData(e,0,0)}
+ return [c.toDataURL('image/webp',.92),w,h,pc.map(Math.round)]},[u,j]);fs.writeFileSync(`${P}portal/public/poster-art/hero-${j.n}.webp`,Buffer.from(o[0].split(',')[1],'base64'));console.log(j.n,o.slice(1))}
+await b.close();

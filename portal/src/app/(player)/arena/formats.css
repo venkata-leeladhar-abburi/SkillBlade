@@ -1,0 +1,30 @@
+/* Match formats: four equal cards in one row. The rows inside are shared (subgrid), so every title, text and bar lines up.
+   Where four do not fit, the row stays one row and you swipe it. .row-x is also used by Your matches. */
+.ar-row{container-type:inline-size;min-width:0}
+.af{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 18px}
+.af-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;background:var(--card-solid);color:var(--fg);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.af-pic{aspect-ratio:4/3;overflow:hidden;background:var(--color-stone)}
+.af-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.af-card:hover .af-pic img{transform:scale(1.045)}
+.af-in{display:flex;flex-direction:column;padding:18px 20px 22px}
+.af-st{display:flex;align-items:center;gap:7px;font:700 15px/1 var(--font-label);color:var(--fg2)}
+.open .af-st{color:var(--green-ink)}
+.af-card h3{margin-top:10px;font:800 clamp(30px,3.3cqw,40px)/.95 var(--font-display);text-transform:uppercase;white-space:nowrap}
+.af-about{margin-top:9px;min-height:3em;font-size:15.5px;line-height:1.5;color:var(--fg2)}
+.af-facts{display:flex;gap:16px;margin:14px 0 16px}
+.af-facts b{font:800 21px/1 var(--font-display);white-space:nowrap}
+.af-facts b+b{padding-left:16px;border-left:1.5px solid var(--rule)}
+.af-foot{display:grid;gap:9px;margin-top:auto;padding-top:13px;border-top:1px solid var(--rule)}
+.af-foot p{font:600 14.5px/1.3 var(--font-label);color:var(--fg2)}
+.af-foot .btn{width:100%;min-height:48px;box-sizing:border-box}
+.af-gate{--p:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;box-sizing:border-box;padding:0 14px;font:600 15.5px/1 var(--font-label);color:var(--fg);background:linear-gradient(90deg,color-mix(in srgb,var(--color-g400) 30%,var(--card-solid)) calc(var(--p)*100%),color-mix(in srgb,var(--fg) 6%,var(--card-solid)) 0);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.af-gate b{font:800 21px/1 var(--font-display)}
+.af-gate .ic{color:var(--fg2)}
+
+@container (max-width:959px){
+  .row-x{grid-template-columns:none!important;grid-auto-flow:column;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0;scrollbar-width:thin;scrollbar-color:var(--fg3) transparent;padding-bottom:12px}
+  .row-x>li{scroll-snap-align:start}
+  .af{grid-auto-columns:clamp(258px,40cqw,320px);gap:0 14px}
+  .af-card h3{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.af-pic img{transition:none}}

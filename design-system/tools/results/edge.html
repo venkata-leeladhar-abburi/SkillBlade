@@ -1,0 +1,10 @@
+<!doctype html><style>html,body{margin:0;background:transparent}canvas{display:block}</style><canvas id=c></canvas><script>
+// Mask for the hero picture: a dry-brush edge. #l = left edge, #b = bottom edge. Opaque = show.
+let s=23;const r=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},N1=Array.from({length:300},()=>r()),nz=x=>{x=Math.abs(x);const i=x|0,f=x-i,k=f*f*(3-2*f);return N1[i%300]*(1-k)+N1[(i+1)%300]*k};
+const b=location.hash=='#b',w=b?1200:1600,h=b?900:1300,c=document.getElementById('c');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';
+const L=b?w:h,D=b?h:w,span=b?.13:.17;g.save();if(b){g.translate(0,h);g.rotate(-Math.PI/2)}
+g.fillRect(D*span,0,D,L);
+for(let i=0;i<1500;i++){const y=r()*L,q=y/L,reach=D*span*(1.05-.95*(.6*nz(q*9)+.4*nz(q*46+50)))-r()*D*.02,slope=-.06*(b?0:1);let x=D*(span+.02);g.beginPath();g.lineWidth=.8+r()*3.4;g.moveTo(x,y);
+ while(x>reach){const step=8+r()*40,k=1-(x-reach)/(D*span);x-=step;const yy=y+(D*span-x)*slope*-1;r()<k*.32?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}
+g.restore()
+</script>

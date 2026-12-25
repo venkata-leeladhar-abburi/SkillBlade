@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards, three styles · Skillblade</title>
+<meta name="description" content="Three styles of game cards for Skillblade: forged plates, arena console and arched banners, each with a mission, match, player, leaderboard, tribe and reward card.">
+<link rel="icon" type="image/png" href="assets/logo/skillblade-z.png">
+<link rel="preload" href="assets/fonts/saira-extra-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/saira-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira Extra Condensed";font-weight:700;font-display:swap;src:url("assets/fonts/saira-extra-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Extra Condensed";font-weight:800;font-display:swap;src:url("assets/fonts/saira-extra-condensed-800-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url("assets/fonts/saira-semi-condensed-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url("assets/fonts/saira-semi-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("assets/fonts/inter-latin.woff2") format("woff2")}
+:root{
+  --ink:#030504;--obsidian:#080B09;--night:#0E1511;--night2:#141D17;--pearl:#F5F5F0;--silver:#B7BEB9;--steel:#8E9691;
+  --g900:#011A08;--g800:#01320F;--g700:#024B18;--g600:#056221;--g500:#097526;--g400:#259F3C;--g300:#4CC468;--g200:#8AD99A;
+  --au800:#6D4913;--au700:#8A5E14;--au600:#B07A1C;--au500:#D29C27;--au400:#E7CA56;--au300:#F3DB7A;--au200:#FAEE9A;
+  --ember:#E0573A;
+  --fg:var(--pearl);--fg2:var(--silver);--rule:rgba(245,245,240,.10);--hair:rgba(231,202,86,.32);
+  --foil:linear-gradient(180deg,#FFF8D2 0%,#F7E08A 16%,#E7CA56 30%,#D29C27 49%,#8A5E14 52%,#B98522 64%,#E5C25A 82%,#FBF0AC 100%);
+  --gloss:linear-gradient(165deg,#3FB856 0%,#11772A 22%,#056221 44%,#024B18 68%,#01320F 100%);
+  --m-gold:linear-gradient(158deg,#FFF5CC 0%,#EFD27A 16%,#C9952C 42%,#7A5212 66%,#B98522 84%,#F3DB7A 100%);
+  --m-steel:linear-gradient(158deg,#FFFFFF 0%,#DCE1DE 18%,#98A19C 44%,#4A524E 68%,#8E9691 86%,#E6EAE7 100%);
+  --m-green:linear-gradient(158deg,#C9F2D1 0%,#4CC468 18%,#0B7A2C 44%,#023A13 68%,#167F33 86%,#8AD99A 100%);
+  --f-display:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --f-label:"Saira Semi Condensed","Arial Narrow",sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --t-fast:140ms;--t-base:240ms;
+  --gutter:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--fg);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;background:radial-gradient(46% 26% at 50% 0%,rgba(231,202,86,.12),transparent 72%),radial-gradient(80% 40% at 50% 100%,rgba(5,98,33,.2),transparent 70%),var(--ink);background-attachment:fixed;caret-color:var(--g300)}
+::selection{background:var(--au400);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#24332A;border:2px solid var(--ink)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--au400);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.spin{animation:spin 900ms linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── medallion (same as the design system, chapter 08) ── */
+.gi{--s:76px;--rim:url(assets/ornaments/hex-rim-gold.svg);--f1:#0A6125;--f2:#075119;--f3:#043B14;--f4:#07521E;--f5:#0B6629;--f6:#0E7530;--gf:url(#gr-glyph);position:relative;width:var(--s);height:var(--s);display:grid;place-items:center;isolation:isolate;flex:none}
+.gi::before,.gi::after{content:"";position:absolute;z-index:-1;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
+.gi::before{inset:0;background:var(--rim) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.gi::after{inset:calc(var(--s) * .064);background:radial-gradient(circle at 50% 46%,transparent 34%,rgba(0,6,2,.42) 100%),conic-gradient(var(--f1) 0 60deg,var(--f2) 0 120deg,var(--f3) 0 180deg,var(--f4) 0 240deg,var(--f5) 0 300deg,var(--f6) 0)}
+.gi svg{width:58%;height:58%;overflow:visible;fill:var(--gf);stroke:none}
+.gi svg use{filter:url(#f-glyph)}
+.gi.gold{--f1:#5E3E10;--f2:#4A300B;--f3:#2E1D06;--f4:#3F2909;--f5:#56390E;--f6:#6E4A14}
+.gi.steel{--rim:url(assets/ornaments/hex-rim-steel.svg);--f1:#323C37;--f2:#262E2A;--f3:#161B18;--f4:#202724;--f5:#2D3632;--f6:#3B4641;--gf:url(#gr-glyph-s)}
+.gi.xs{--s:34px;font:800 15px/1 var(--f-display);color:var(--au300)}
+.gi.sm{--s:46px}.gi.sm svg{width:60%;height:60%}
+.gi.md{--s:62px}.gi.lg{--s:88px}.gi.xl{--s:112px}
+
+/* ── buttons (same as the design system) ── */
+.btn{--bn:10px;--edge:linear-gradient(180deg,#FFF3BC,#E7CA56 30%,#8A5E14 62%,#D29C27);--fill:var(--gloss);--sheen:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;border:0;background:none;color:var(--pearl);font:700 12.5px/1 var(--f-label);letter-spacing:.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.45);transition:transform var(--t-fast) var(--ease),filter var(--t-base) var(--ease)}
+.btn::before,.btn::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--bn) 0,100% 0,100% calc(100% - var(--bn)),calc(100% - var(--bn)) 100%,0 100%,0 var(--bn))}
+.btn::before{inset:0;background:var(--edge)}
+.btn::after{inset:1.5px;background:var(--sheen) 120% 0/260% 100% no-repeat,var(--fill);clip-path:polygon(calc(var(--bn) - .6px) 0,100% 0,100% calc(100% - var(--bn) + .6px),calc(100% - var(--bn) + .6px) 100%,0 100%,0 calc(var(--bn) - .6px));transition:background-position .9s var(--ease)}
+.btn:hover{transform:translateY(-2px);filter:drop-shadow(0 10px 22px rgba(37,159,60,.38))}
+.btn:hover::after{background-position:-60% 0,0 0}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn[disabled]{cursor:default;transform:none;filter:saturate(.6) brightness(.85)}
+.btn-gold{--fill:linear-gradient(180deg,#FFF7D0 0%,#F8E190 20%,#EDC965 46%,#DFAF43 74%,#C8922E 100%);--edge:linear-gradient(180deg,#FFFBE6,#C8922E 55%,#6D4913);color:#2A1A02;text-shadow:0 1px 0 rgba(255,250,224,.6)}
+.btn-gold:hover{filter:drop-shadow(0 10px 24px rgba(231,202,86,.42))}
+.btn-ghost{--fill:linear-gradient(180deg,rgba(14,21,17,.96),rgba(5,8,6,.96));color:var(--pearl)}
+.btn-ghost:hover{filter:drop-shadow(0 8px 20px rgba(231,202,86,.2))}
+.btn-text{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 0;font:700 11.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);border-bottom:1px solid var(--hair)}
+.btn-text:hover{color:var(--au300)}
+.btn-text:focus-visible{outline:2px solid var(--au400);outline-offset:3px}
+.seg{display:inline-flex;border:1px solid var(--hair)}
+.seg button{all:unset;cursor:pointer;padding:8px 12px;font:700 11px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);transition:color var(--t-fast),background var(--t-fast)}
+.seg button:hover{color:var(--pearl)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FFF3C4,#EDCF68 40%,#D29C27);color:#1C1303}
+.cc>.seg{align-self:flex-start}
+.seg button:focus-visible{outline:2px solid var(--au400);outline-offset:2px}
+
+/* toggles: a button shows .off or .on by its pressed state */
+[data-act="toggle"] .on,[data-act="toggle"][aria-pressed="true"] .off{display:none}
+[data-act="toggle"][aria-pressed="true"] .on{display:inline-flex;align-items:center;gap:8px}
+/* match, reward: one card, several states */
+[data-show]{display:none!important}
+[data-state="idle"] [data-show~="idle"],[data-state="wait"] [data-show~="wait"],[data-state="found"] [data-show~="found"],[data-state="live"] [data-show~="live"],
+[data-state="ready"] [data-show~="ready"],[data-state="opening"] [data-show~="opening"],[data-state="open"] [data-show~="open"]{display:revert!important}
+button[data-show]{display:none!important}
+[data-state="idle"] button[data-show~="idle"],[data-state="wait"] button[data-show~="wait"],[data-state="found"] button[data-show~="found"],[data-state="live"] button[data-show~="live"],[data-state="ready"] button[data-show~="ready"],[data-state="open"] button[data-show~="open"]{display:inline-flex!important}
+
+/* ── shared parts ── */
+.av{--s:44px;--rim:linear-gradient(160deg,#FFF3C4,#E7CA56 30%,#8A5E14 70%,#D29C27);position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);background:var(--rim)}
+.av i{position:absolute;inset:calc(var(--s) * .075);display:grid;place-items:center;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);background:radial-gradient(circle at 50% 28%,#1C6B36,#052810 72%);font:800 calc(var(--s) * .38)/1 var(--f-display);font-style:normal;color:var(--pearl);letter-spacing:.02em}
+.av.steel{--rim:var(--m-steel)}.av.steel i{background:radial-gradient(circle at 50% 28%,#46504B,#121715 72%)}
+.av.gold i{background:radial-gradient(circle at 50% 28%,#7A5414,#2E1D06 72%);color:var(--au200)}
+.track{--p:.5;position:relative;height:12px;margin:26px 0 8px}
+.track::before{content:"";position:absolute;inset:0;background:#020403;box-shadow:inset 0 1px 3px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.06);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.track>i{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px) * var(--p));background:linear-gradient(90deg,#056221,#259F3C 55%,#8AD99A);box-shadow:0 0 12px rgba(76,196,104,.45);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);transition:width .9s var(--ease)}
+.track>i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.18) 40% 46%,transparent 46%) 0 0/14px 100%}
+.track .stop{position:absolute;top:50%;left:calc(var(--at) * 100%);width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:#0B0F0D;border:1.5px solid #5D6662;z-index:1}
+.track .stop.hit{background:linear-gradient(135deg,#FFF3C4,#D29C27 60%,#8A5E14);border-color:#2A1A02}
+.track .tag{position:absolute;left:calc((100% - 6px) * var(--p) + 3px);bottom:calc(100% + 7px);transform:translateX(-50%);padding:3px 7px;font:700 11px/1 var(--f-label);letter-spacing:.08em;color:var(--pearl);background:#0E1511;border:1px solid rgba(76,196,104,.55);white-space:nowrap;transition:left .9s var(--ease)}
+.track .tag::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:6px;background:#0E1511;border:1px solid rgba(76,196,104,.55);border-top:0;border-left:0;transform:translate(-50%,-3px) rotate(45deg)}
+.rubric{display:flex;gap:2px;height:8px;margin:12px 0 10px}
+.rubric i{flex:var(--w);background:linear-gradient(180deg,#F3DB7A,#B07A1C)}
+.rubric i:nth-child(even){background:linear-gradient(180deg,#8AD99A,#097526)}
+.rublist{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 11.5px/1.4 var(--f-label);letter-spacing:.06em;color:var(--fg2)}
+.rublist b{color:var(--pearl);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;font:700 10.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap}
+.chip.live{color:var(--g300)}.chip.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 rgba(76,196,104,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(76,196,104,0)}100%{box-shadow:0 0 0 0 rgba(76,196,104,0)}}
+.chip.gold{color:var(--au400)}.chip.dim{color:var(--steel)}
+.up{color:var(--g300)}.down{color:var(--ember)}
+.mv{display:inline-flex;align-items:center;gap:2px;font:700 11px/1 var(--f-label)}
+.mv .ic{width:13px;height:13px;stroke-width:2.2}
+.mv.flat{color:var(--steel)}
+.rkimg{width:26px;height:26px;flex:none}
+.avs{display:flex;align-items:center}
+.avs .av{--s:34px;margin-right:-5px}
+.avs .more{margin-left:12px;font:700 12px/1 var(--f-label);letter-spacing:.08em;color:var(--fg2)}
+
+/* ── page ── */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gutter);border-bottom:1px solid var(--rule)}
+.bar img{width:34px}
+.back{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--fg2);padding:10px 0}
+.back:hover{color:var(--au300)}
+main{max-width:1240px;margin:0 auto;padding:0 var(--gutter) 120px}
+.intro{padding:clamp(56px,8vw,104px) 0 clamp(24px,3vw,40px)}
+h1{font:800 clamp(52px,7.6vw,108px)/.86 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.lede{margin-top:22px;max-width:64ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--fg2)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.jump a{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;font:700 12.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--hair);background:rgba(14,21,17,.6);transition:border-color .2s,background .2s}
+.jump a:hover{border-color:var(--au400);background:rgba(231,202,86,.08)}
+.jump b{font:800 19px/1 var(--f-display);color:var(--au400)}
+.sample{margin-top:18px;font-size:13.5px;color:var(--fg2)}
+.style{padding-top:clamp(72px,9vw,120px)}
+.s-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:start;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.s-num{font:800 clamp(84px,9.4vw,132px)/.76 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));user-select:none}
+.s-head h2{font:800 clamp(38px,4.8vw,66px)/.9 var(--f-display);text-transform:uppercase}
+.s-head p{margin-top:14px;max-width:64ch;color:var(--fg2)}
+.best{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.best span{padding:6px 10px;font:700 11px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--au300);background:rgba(231,202,86,.07);border:1px solid rgba(231,202,86,.22)}
+.layout-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:34px 0 0}
+.layout-h h3{font:700 clamp(17px,1.5vw,20px)/1.2 var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.layout-h p{font-size:14px;color:var(--fg2)}
+
+/* ═════════ 1 · FORGED PLATES ═════════ */
+.f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:76px;align-items:start}
+.f-grid>.col{display:flex;flex-direction:column;gap:84px}
+.fc{--n:20px;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:14px;padding:62px 24px 26px;text-align:center;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
+.fc::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(var(--n) 0,100% 0,100% calc(100% - var(--n)),calc(100% - var(--n)) 100%,0 100%,0 var(--n));background:var(--frame,var(--m-gold))}
+.fc::after{content:"";position:absolute;inset:3px;z-index:-1;clip-path:polygon(calc(var(--n) - 1.25px) 0,100% 0,100% calc(100% - var(--n) + 1.25px),calc(100% - var(--n) + 1.25px) 100%,0 100%,0 calc(var(--n) - 1.25px));background:radial-gradient(110% 46% at 50% 0%,var(--glow,rgba(37,159,60,.42)),transparent 62%),linear-gradient(180deg,var(--field1,#073019) 0%,var(--field2,#041409) 52%,#030705 100%);box-shadow:inset 0 0 0 1px rgba(1,8,3,.92),inset 0 2px 0 1px rgba(255,244,200,.1)}
+.fc .sheen{position:absolute;inset:3px;z-index:4;pointer-events:none;clip-path:polygon(calc(var(--n) - 1.25px) 0,100% 0,100% calc(100% - var(--n) + 1.25px),calc(100% - var(--n) + 1.25px) 100%,0 100%,0 calc(var(--n) - 1.25px));background:radial-gradient(46% 34% at var(--mx,50%) var(--my,0%),rgba(255,240,196,.13),transparent 70%);opacity:0;transition:opacity .4s}
+.fc:hover .sheen{opacity:1}
+.fc:hover{transition-duration:.18s}
+.fc-crest{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:grid;place-items:center;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.fc-crest::before{content:"";position:absolute;width:190px;height:2px;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(255,240,190,.75) 30%,rgba(255,240,190,.75) 70%,transparent);z-index:-1;opacity:.7}
+.fc h3{font:800 clamp(28px,2.5vw,36px)/.92 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.fc .m{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.3 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.fc .m .gi.xs{--s:28px;font-size:13px}
+.fc .sep{position:relative;width:100%;height:1px;margin:2px 0;background:linear-gradient(90deg,transparent,rgba(231,202,86,.45) 20%,rgba(231,202,86,.45) 80%,transparent)}
+.fc .sep::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#FFF3C4,#D29C27);box-shadow:0 0 0 2px #041209}
+.fc .big{display:flex;align-items:baseline;gap:8px;font:800 clamp(48px,4.4vw,64px)/.86 var(--f-display)}
+.fc .big small{font:700 14px/1 var(--f-label);letter-spacing:.16em;color:var(--au300)}
+.fc .stats{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));width:100%}
+.fc .stats>div{padding:4px 8px}
+.fc .stats>div+div{border-left:1px solid var(--rule)}
+.fc .stats dt{font:700 10.5px/1.2 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.fc .stats dd{margin-top:6px;font:800 26px/1 var(--f-display)}
+.fc .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+.fc .brief{width:100%;text-align:left;padding:14px;background:rgba(0,0,0,.35);border:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--fg2)}
+.fc .brief p+p{margin-top:8px}
+.fc[data-card="mission"] .acts [aria-pressed="true"]{--fill:var(--gloss);--edge:linear-gradient(180deg,#C9F2D1,#259F3C 50%,#024B18);color:var(--pearl);text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.fc .note{font-size:13.5px;line-height:1.45;color:var(--fg2);max-width:34ch}
+/* forged · match */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:100%}
+.vs .side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.vs .side b{font:800 21px/1 var(--f-display);text-transform:uppercase}
+.vs .side span{font:700 12px/1 var(--f-label);letter-spacing:.08em;color:var(--fg2)}
+.vs .av{--s:64px;transition:filter .4s}
+.vs .x{font:800 44px/.8 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 4px}
+[data-state="live"] .vs .av,[data-state="found"] .vs .av{filter:drop-shadow(0 0 10px rgba(76,196,104,.8))}
+.stakes{display:flex;justify-content:center;gap:18px;font:700 12.5px/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.stakes span{display:inline-flex;align-items:center;gap:6px}
+.status{font:700 13px/1.2 var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+.status b{color:var(--pearl)}
+[data-state="found"] .status{color:var(--g300)}
+/* forged · player flip */
+.flip{display:grid;align-items:stretch}
+.flip>.fc{grid-area:1/1;backface-visibility:hidden;transition:transform .8s var(--ease),visibility 0s .4s}
+.flip>.back{transform:perspective(1300px) rotateY(180deg);visibility:hidden}
+.flip.is-flipped>.front{transform:perspective(1300px) rotateY(-180deg);visibility:hidden}
+.flip.is-flipped>.back{transform:perspective(1300px) rotateY(0);visibility:visible}
+.fc .who{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fc .idline{font:700 12.5px/1 var(--f-label);letter-spacing:.14em;color:var(--fg2)}
+.fc .rankrow{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:rgba(0,0,0,.3);border:1px solid rgba(76,196,104,.3)}
+.fc .rankrow img{width:48px;height:48px}
+.fc .rankrow b{display:block;font:800 22px/1 var(--f-display);text-transform:uppercase;color:var(--g300);text-align:left}
+.fc .rankrow span{display:block;margin-top:3px;font:700 11px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);text-align:left}
+.fc .trackbox{width:100%}
+.fc .trackbox .ends{display:flex;justify-content:space-between;font:700 10.5px/1 var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+.fc .bigstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;width:100%;background:var(--rule);border:1px solid var(--rule)}
+.fc .bigstats>div{padding:14px 10px;background:#041409}
+.fc .bigstats dt{font:700 10.5px/1.2 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.fc .bigstats dd{margin-top:6px;font:800 30px/1 var(--f-display)}
+/* forged · leaderboard */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;width:100%}
+.podium .pl{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.podium .pl b{font:800 16px/1 var(--f-display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.podium .pl span{font:700 11px/1 var(--f-label);letter-spacing:.06em;color:var(--fg2)}
+.podium .ped{width:100%;display:grid;place-items:center;font:800 22px/1 var(--f-display);color:#2A1A02;background:var(--m-gold);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%,0 8px)}
+.podium .p1 .ped{height:54px}.podium .p2 .ped{height:38px;background:var(--m-steel)}.podium .p3 .ped{height:28px;background:linear-gradient(158deg,#F4C9A0,#B9773C 40%,#6B3E17 70%,#C88A55)}
+.podium .p1 .av{--s:58px}
+.podium .crown{width:26px;height:26px;margin-bottom:-4px;fill:url(#gr-glyph)}
+.lbrows{width:100%;display:grid;gap:2px;text-align:left}
+.lbrows li{display:grid;grid-template-columns:24px 26px minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 10px;background:rgba(0,0,0,.28);font-size:14px}
+.lbrows li>i{font:800 17px/1 var(--f-display);font-style:normal;color:var(--fg2);text-align:center}
+.lbrows li>span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrows li>em{font:700 13px/1 var(--f-label);font-style:normal;letter-spacing:.06em;color:var(--au300)}
+.lbrows li.you{background:linear-gradient(90deg,rgba(37,159,60,.3),rgba(37,159,60,.08));box-shadow:inset 0 0 0 1px rgba(76,196,104,.5)}
+.lbrows li.gap{background:none;padding:0;height:10px;display:block;text-align:center;line-height:0}
+.lbrows li.gap::before{content:"";display:inline-block;width:40%;border-top:1px dashed var(--rule)}
+/* forged · tribe */
+.fc[data-card="tribe"]{--frame:var(--tframe,var(--m-green));--glow:var(--tglow,rgba(37,159,60,.5))}
+.fc .crestimg{width:118px;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.fc[data-card="tribe"] .fc-crest::before{width:220px}
+.elite{display:flex;flex-direction:column;align-items:center;gap:8px}
+.elite .lab{font:700 10.5px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--fg2)}
+/* forged · reward */
+.fc[data-card="reward"]{--frame:var(--m-steel);--glow:rgba(183,190,185,.16)}
+.fc[data-card="reward"][data-state="open"]{--frame:var(--m-gold);--glow:rgba(231,202,86,.34)}
+.reveal{position:relative;display:grid;place-items:center}
+.reveal>*{grid-area:1/1}
+.reveal .rays{width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(250,238,154,.22) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);opacity:0;transform:scale(.4)}
+.reveal .gl{width:42px;height:42px;opacity:0;transform:translate(40px,-34px) scale(.4)}
+.reveal .seal,.reveal .prize{transition:transform .6s var(--spring),opacity .4s}
+.reveal .prize{opacity:0;transform:scale(.3) rotate(-20deg)}
+[data-state="opening"] .reveal .seal{animation:shake .5s ease-in-out both}
+[data-state="open"] .reveal .seal{opacity:0;transform:scale(1.6)}
+[data-state="open"] .reveal .prize{opacity:1;transform:none}
+[data-state="open"] .reveal .rays{opacity:1;transform:none;transition:opacity .8s,transform 1s var(--ease);animation:turn 24s linear infinite}
+[data-state="open"] .reveal .gl{opacity:1;transform:translate(40px,-34px) scale(1);transition:opacity .4s .5s,transform .6s .5s var(--spring)}
+@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg) scale(1.06)}}
+@keyframes turn{to{rotate:360deg}}
+
+/* ═════════ 2 · ARENA CONSOLE ═════════ */
+.c-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
+.c-grid>[data-card="player"]{grid-column:1/8}
+.c-grid>[data-card="match"]{grid-column:8/13}
+.c-grid>[data-card="mission"]{grid-column:1/8}
+.c-grid>[data-card="board"]{grid-column:8/13;grid-row:2/4}
+.c-grid>[data-card="reward"]{grid-column:1/8}
+.c-grid>[data-card="tribe"]{grid-column:1/13}
+.cc{position:relative;display:flex;flex-direction:column;gap:16px;padding:18px 20px 20px;background:linear-gradient(180deg,#0D1410,#070A08);border:1px solid rgba(245,245,240,.09);border-radius:3px;transition:border-color .3s,background .3s}
+.cc::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(231,202,86,.85),transparent);background-size:200% 100%;background-position:50% 0}
+.cc::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#FFF3C4,#D29C27);box-shadow:0 0 0 2px #070A08}
+.cc:hover{border-color:rgba(231,202,86,.28);background:linear-gradient(180deg,#0F1812,#070A08)}
+.cc-head{display:flex;align-items:center;gap:14px}
+.cc-head>div{min-width:0;flex:1}
+.cc-head h3{font:800 25px/1 var(--f-display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-head p{margin-top:5px;font:600 11.5px/1.2 var(--f-label);letter-spacing:.13em;text-transform:uppercase;color:var(--fg2)}
+.cc-head .seg{flex:none}
+.cc .kv{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:1px;background:rgba(245,245,240,.07);border:1px solid rgba(245,245,240,.07)}
+.cc .kv>div{padding:10px 12px;background:#080C0A}
+.cc .kv dt{font:700 10px/1.2 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.cc .kv dd{margin-top:6px;font:800 24px/1 var(--f-display)}
+.cc .kv dd small{font:700 11px/1 var(--f-label);letter-spacing:.12em;color:var(--fg2);margin-left:3px}
+.fuller{--p:.5;position:relative;height:10px;background:#020403;box-shadow:inset 0 1px 3px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.05)}
+.fuller::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 1px),rgba(245,245,240,.12) 0) 0 0/10% 100%;pointer-events:none}
+.fuller>i{position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 4px) * var(--p));background:linear-gradient(90deg,#056221,#4CC468);box-shadow:0 0 10px rgba(76,196,104,.5);transition:width .9s var(--ease)}
+.fuller.gold>i{background:linear-gradient(90deg,#8A5E14,#E7CA56);box-shadow:0 0 10px rgba(231,202,86,.45)}
+.fl-lab{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;margin-bottom:7px;font:700 10.5px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.fl-lab b{color:var(--pearl);font-weight:700}
+.cc .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto}
+.cc .foot .status{font-size:12px}
+.cc .acts{display:flex;gap:10px;flex-wrap:wrap}
+.cc .brief{padding:12px 14px;background:#050806;border:1px solid rgba(245,245,240,.07);font-size:14px;line-height:1.5;color:var(--fg2)}
+.cc[data-card="mission"] .acts [aria-pressed="true"]{--fill:linear-gradient(180deg,rgba(14,21,17,.96),rgba(5,8,6,.96));--edge:linear-gradient(180deg,#8AD99A,#259F3C 55%,#024B18);color:var(--g300)}
+/* console · match */
+.sb{display:grid;gap:2px}
+.sb .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;background:#080C0A}
+.sb .row b{font:800 20px/1 var(--f-display);text-transform:uppercase}
+.sb .row small{display:block;margin-top:3px;font:700 10.5px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.sb .row em{font:800 22px/1 var(--f-display);font-style:normal}
+.sb .vsl{display:flex;align-items:center;gap:10px;font:800 13px/1 var(--f-display);letter-spacing:.2em;color:var(--au400);padding:2px 12px}
+.sb .vsl::before,.sb .vsl::after{content:"";flex:1;height:1px;background:rgba(231,202,86,.28)}
+.stake{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;font:700 12px/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.stake .bar2{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:8px;width:min(220px,40vw)}
+.stake .bar2 i:first-child{background:linear-gradient(90deg,transparent,var(--ember))}
+.stake .bar2 i:last-child{background:linear-gradient(90deg,var(--g400),transparent)}
+.stake span:first-child{text-align:right}
+/* console · player */
+.cc .pid{display:flex;align-items:center;gap:16px}
+.cc .pid .av{--s:64px}
+.cc .pid h3{font-size:30px}
+.cc .tier{display:flex;align-items:center;gap:10px;margin-left:auto;padding:8px 12px 8px 8px;border:1px solid rgba(76,196,104,.35);background:rgba(37,159,60,.08)}
+.cc .tier img{width:40px;height:40px}
+.cc .tier b{display:block;font:800 18px/1 var(--f-display);text-transform:uppercase;color:var(--g300)}
+.cc .tier span{display:block;margin-top:3px;font:700 10.5px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.cc .track{margin-top:30px}
+/* console · leaderboard */
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{padding:0 10px 8px;font:700 10px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);text-align:left;border-bottom:1px solid var(--rule)}
+.ctab th.r,.ctab td.r{text-align:right}
+.ctab td{padding:9px 10px;border-bottom:1px solid rgba(245,245,240,.05);white-space:nowrap}
+.ctab td.n{font:800 17px/1 var(--f-display);color:var(--fg2);width:30px}
+.ctab td.p{display:flex;align-items:center;gap:10px;font-weight:600}
+.ctab td.z{font:700 13.5px/1 var(--f-label);letter-spacing:.04em}
+.ctab tbody tr{transition:background .2s}
+.ctab tbody tr:hover{background:rgba(245,245,240,.04)}
+.ctab tr.you td{background:rgba(37,159,60,.14);border-bottom-color:rgba(76,196,104,.4)}
+.ctab tr.you td:first-child{box-shadow:inset 2px 0 0 transparent}
+.ctab tr.you{outline:1px solid rgba(76,196,104,.45);outline-offset:-1px}
+.ctab tr.gap td{padding:2px;border:0;text-align:center;color:var(--steel);font:700 12px/1 var(--f-label);letter-spacing:.3em}
+.cc[data-card="board"] .tabwrap{flex:1}
+/* console · tribe */
+.tug{display:grid;gap:8px}
+.tug .ends{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tug .ends div{display:flex;align-items:center;gap:10px}
+.tug .ends img{width:34px;height:auto}
+.tug .ends b{font:800 20px/1 var(--f-display);text-transform:uppercase}
+.tug .ends span{display:block;font:700 12px/1 var(--f-label);letter-spacing:.06em;color:var(--fg2);margin-top:3px}
+.tug .ends div:last-child{text-align:right;flex-direction:row-reverse}
+.tug .tugbar{position:relative;display:flex;height:14px;background:#020403;box-shadow:inset 0 1px 3px rgba(0,0,0,.9)}
+.tug .tugbar i{display:block;flex-basis:0;height:100%;transition:flex-grow .9s var(--ease)}
+.tug .tugbar i:first-child{background:linear-gradient(90deg,#024B18,#259F3C)}
+.tug .tugbar i:last-child{background:linear-gradient(90deg,#D29C27,#8A5E14)}
+.tug .tugbar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--pearl);transform:translateX(-50%);box-shadow:0 0 8px rgba(255,255,255,.6)}
+.tug .lead{font:700 11.5px/1.2 var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);text-align:center}
+.ctribe{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+.ctribe .side{display:flex;flex-direction:column;gap:14px}
+/* console · reward */
+.cr{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.cr .reveal .rays{width:170px;height:170px}
+.cr .reveal .gl{width:26px;height:26px;transform:translate(26px,-24px) scale(.4)}
+[data-state="open"] .cr .reveal .gl{transform:translate(26px,-24px) scale(1)}
+.cr p{font-size:14px;line-height:1.5;color:var(--fg2)}
+.cr .xpg{font:800 34px/1 var(--f-display)}
+
+/* ═════════ 3 · ARCHED BANNERS ═════════ */
+.b-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px clamp(18px,2.4vw,32px);margin-top:44px;align-items:start}
+.b-grid>:nth-child(3n+2){margin-top:-22px}
+.bc{--metal:var(--m-gold);--glow:rgba(231,202,86,.3);--ah:clamp(130px,13vw,170px);--tail:30px;position:relative;filter:drop-shadow(0 22px 30px rgba(0,0,0,.6));transition:transform .5s var(--spring),filter .4s}
+.bc:hover{transform:translateY(-6px);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px var(--glow))}
+.bc-frame{padding:3px;background:var(--metal);border-radius:50% 50% 0 0 / var(--ah) var(--ah) 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--tail)),50% 100%,0 calc(100% - var(--tail)))}
+.bc-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:100%;padding:0 22px calc(var(--tail) + 26px);text-align:center;border-radius:50% 50% 0 0 / calc(var(--ah) - 3px) calc(var(--ah) - 3px) 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--tail) + 1.5px),50% calc(100% - 3px),0 calc(100% - var(--tail) + 1.5px));background:linear-gradient(180deg,#06180C 0%,#030705 70%);overflow:hidden}
+.bc-in::before{content:"";position:absolute;inset:7px 7px auto;height:calc(var(--ah) + 60px);border-radius:50% 50% 0 0 / calc(var(--ah) - 8px) calc(var(--ah) - 8px) 0 0;border:1px solid rgba(231,202,86,.35);border-bottom:0;pointer-events:none}
+.bc-stage{position:relative;width:calc(100% + 44px);margin-inline:-22px;height:calc(var(--ah) + 74px);display:grid;place-items:center;margin-bottom:6px;background:radial-gradient(52% 50% at 50% 56%,var(--glow),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.bc-stage::before,.bc-stage::after{content:"";position:absolute;left:50%;top:56%;border-radius:50%;border:1px solid rgba(231,202,86,.22);transform:translate(-50%,-50%)}
+.bc-stage::before{width:150px;height:150px}
+.bc-stage::after{width:196px;height:196px;border-style:dashed;border-color:rgba(231,202,86,.14);animation:turn 60s linear infinite}
+.bc-stage>*{position:relative;z-index:1;margin-top:26px}
+.bc-num{position:absolute;left:50%;top:calc(var(--ah) + 74px);transform:translate(-50%,-50%);z-index:2}
+.bc h3{margin-top:12px;font:800 clamp(28px,2.4vw,34px)/.92 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.bc .m{font:600 11.5px/1.35 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.bc .line{width:70%;height:1px;background:linear-gradient(90deg,transparent,rgba(231,202,86,.45),transparent)}
+.bc .kv{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));width:100%}
+.bc .kv>div+div{border-left:1px solid var(--rule)}
+.bc .kv dt{font:700 10px/1.2 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.bc .kv dd{margin-top:5px;font:800 24px/1 var(--f-display)}
+.bc .acts{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.bc .brief{width:100%;padding:12px;text-align:left;background:rgba(0,0,0,.35);border:1px solid var(--rule);font-size:13.5px;line-height:1.5;color:var(--fg2)}
+.bc[data-card="mission"] .acts [aria-pressed="true"]{--fill:var(--gloss);--edge:linear-gradient(180deg,#C9F2D1,#259F3C 50%,#024B18);color:var(--pearl);text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.bc[data-card="player"]{--metal:var(--m-green);--glow:rgba(76,196,104,.35)}
+.bc[data-card="tribe"]{--metal:var(--tframe,var(--m-green));--glow:var(--tglow,rgba(76,196,104,.4))}
+.bc[data-card="reward"]{--metal:var(--m-steel);--glow:rgba(183,190,185,.18)}
+.bc[data-card="reward"][data-state="open"]{--metal:var(--m-gold);--glow:rgba(231,202,86,.38)}
+.bc .stagepl{display:grid;place-items:center}
+.bc .stagepl .av{--s:104px}
+.bc .stagepl img.rb{position:absolute;width:54px;height:54px;right:-20px;bottom:-12px}
+.bc .crestimg{width:120px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.bc .vsstage{display:flex;align-items:center;gap:8px}
+.bc .vsstage .av{--s:72px}
+.bc .vsstage .x{font:800 34px/.8 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bc .podium{margin-top:30px;width:min(100%,230px)}
+.bc .podium .ped{height:22px}.bc .podium .p1 .ped{height:36px}.bc .podium .p2 .ped{height:28px}.bc .podium .p3 .ped{height:20px}
+.bc .podium .pl b{font-size:14px}
+.bc .podium .av{--s:40px}.bc .podium .p1 .av{--s:52px}
+.bc .lbrows li{grid-template-columns:22px 22px minmax(0,1fr) auto;padding:7px 8px;font-size:13.5px}
+.bc .lbrows li .mv{display:none}
+.bc .reveal .rays{width:200px;height:200px}
+.bc .flip>.bc{grid-area:1/1}
+
+/* compare */
+.pick{margin-top:clamp(80px,10vw,128px)}
+.pick h2{font:800 clamp(38px,4.8vw,66px)/.9 var(--f-display);text-transform:uppercase}
+.pick>p{margin-top:12px;max-width:64ch;color:var(--fg2)}
+.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:28px}
+.pcard{padding:22px;border:1px solid var(--hair);background:linear-gradient(180deg,rgba(231,202,86,.06),rgba(14,21,17,.6))}
+.pcard .t{display:flex;align-items:baseline;gap:12px}
+.pcard .t b{font:800 52px/.8 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pcard .t span{font:700 15px/1.2 var(--f-label);letter-spacing:.12em;text-transform:uppercase}
+.pcard ul{margin-top:14px;display:grid;gap:8px;color:var(--fg2);font-size:15px}
+.pcard li{display:flex;gap:10px}
+.pcard li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--au400);transform:rotate(45deg)}
+.pcard li.minus::before{background:var(--steel);opacity:.7}
+.mix{margin-top:18px;padding:16px 18px;border:1px solid rgba(76,196,104,.35);background:rgba(37,159,60,.07);color:var(--fg2);max-width:80ch}
+.mix b{color:var(--pearl)}
+
+/* responsive */
+@media (max-width:1080px){
+  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:84px 22px}
+  .f-grid>.col{display:contents}
+  .c-grid{grid-template-columns:minmax(0,1fr)}
+  .c-grid>[data-card]{grid-column:auto!important;grid-row:auto!important}
+  .b-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-grid>:nth-child(3n+2){margin-top:0}
+  .pick-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .f-grid,.c-grid,.b-grid{grid-template-columns:1fr}
+  .f-grid{gap:68px}
+  .ctribe{grid-template-columns:1fr}
+  .cc .pid{flex-wrap:wrap}
+  .cc .tier{margin-left:0}
+  .cc .kv{--c:2!important}
+  .ctribe .kv{--c:3!important}
+  .stake{font-size:11px;letter-spacing:.06em}
+  .stake .bar2{width:22vw}
+  .tug .ends b{font-size:17px}
+  .cc-head{flex-wrap:wrap}
+  .b-grid>*{max-width:400px;width:100%;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gr-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#FFF6C4"/><stop offset=".3" stop-color="#E7CA56"/><stop offset=".55" stop-color="#D29C27"/><stop offset=".62" stop-color="#9A6A16"/><stop offset="1" stop-color="#F3DB7A"/></linearGradient>
+    <linearGradient id="gr-steel" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9CFCB"/><stop offset=".6" stop-color="#7C8580"/><stop offset="1" stop-color="#EEF0EE"/></linearGradient>
+    <linearGradient id="gr-orn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#FAEE9A"/><stop offset=".45" stop-color="#D29C27"/><stop offset=".55" stop-color="#8A5E14"/><stop offset="1" stop-color="#E7CA56"/></linearGradient>
+  </defs>
+  <symbol id="o-star" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12 16 12.9 12.9 16 12 24 11.1 16 8 12.9 0 12 8 11.1 11.1 8 12 0Z"/></symbol>
+  <symbol id="o-laurel" viewBox="0 0 200 200">
+    <g fill="url(#gr-orn)">
+      <g id="lau">
+        <path d="M96 186C52 176 22 140 20 92 19 70 25 50 36 32" fill="none" stroke="url(#gr-orn)" stroke-width="3.5"/>
+        <path d="M74 176c-14 2-26-3-34-12 13-3 25 1 34 12Z"/><path d="M54 162c-13-2-23-10-27-21 12 1 22 8 27 21Z"/><path d="M38 142c-11-5-17-15-18-26 11 4 17 13 18 26Z"/><path d="M28 118c-8-7-11-18-9-28 9 6 12 16 9 28Z"/><path d="M26 94c-5-9-5-20 0-29 7 8 7 18 0 29Z"/><path d="M30 70c-2-10 1-20 8-27 4 10 1 20-8 27Z"/>
+        <path d="M62 172c5-12 15-19 27-20-4 12-14 19-27 20Z"/><path d="M44 155c3-12 12-21 24-23-3 12-11 20-24 23Z"/><path d="M33 132c1-12 9-22 20-26-1 12-8 21-20 26Z"/><path d="M27 107c0-11 6-21 16-26 0 11-6 21-16 26Z"/><path d="M28 82c1-10 7-18 16-22-1 10-7 18-16 22Z"/>
+      </g>
+      <use href="#lau" transform="translate(200 0) scale(-1 1)"/>
+      <path d="M100 190 92 180h16Z"/>
+    </g>
+  </symbol>
+  <symbol id="o-hex" viewBox="0 0 120 138"><path d="M60 2 117 35V103L60 136 3 103V35Z" fill="none" stroke="url(#gr-orn)" stroke-width="3"/><path d="M60 12 108 40V98L60 126 12 98V40Z" fill="none" stroke="url(#gr-orn)" stroke-width="1" opacity=".6"/></symbol>
+  <symbol id="i-xp" viewBox="0 0 24 24"><path d="M5 20l7-5 7 5M5 14l7-5 7 5M5 8l7-5 7 5"/></symbol>
+  <symbol id="i-zp" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"/><path d="M9 8.5h6l-6 7h6"/></symbol>
+  <symbol id="i-mission" viewBox="0 0 24 24"><path d="M5 21.5V3"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></symbol>
+  <symbol id="i-arena" viewBox="0 0 24 24"><path d="M3 3l12 12M12.5 17.5l5-5M15 15l5 5M21 3 9 15M6.5 12.5l5 5M9 15l-5 5"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M12 2v14M9 4.5 12 2l3 2.5M7 16h10M12 16v4.5M10 22h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 4.6V12l-3.5 6.4L12 21.8l-4.5-3.4L4 12V4.6Z"/><path d="m12 6 4.4 1.5v4l-2.3 4.1-2.1 1.8-2.1-1.8-2.3-4.1v-4Z"/></symbol>
+  <symbol id="i-tribe" viewBox="0 0 24 24"><path d="M3 3.2h18M6 6v15l6-3.4 6 3.4V6Z"/><path d="m12 9 2.8 2.8-2.8 2.8-2.8-2.8Z"/></symbol>
+  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M6 3h12v7l-6 4-6-4Z"/><path d="M6 15l6 4 6-4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6M18.5 7 20 5.5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4.5L12 5l4.5 7.5L21 8l-2 11H5Z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0Z"/><path d="M7 5.5H3.5V8A3.5 3.5 0 0 0 7 11.5M17 5.5h3.5V8a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></symbol>
+  <symbol id="i-judge" viewBox="0 0 24 24"><path d="M12 3v17M7 20.5h10M4.5 6.5h15M7.5 6.5 4.5 14h6ZM16.5 6.5 13.5 14h6Z"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M2.5 21.5h19M3.5 21.5v-9H8v9M9.75 21.5V8h4.5v13.5M16 21.5V15h4.5v6.5"/><path d="m12 1.6.9 1.6 1.6.9-1.6.9-.9 1.6-.9-1.6-1.6-.9 1.6-.9Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4.2 4.4-6.5 8-6.5s6.6 2.3 8 6.5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M3 7.5h18V20H3ZM9 7.5v-3h6v3M3 13h18"/></symbol>
+  <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 2.2 14.1 3.9 16.8 3.5 17.8 6 20.3 7 19.9 9.7 21.6 12 19.9 14.3 20.3 17 17.8 18 16.8 20.5 14.1 20.1 12 21.8 9.9 20.1 7.2 20.5 6.2 18 3.7 17 4.1 14.3 2.4 12 4.1 9.7 3.7 7 6.2 6 7.2 3.5 9.9 3.9Z"/><path d="m8.2 12 2.6 2.6 5-5"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21.5c-3.9 0-7-2.8-7-6.6 0-3.1 2-5 3.6-7 .3 1.6 1.1 2.7 2.4 3.4C11 7.6 12.4 5 15 2.5c.2 3.4 4 5.8 4 11.9 0 4-3.1 7.1-7 7.1Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20M9 3l3 18 3-18"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M7 2l3 7M17 2l-3 7"/><circle cx="12" cy="15" r="6.5"/><path d="M12 11.5l1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3Z"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 2.5h12a1.6 1.6 0 0 1 0 3.2H6a1.6 1.6 0 0 1 0-3.2ZM6 18.3h12a1.6 1.6 0 0 1 0 3.2H6a1.6 1.6 0 0 1 0-3.2ZM7 5.7v12.6M17 5.7v12.6M9.5 9.5h5M9.5 12.4h5M9.5 15.3h3"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7 2.5c0 5 10 5 10 9.5s-10 4.5-10 9.5M17 2.5c0 5-10 5-10 9.5s10 4.5 10 9.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5ZM8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M1.5 18.5c.4-2.2 1.6-3.5 3.5-3.6M22.5 18.5c-.4-2.2-1.6-3.5-3.5-3.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15ZM10 21h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><path d="M12 10v5M12 17v1.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8Z"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 3.5v4h4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13M6 10l6 6 6-6M4 21h16"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M3 4h18v16H3Z"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></symbol>
+  <!-- Medallion glyphs (g-*): solid shapes on the 24 grid, cut corners, no strokes. f-glyph adds the keyline, bevel (light from the top left) and drop shadow. -->
+  <defs>
+    <linearGradient id="gr-glyph" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#FFF9DA"/><stop offset=".38" stop-color="#F8DF86"/><stop offset=".7" stop-color="#EBC151"/><stop offset="1" stop-color="#D19A2E"/></linearGradient>
+    <linearGradient id="gr-glyph-s" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#E6EAE7"/><stop offset=".72" stop-color="#C2C9C4"/><stop offset="1" stop-color="#97A19B"/></linearGradient>
+    <filter id="f-glyph" x="-30%" y="-30%" width="160%" height="165%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius=".5" result="dil"/>
+      <feFlood flood-color="#010A04" flood-opacity=".85"/><feComposite in2="dil" operator="in" result="key"/>
+      <feOffset in="dil" dy="1.1" result="dsa"/><feGaussianBlur in="dsa" stdDeviation=".45" result="dsb"/>
+      <feFlood flood-color="#000" flood-opacity=".6"/><feComposite in2="dsb" operator="in" result="drop"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="gb"/>
+      <feFlood flood-color="#FFE08A" flood-opacity=".22"/><feComposite in2="gb" operator="in" result="glow"/>
+      <feOffset in="SourceAlpha" dx=".7" dy=".7" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="tl"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity=".7"/><feComposite in2="tl" operator="in" result="lite"/>
+      <feOffset in="SourceAlpha" dx="-.7" dy="-.7" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="br"/>
+      <feFlood flood-color="#2A1803" flood-opacity=".55"/><feComposite in2="br" operator="in" result="dark"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="drop"/><feMergeNode in="key"/><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="lite"/></feMerge>
+    </filter>
+    <path id="gp-sword" d="M12-1.6 13.5 1v16.2h1.9l1 1-1 1h-2.4v2.6h-2v-2.6H8.6l-1-1 1-1h1.9V1ZM12 21.5l1.5 1.5-1.5 1.5-1.5-1.5Z"/>
+    <mask id="gm-arena" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><use href="#gp-sword" transform="rotate(-45 12 12)" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="miter"/></mask>
+  </defs>
+  <symbol id="g-xp" viewBox="0 0 24 24"><path d="M3 6.6 12 2l9 4.6v3.2L12 5.2 3 9.8ZM3 12.6 12 8l9 4.6v3.2l-9-4.6-9 4.6ZM3 18.6l9-4.6 9 4.6v3.2l-9-4.6-9 4.6Z"/></symbol>
+  <symbol id="g-zp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5 22.5 12 12 22.5 1.5 12ZM8 7.6v2.2h5.1L8 14.2v2.2h8v-2.2h-5.1L16 9.8V7.6Z"/></symbol>
+  <symbol id="g-mission" viewBox="0 0 24 24"><path d="M4 3.6h2.6v16.8h1.6V22H2.4v-1.6H4ZM5.3.9l1.6 1.6-1.6 1.6-1.6-1.6Z"/><path d="M7.8 3.8h13l-3.4 5.1 3.4 5.1h-13Z"/></symbol>
+  <symbol id="g-arena" viewBox="0 0 24 24"><g mask="url(#gm-arena)"><use href="#gp-sword" transform="rotate(45 12 12)"/></g><use href="#gp-sword" transform="rotate(-45 12 12)"/></symbol>
+  <symbol id="g-sword" viewBox="0 0 24 24"><path d="M12 .8 13.9 3.6v10.2h2.7l2.8-1-1.1 3.8h-5.1v2.8h-2.4v-2.8H5.6l-1.1-3.8 2.8 1h2.8V3.6ZM12 19.2l1.7 1.7-1.7 1.7-1.7-1.7Z"/></symbol>
+  <symbol id="g-shield" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8 20.5 4.6V12l-3.7 6.6-4.8 3.6-4.8-3.6L3.5 12V4.6ZM12 3.9 5.5 6.1v5.5l3.1 5.5 3.4 2.7 3.4-2.7 3.1-5.5V6.1ZM12 5.4l5.1 1.7v4.1L14.4 16 12 17.9 9.6 16l-2.7-4.8V7.1Z"/></symbol>
+  <symbol id="g-tribe" viewBox="0 0 24 24"><path d="M2.6 3.1 3.7 2h16.6l1.1 1.1-1.1 1.1H3.7Z"/><path fill-rule="evenodd" d="M5.6 5.2h12.8v16L12 17.8l-6.4 3.4ZM12 8.6l3.4 3.4-3.4 3.4-3.4-3.4ZM12 10.6l1.4 1.4-1.4 1.4-1.4-1.4Z"/></symbol>
+  <symbol id="g-rank" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3.1h14v8l-7 4.1-7-4.1ZM12 4.9l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1Z"/><path d="m5 13.8 7 4.1 7-4.1v3.4l-7 4.1-7-4.1Z"/></symbol>
+  <symbol id="g-timer" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.6 13.4a8.4 8.4 0 1 0 16.8 0 8.4 8.4 0 1 0-16.8 0ZM5.8 13.4a6.2 6.2 0 1 0 12.4 0 6.2 6.2 0 1 0-12.4 0Z"/><path d="M12 13.4V9a4.4 4.4 0 0 1 4.4 4.4ZM10.7 13.4a1.3 1.3 0 1 1 2.6 0 1.3 1.3 0 1 1-2.6 0ZM11.1 3.6h1.8v1.8h-1.8ZM10.4 1.8h3.2l.8.9-.8.9h-3.2l-.8-.9Z"/><rect x="17.28" y="5.92" width="2.6" height="1.8" transform="rotate(45 18.58 6.82)"/></symbol>
+  <symbol id="g-crown" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 6.8 7.4 11 12 3.4l4.6 7.6 4.6-4.2-1.8 10.1H4.6ZM12 10.6l2 2-2 2-2-2Z"/><path d="M4.6 18.1h14.8v2.4H4.6Z"/></symbol>
+  <symbol id="g-trophy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.6h11.2v5.8c0 3.6-2.4 6-5.6 6s-5.6-2.4-5.6-6ZM12 5.2l.9 1.7 1.7.9-1.7.9-.9 1.7-.9-1.7-1.7-.9 1.7-.9Z"/><path d="M6.4 4H2.8v4c0 2.4 1.8 4 4.4 4.2l-.6-1.8C5.4 10.2 4.8 9.4 4.8 8.2V5.9h1.6Z"/><path d="M17.6 4h3.6v4c0 2.4-1.8 4-4.4 4.2l.6-1.8c1.2-.2 1.8-1 1.8-2.2V5.9h-1.6Z"/><path d="M10.9 14.2h2.2v3h-2.2ZM8.6 17.2h6.8l1 2.2h1.2v2.2H6.4v-2.2h1.2Z"/></symbol>
+  <symbol id="g-medal" viewBox="0 0 24 24"><path d="M5.4 2H9l3.6 8.4H9Z"/><path d="M18.6 2H15l-3.6 8.4H15Z"/><path fill-rule="evenodd" d="M5.8 15.6a6.2 6.2 0 1 0 12.4 0 6.2 6.2 0 1 0-12.4 0ZM12 12l.85 2.43 2.57.06-2.04 1.56.74 2.46L12 17.05l-2.12 1.46.74-2.46-2.04-1.56 2.57-.06Z"/></symbol>
+  <symbol id="g-judge" viewBox="0 0 24 24"><path d="M12 1.2l1.6 1.6L12 4.4l-1.6-1.6ZM3.2 6.1l.9-.9h15.8l.9.9-.9.9H4.1ZM11 4h2v15.4h-2ZM5.3 7h1.4v4.2H5.3ZM17.3 7h1.4v4.2h-1.4ZM2.2 11.2h7.6l-1.2 3.4H3.4ZM14.2 11.2h7.6l-1.2 3.4h-5.2ZM7.6 19.4h8.8l1.2 2.4H6.4Z"/></symbol>
+  <symbol id="g-board" viewBox="0 0 24 24"><path d="M12 1.2l1 1.8 1.8 1-1.8 1-1 1.8-1-1.8-1.8-1 1.8-1Z"/><path fill-rule="evenodd" d="M9.2 8h5.6v13.4H9.2ZM11.2 11h1.6v7.4h-1.6Z"/><path d="M2.6 12.4h5.6v9H2.6ZM15.8 15h5.6v6.4h-5.6Z"/></symbol>
+  <symbol id="g-target" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0ZM6 12a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM10.5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0Z"/><path d="M11.1 1.2h1.8V3h-1.8ZM11.1 21h1.8v1.8h-1.8ZM1.2 11.1H3v1.8H1.2ZM21 11.1h1.8v1.8H21Z"/></symbol>
+  <symbol id="g-gem" viewBox="0 0 24 24"><path d="M6 3.4h2.2l-1.6 4.8H2.57ZM9.2 3.4h5.6l1.6 4.8H7.6ZM15.8 3.4H18l3.43 4.8H17.4ZM2.17 9.2H6.6l3.59 9.63ZM7.6 9.2h8.8L12 21ZM21.83 9.2H17.4l-3.59 9.63Z"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M14.6 1.4 4.6 13.6h6l-1.8 9 10.6-13h-6.2Z"/></symbol>
+  <symbol id="g-fire" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 22c-4.6 0-7.6-3.1-7.6-7.2 0-3.6 2.4-5.8 4-8.2.4 2 1.2 3.2 2.5 4 .1-3.8 1.9-6.8 4.7-9 .2 4 4 6.8 4 13 0 4.3-3.2 7.4-7.6 7.4ZM12 19.6c-1.9 0-3.2-1.3-3.2-3 0-2 1.6-3.2 2.8-5 .6 1.8 3.6 2.8 3.6 5 0 1.7-1.3 3-3.2 3Z"/></symbol>
+  <symbol id="g-user" viewBox="0 0 24 24"><path d="M7.6 7.4a4.4 4.4 0 1 0 8.8 0 4.4 4.4 0 1 0-8.8 0ZM3.6 21.6c.6-4.8 4-7.8 8.4-7.8s7.8 3 8.4 7.8Z"/></symbol>
+  <symbol id="g-team" viewBox="0 0 24 24"><g transform="matrix(.92 0 0 .92 .96 .96)"><path d="M8.2 7.6a3.8 3.8 0 1 0 7.6 0 3.8 3.8 0 1 0-7.6 0ZM6.4 21.4c.4-4.8 2.6-8.4 5.6-8.4s5.2 3.6 5.6 8.4ZM2.2 10.4a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0ZM16.6 10.4a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0ZM.8 20.4c.2-3.4 1.8-5.8 4-5.8.6 0 1.1.1 1.5.3-.7 1.5-1.1 3.4-1.3 5.5ZM23.2 20.4c-.2-3.4-1.8-5.8-4-5.8-.6 0-1.1.1-1.5.3.7 1.5 1.1 3.4 1.3 5.5Z"/></g></symbol>
+  <symbol id="g-scroll" viewBox="0 0 24 24"><path d="M5.8 2.2h12.4a1.6 1.6 0 0 1 0 3.2H5.8a1.6 1.6 0 0 1 0-3.2ZM5.8 18.6h12.4a1.6 1.6 0 0 1 0 3.2H5.8a1.6 1.6 0 0 1 0-3.2Z"/><path fill-rule="evenodd" d="M6.6 6.4h10.8v11.2H6.6ZM8.8 8.6h6.4V10H8.8ZM8.8 11.3h6.4v1.4H8.8ZM8.8 14h4.4v1.4H8.8Z"/></symbol>
+  <symbol id="g-hourglass" viewBox="0 0 24 24"><path d="M4 2.8l1-1h14l1 1-1 1H5ZM4 21.2l1-1h14l1 1-1 1H5ZM5 3.8h1.4v16.4H5ZM17.6 3.8H19v16.4h-1.4Z"/><path fill-rule="evenodd" d="M7.6 5.2h8.8L12.8 12l3.6 6.8H7.6l3.6-6.8ZM9.9 6.6h4.2l-1.1 2H11Z"/></symbol>
+  <symbol id="g-code" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6v-3.25L5.25 12 8 9.25ZM16 6l6 6-6 6v-3.25L18.75 12 16 9.25ZM12.4 4h2.3l-3.1 16H9.3Z"/></symbol>
+  <symbol id="g-verify" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8 14.25 3.6 17.1 3.17 18.15 5.85 20.83 6.9 20.4 9.75 22.2 12 20.4 14.25 20.83 17.1 18.15 18.15 17.1 20.83 14.25 20.4 12 22.2 9.75 20.4 6.9 20.83 5.85 18.15 3.17 17.1 3.6 14.25 1.8 12 3.6 9.75 3.17 6.9 5.85 5.85 6.9 3.17 9.75 3.6ZM7.4 12.2l3.2 3.2 6.2-6.2-1.6-1.6-4.6 4.6L9 10.6Z"/></symbol>
+  <symbol id="g-brief" viewBox="0 0 24 24"><path d="M8.6 6.4v-3h6.8v3h-1.8V5.2h-3.2v1.2Z"/><path fill-rule="evenodd" d="M3.6 7.4h16.8l1 1v11l-1 1H3.6l-1-1v-11ZM4.2 12.4H10v1.4H4.2ZM14 12.4h5.8v1.4H14ZM11.2 12.2h1.6V14h-1.6Z"/></symbol>
+  <symbol id="g-cal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.8 4.8h16.4l1 1v14.6l-1 1H3.8l-1-1V5.8ZM5.6 4.8h4.2v3.8H5.6ZM14.2 4.8h4.2v3.8h-4.2ZM4.4 10h15.2v1.2H4.4ZM5.6 13h2.6v2.2H5.6ZM10.7 13h2.6v2.2h-2.6ZM15.8 13h2.6v2.2h-2.6ZM5.6 16.9h2.6v2.2H5.6ZM10.7 16.9h2.6v2.2h-2.6ZM17.1 16.6l1.4 1.4-1.4 1.4-1.4-1.4Z"/><path d="M6.8 2h1.8v5.4H6.8ZM15.4 2h1.8v5.4h-1.8Z"/></symbol>
+  <symbol id="g-bell" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4c-3.8 0-6.4 3-6.4 7v5.2l-2.2 3v1.2h17.2v-1.2l-2.2-3V9.4c0-4-2.6-7-6.4-7ZM6.4 15.4h11.2v1.2H6.4Z"/><path d="M10.9 2.2a1.1 1.1 0 1 1 2.2 0 1.1 1.1 0 1 1-2.2 0ZM9.6 20.2h4.8c0 1.4-1.1 2.2-2.4 2.2s-2.4-.8-2.4-2.2Z"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24"><path d="M6.6 10.8V7.4C6.6 4.4 9 2 12 2s5.4 2.4 5.4 5.4v3.4h-2.2V7.4c0-1.8-1.4-3.2-3.2-3.2S8.8 5.6 8.8 7.4v3.4Z"/><path fill-rule="evenodd" d="M5.4 10.4h13.2l1 1v9.2l-1 1H5.4l-1-1v-9.2ZM12 12.4l1.7 1.7-.9.9v3.6h-1.6V15l-.9-.9Z"/></symbol>
+</svg>
+<header class="bar">
+  <a class="back" href="index.html#components"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Design system</a>
+  <img src="assets/logo/skillblade-z.webp" width="68" height="68" alt="Skillblade">
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Cards, three styles</h1>
+    <p class="lede">Six cards Skillblade needs on the website and in the app: a mission, a match, a player, a leaderboard, a tribe and a reward. Each style uses the same hex medallions from the icon set and the same content, so you can compare them directly. Every card works, so try the buttons.</p>
+    <nav class="jump" aria-label="Styles">
+      <a href="#forged"><b>1</b>Forged plates</a>
+      <a href="#console"><b>2</b>Arena console</a>
+      <a href="#banner"><b>3</b>Arched banners</a>
+    </nav>
+    <p class="sample">Player names and numbers are sample data. Rank marks use rank option B, the icon-style medallions.</p>
+  </section>
+
+  <section class="style" id="forged" aria-labelledby="h-forged">
+    <header class="s-head"><span class="s-num" aria-hidden="true">1</span><div>
+      <h2 id="h-forged">Forged plates</h2>
+      <p>Each card is a cast plate: a bevelled gold rim lit from the top left, a deep enamel field, and the card's medallion set into the top edge as its one crest. Cards tilt toward the pointer and catch the light. Big type, centred, ceremonial.</p>
+      <div class="best"><span>Website sections</span><span>Rank Card</span><span>Rewards and rank-ups</span></div>
+    </div></header>
+    <div class="layout-h"><h3>Website · Arena and Rank Card section</h3><p>A tall player card leads; the cards around it tell the season story.</p></div>
+    <div class="f-grid" data-style="f"></div>
+  </section>
+
+  <section class="style" id="console" aria-labelledby="h-console">
+    <header class="s-head"><span class="s-num" aria-hidden="true">2</span><div>
+      <h2 id="h-console">Arena console</h2>
+      <p>Flat, fast panels for the app. Each card has one thin gold line on its top edge with a small gem in the centre, a small medallion leading the header, and a blade groove that carries time or progress. Dense numbers, clear states (live, done, locked).</p>
+      <div class="best"><span>Web app</span><span>Arena lobby</span><span>Missions and leaderboards</span></div>
+    </div></header>
+    <div class="layout-h"><h3>Web app · Arena dashboard</h3><p>You and your next match on top, work on the left, standings on the right.</p></div>
+    <div class="c-grid" data-style="c"></div>
+  </section>
+
+  <section class="style" id="banner" aria-labelledby="h-banner">
+    <header class="s-head"><span class="s-num" aria-hidden="true">3</span><div>
+      <h2 id="h-banner">Arched banners</h2>
+      <p>Tall collectible cards with an arched top and a banner tail. The medallion stands on a lit stage inside the arch, and a numbered roundel marks the step. The frame takes the card's metal: green for Blade Rider, steel while a reward is sealed, gold once it opens.</p>
+      <div class="best"><span>Season path</span><span>Tribes</span><span>Collections and events</span></div>
+    </div></header>
+    <div class="layout-h"><h3>Season path · one row per stage</h3><p>The middle card of each row is raised as the current step.</p></div>
+    <div class="b-grid" data-style="b"></div>
+  </section>
+
+  <section class="pick" aria-labelledby="h-pick">
+    <h2 id="h-pick">Which style?</h2>
+    <p>Reply with 1, 2 or 3. You can also mix, since all three share the same medallions, colours and type.</p>
+    <div class="pick-grid">
+      <div class="pcard"><p class="t"><b>1</b><span>Forged plates</span></p><ul><li>The most premium and ceremonial; matches the Rank Card and posters.</li><li>Strong on the website, where each card has room.</li><li class="minus">Heavy for dense app screens and long lists.</li></ul></div>
+      <div class="pcard"><p class="t"><b>2</b><span>Arena console</span></p><ul><li>Fastest to read: built for the app, lists and live states.</li><li>Fits many cards on one screen, and works well on phones.</li><li class="minus">Quietest of the three; less trophy feel.</li></ul></div>
+      <div class="pcard"><p class="t"><b>3</b><span>Arched banners</span></p><ul><li>The most collectible; close to the arched cards and banners in your references.</li><li>Great for the season path, tribes and events.</li><li class="minus">Tall cards; needs space and works best in short rows.</li></ul></div>
+    </div>
+    <p class="mix"><b>A common mix:</b> console cards inside the app, forged plates on the website and Rank Card, and arched banners for the season path and tribe pages.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gi = (id, cls = '') => `<span class="gi ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-${id}"/></svg></span>`;
+  const ic = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const rk = (id) => `assets/emblems/options/b/${id}-rank.svg`;
+  const n = (v) => v.toLocaleString('en-US');
+  const clock = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? [h, m, x] : [m, x]).map(v => String(v).padStart(2, '0')).join(':'); };
+  const av = (ini, cls = '') => `<span class="av ${cls}" aria-hidden="true"><i>${ini}</i></span>`;
+  const mv = (d) => d > 0 ? `<span class="mv up">${ic('up')}${d}<span class="sr"> up</span></span>` : d < 0 ? `<span class="mv down">${ic('down')}${-d}<span class="sr"> down</span></span>` : `<span class="mv flat">–<span class="sr">no change</span></span>`;
+  let uid = 0;
+
+  /* ── sample data ── */
+  const D = {
+    mission: { letter: 'A', kind: 'Advanced', len: '3 hours', xp: 120, players: 38, left: 6130, window: .64,
+      brief: 'Rebuild a three-step checkout from the Figma file: cart, address and payment. Mobile first. Submit a live link and the repo.' },
+    rubric: [['Brief', 15], ['Architecture', 15], ['Visual', 15], ['UX', 15], ['Content', 10], ['Technical', 20], ['Polish', 10]],
+    match: { you: { name: 'Ishaan R.', ini: 'IR', zp: 2046 }, foe: { name: 'Alpha 9', ini: 'A9', zp: 2071 }, start: 299 },
+    player: { name: 'Ishaan Rao', ini: 'IR', id: 'SB-BR-000124', tribe: 'Green Greats', xp: 742,
+      stats: { season: { zp: '2,046', wl: '9–4', avg: '78', ms: '11', best: '#14', streak: '3' }, all: { zp: '2,046', wl: '21–11', avg: '74', ms: '29', best: '#9', streak: '5' } } },
+    board: {
+      season: { rows: [['Captain 4', 'C4', 'elite', 2410, 0], ['Alpha 9', 'A9', 'rider', 2288, 2], ['Fixers', 'FX', 'rider', 2190, -1], ['Nova 3', 'N3', 'rider', 2132, 1], ['Rookie 12', 'R1', 'blader', 2101, -2]], you: [14, 2046, 3] },
+      week: { rows: [['Alpha 9', 'A9', 'rider', 126, 3], ['Captain 4', 'C4', 'elite', 108, -1], ['Nova 3', 'N3', 'rider', 90, 2], ['Ishaan R.', 'IR', 'rider', 72, 6], ['Fixers', 'FX', 'rider', 54, -3]], you: [4, 72, 6] }
+    },
+    tribes: {
+      gg: { name: 'Green Greats', ini: 'GG', crest: 'assets/tribes/crest-dragon-green.png', cw: 260, ch: 340, metal: 'var(--m-green)', glow: 'rgba(76,196,104,.45)', note: 'Founding tribe · emerald dragon', members: 42, wars: 6, zp: 18420, elite: ['CK', 'AN', 'MV', 'RS'] },
+      ym: { name: 'Yellow Mavericks', ini: 'YM', crest: 'assets/tribes/crest-lion-gold.png', cw: 328, ch: 444, metal: 'var(--m-gold)', glow: 'rgba(231,202,86,.42)', note: 'Founding tribe · golden lion', members: 39, wars: 5, zp: 17980, elite: ['PV', 'SK', 'TJ', 'DM'] }
+    },
+    reward: { title: 'First rated win', xp: 50 }
+  };
+  const M = D.mission, P = D.player;
+  const rubric = () => `<div class="rubric" aria-hidden="true">${D.rubric.map(([, w]) => `<i style="--w:${w}"></i>`).join('')}</div><p class="rublist">${D.rubric.map(([k, w]) => `<span>${k} <b class="num">${w}</b></span>`).join('')}</p>`;
+  const stops = [[0, 'Challenger'], [.1, 'Blader'], [.5, 'Blade Rider'], [1, 'Elite Blader']];
+  const track = () => `<div class="track" style="--p:${P.xp / 1000}" role="img" aria-label="${P.xp} of 1,000 XP to Elite Blader"><i></i>${stops.map(([a, t]) => `<span class="stop${a <= P.xp / 1000 ? ' hit' : ''}" style="--at:${a}" title="${t}"></span>`).join('')}<span class="tag num">${P.xp} XP</span></div>`;
+  const statKeys = [['zp', 'ZP'], ['wl', 'Win – loss'], ['avg', 'SB-W100 average'], ['ms', 'Missions'], ['best', 'Best place'], ['streak', 'Win streak']];
+  const statsDl = (cls, keys) => `<dl class="${cls}">${keys.map(([k, l]) => `<div><dt>${l}</dt><dd class="num" data-stat="${k}">${P.stats.season[k]}</dd></div>`).join('')}</dl>`;
+  const tribeSwitch = (key) => `<div class="seg" role="group" aria-label="Tribe">${Object.entries(D.tribes).map(([k, t]) => `<button type="button" data-act="tribe" data-key="${k}" aria-pressed="${k === key}">${t.name}</button>`).join('')}</div>`;
+  const boardTabs = () => `<div class="seg" role="group" aria-label="Leaderboard period"><button type="button" data-act="tab" data-key="season" aria-pressed="true">Season</button><button type="button" data-act="tab" data-key="week" aria-pressed="false">This week</button></div>`;
+  const podium = (key) => { const r = D.board[key].rows; return `<div class="podium">${[[r[1], 2], [r[0], 1], [r[2], 3]].map(([p, i]) => `<div class="pl p${i}">${i === 1 ? `<svg class="crown" aria-hidden="true"><use href="#g-crown"/></svg>` : ''}${av(p[1], i === 1 ? 'gold' : i === 2 ? 'steel' : '')}<b>${p[0]}</b><span class="num">${n(p[3])}</span><div class="ped" aria-hidden="true">${i}</div></div>`).join('')}</div>`; };
+  // the signed-in player's row is highlighted in place when in the top rows, else pinned under a gap
+  const lbRows = (key, from = 3) => { const b = D.board[key], inTop = b.you[0] <= b.rows.length; const li = (pos, p, you) => `<li${you ? ' class="you"' : ''}><i>${pos}</i><img class="rkimg" src="${rk(p[2])}" width="152" height="154" alt=""><span>${you ? 'You' : p[0]}</span><em class="num">${n(p[3])}</em>${mv(p[4])}</li>`;
+    return `<ol class="lbrows">${b.rows.slice(from).map((p, i) => li(i + from + 1, p, i + from + 1 === b.you[0])).join('')}${inTop ? '' : `<li class="gap" aria-hidden="true"></li>${li(b.you[0], ['You', 'IR', 'rider', b.you[1], b.you[2]], true)}`}</ol>`; };
+
+  /* ═════════ 1 · FORGED ═════════ */
+  const F = {
+    mission() { const id = `brief-${++uid}`; return `<article class="fc tilt" data-card="mission"><span class="sheen"></span>
+      <div class="fc-crest">${gi('mission', 'lg')}</div>
+      <h3>Checkout flow rebuild</h3>
+      <p class="m"><span class="gi xs gold">${M.letter}</span>${M.kind} mission · ${M.len} · solo</p>
+      <p class="big"><span class="foil num">+${M.xp}</span><small>XP</small></p>
+      <div class="sep" aria-hidden="true"></div>
+      <dl class="stats"><div><dt>Closes in</dt><dd class="num" data-count="${M.left}">${clock(M.left)}</dd></div><div><dt>Bladers in</dt><dd class="num">${M.players}</dd></div></dl>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="toggle" aria-pressed="false"><span class="off">Accept mission</span><span class="on">${ic('check')}Accepted</span></button><button type="button" class="btn btn-ghost" data-act="brief" aria-expanded="false" aria-controls="${id}">Brief</button></div>
+      <div class="brief" id="${id}" hidden><p>${M.brief}</p>${rubric()}<p>Judged on SB-W100, out of 100.</p></div></article>`; },
+    match() { const m = D.match; return `<article class="fc tilt" data-card="match" data-state="idle"><span class="sheen"></span>
+      <div class="fc-crest">${gi('arena', 'lg')}</div>
+      <h3>Standard Battle</h3>
+      <p class="m">Rated · 60 minutes · Blade Rider and up</p>
+      <div class="vs"><div class="side">${av(m.you.ini)}<b>${m.you.name}</b><span class="num">${n(m.you.zp)} ZP</span></div><span class="x" aria-label="versus">VS</span><div class="side">${av(m.foe.ini, 'steel')}<b>${m.foe.name}</b><span class="num">${n(m.foe.zp)} ZP</span></div></div>
+      <p class="stakes"><span class="up">${ic('up')}Win +18 ZP</span><span class="down">${ic('down')}Loss −18 ZP</span></p>
+      <div class="sep" aria-hidden="true"></div>
+      <p class="status" aria-live="polite"><span data-show="idle">Starts in <b class="num" data-count="${m.start}">${clock(m.start)}</b></span><span data-show="wait">Waiting for ${m.foe.name}</span><span data-show="found">Match found. Both ready</span><span data-show="live">Live · <b class="num" data-elapsed>00:00</b> of 60:00</span></p>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="match" data-show="idle">Ready up</button><button type="button" class="btn btn-ghost" disabled data-show="wait">${ic('spin', 'spin')}Waiting</button><button type="button" class="btn btn-gold" data-act="match" data-show="found">Enter the arena</button><button type="button" class="btn btn-ghost" data-act="match" data-show="live">Back to lobby</button></div></article>`; },
+    player() { return `<div class="flip" data-card="player">
+      <article class="fc front" aria-label="${P.name}, player card"><span class="sheen"></span>
+        <div class="fc-crest">${av(P.ini).replace('class="av ', 'class="av big ').replace('aria-hidden="true"', 'style="--s:96px" aria-hidden="true"')}</div>
+        <div class="who"><h3>${P.name}</h3><p class="idline num">${P.id} · ${P.tribe}</p></div>
+        <div class="rankrow"><img src="${rk('rider')}" width="152" height="154" alt=""><div><b>Blade Rider</b><span>Tier III</span></div></div>
+        <div class="trackbox">${track()}<p class="ends"><span>0</span><span>Elite Blader · 1,000</span></p></div>
+        <p class="note"><b class="num">258 XP</b> to Elite Blader. Two S-Rank missions also needed.</p>
+        <div class="sep" aria-hidden="true"></div>
+        <dl class="stats"><div><dt>ZP</dt><dd class="num">2,046</dd></div><div><dt>Season place</dt><dd class="num">#14</dd></div></dl>
+        <div class="acts"><button type="button" class="btn btn-ghost" data-act="flip" aria-pressed="false">${ic('replay')}Season stats</button></div>
+      </article>
+      <article class="fc back" aria-label="${P.name}, season stats"><span class="sheen"></span>
+        <div class="fc-crest">${gi('verify', 'lg gold')}</div>
+        <h3>Season 4 record</h3><p class="m">Judged work only</p>
+        ${statsDl('bigstats', statKeys)}
+        <div class="acts"><button type="button" class="btn btn-ghost" data-act="flip" aria-pressed="true">${ic('replay')}Back to card</button></div>
+      </article></div>`; },
+    board() { return `<article class="fc tilt" data-card="board" data-style="f"><span class="sheen"></span>
+      <div class="fc-crest">${gi('board', 'lg gold')}</div>
+      <h3>Season 4 ladder</h3>
+      ${boardTabs()}
+      <div data-rows="f" class="rowsbox" style="width:100%;display:grid;gap:14px">${podium('season')}${lbRows('season')}</div></article>`; },
+    rows(key) { return podium(key) + lbRows(key); },
+    tribe(key = 'gg') { const t = D.tribes[key]; return `<article class="fc tilt" data-card="tribe" data-style="f" data-tribe="${key}" style="--tframe:${t.metal};--tglow:${t.glow}"><span class="sheen"></span>
+      <div class="fc-crest"><img class="crestimg" src="${t.crest}" alt="${t.name} crest" width="${t.cw}" height="${t.ch}"></div>
+      <h3 style="margin-top:96px">${t.name}</h3><p class="m">${t.note}</p>
+      <dl class="stats" style="--c:3"><div><dt>Members</dt><dd class="num">${t.members}</dd></div><div><dt>Wars won</dt><dd class="num">${t.wars}</dd></div><div><dt>Tribe ZP</dt><dd class="num">${n(t.zp)}</dd></div></dl>
+      <div class="elite"><span class="lab">Elite Four</span><div class="avs">${t.elite.map(i => av(i, key === 'ym' ? 'gold' : '')).join('')}<span class="more num">+${t.members - 4}</span></div></div>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="toggle" aria-pressed="false"><span class="off">Apply to join</span><span class="on">${ic('check')}Applied · trials Saturday</span></button></div>
+      ${tribeSwitch(key)}</article>`; },
+    reward() { return `<article class="fc" data-card="reward" data-state="ready"><span class="sheen"></span>
+      <div class="fc-crest"><div class="reveal"><span class="rays" aria-hidden="true"></span><span class="seal">${gi('lock', 'lg steel')}</span><span class="prize">${gi('trophy', 'lg gold')}</span><img class="gl" src="assets/ornaments/glint.svg" alt="" width="60" height="60"></div></div>
+      <h3 style="margin-top:34px" aria-live="polite"><span data-show="ready opening">Reward ready</span><span data-show="open">${D.reward.title}</span></h3>
+      <p class="note"><span data-show="ready opening">You won your first Standard Battle. Open it to add it to your Rank Card.</span><span data-show="open">Gold honour, now on your Rank Card.</span></p>
+      <p class="big" data-show="open"><span class="foil num" data-countup="${D.reward.xp}">+0</span><small>XP</small></p>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="open" data-show="ready">Open reward</button><button type="button" class="btn-text" data-act="reseal" data-show="open">Seal it again</button></div></article>`; }
+  };
+
+  /* ═════════ 2 · CONSOLE ═════════ */
+  const C = {
+    mission() { const id = `brief-${++uid}`; return `<article class="cc" data-card="mission">
+      <header class="cc-head">${gi('mission', 'sm')}<div><h3>Checkout flow rebuild</h3><p>${M.letter} · ${M.kind} · ${M.len} · solo</p></div><span class="chip live">Open</span></header>
+      <dl class="kv"><div><dt>Reward</dt><dd class="num" style="color:var(--au300)">+${M.xp}<small>XP</small></dd></div><div><dt>Bladers in</dt><dd class="num">${M.players}</dd></div><div><dt>Closes in</dt><dd class="num" data-count="${M.left}">${clock(M.left)}</dd></div></dl>
+      <div><p class="fl-lab"><span>Entry window</span><b class="num">${Math.round(M.window * 100)}% gone</b></p><div class="fuller gold" style="--p:${M.window}"><i></i></div></div>
+      <div class="brief" id="${id}" hidden><p>${M.brief}</p>${rubric()}</div>
+      <div class="foot"><span class="status">Judged on SB-W100</span><div class="acts"><button type="button" class="btn btn-ghost" data-act="brief" aria-expanded="false" aria-controls="${id}">Brief</button><button type="button" class="btn" data-act="toggle" aria-pressed="false"><span class="off">Accept</span><span class="on">${ic('check')}Accepted</span></button></div></div></article>`; },
+    match() { const m = D.match; return `<article class="cc" data-card="match" data-state="idle">
+      <header class="cc-head">${gi('arena', 'sm')}<div><h3>Standard Battle</h3><p>Rated · 60 min · Blade Rider and up</p></div><span class="chip dim" data-show="idle">Lobby</span><span class="chip gold" data-show="wait found">Ready check</span><span class="chip live" data-show="live">Live</span></header>
+      <div class="sb"><div class="row">${av(m.you.ini)}<div><b>${m.you.name}</b><small>You · Blade Rider III</small></div><img class="rkimg" src="${rk('rider')}" width="152" height="154" alt=""><em class="num">${n(m.you.zp)}</em></div>
+      <div class="vsl" aria-hidden="true">VS</div>
+      <div class="row">${av(m.foe.ini, 'steel')}<div><b>${m.foe.name}</b><small>Blade Rider IV</small></div><img class="rkimg" src="${rk('rider')}" width="152" height="154" alt=""><em class="num">${n(m.foe.zp)}</em></div></div>
+      <div class="stake"><span class="down">Loss −18</span><span class="bar2" aria-hidden="true"><i></i><i></i></span><span class="up">Win +18 ZP</span></div>
+      <div data-show="live"><p class="fl-lab"><span>Build time</span><b class="num" data-elapsed>00:00</b></p><div class="fuller" style="--p:0" data-elapsedbar><i></i></div></div>
+      <div class="foot"><p class="status" aria-live="polite"><span data-show="idle">Starts in <b class="num" data-count="${m.start}">${clock(m.start)}</b></span><span data-show="wait">Waiting for ${m.foe.name}</span><span data-show="found">Both ready</span><span data-show="live">Building · judged after 60:00</span></p>
+      <div class="acts"><button type="button" class="btn" data-act="match" data-show="idle">Ready up</button><button type="button" class="btn btn-ghost" disabled data-show="wait">${ic('spin', 'spin')}Waiting</button><button type="button" class="btn btn-gold" data-act="match" data-show="found">Enter the arena</button><button type="button" class="btn btn-ghost" data-act="match" data-show="live">Back to lobby</button></div></div></article>`; },
+    player() { return `<article class="cc" data-card="player">
+      <div class="pid">${av(P.ini)}<div><h3 style="font:800 30px/1 var(--f-display);text-transform:uppercase">${P.name}</h3><p class="idline num" style="margin-top:6px;font:700 12px/1 var(--f-label);letter-spacing:.14em;color:var(--fg2)">${P.id} · ${P.tribe}</p></div>
+      <div class="tier"><img src="${rk('rider')}" width="152" height="154" alt=""><div><b>Blade Rider</b><span>Tier III</span></div></div></div>
+      <div>${track()}<p class="fl-lab" style="margin:0"><span>258 XP to Elite Blader</span><span>2 S-Rank missions needed</span></p></div>
+      <div class="foot" style="margin-top:0"><span class="status">Record</span><div class="seg" role="group" aria-label="Period"><button type="button" data-act="period" data-key="season" aria-pressed="true">Season</button><button type="button" data-act="period" data-key="all" aria-pressed="false">All time</button></div></div>
+      ${statsDl('kv', statKeys.slice(0, 4)).replace('class="kv"', 'class="kv" style="--c:4"')}</article>`; },
+    board() { return `<article class="cc" data-card="board" data-style="c">
+      <header class="cc-head">${gi('board', 'sm gold')}<div><h3>Season 4 ladder</h3><p>Ranked by ZP</p></div></header>
+      ${boardTabs()}
+      <div data-rows="c" class="tabwrap">${C.rows('season')}</div>
+      <div class="foot"><span class="status">Your best this season: <b class="num">#9</b></span><span class="status">Top 5 shown</span></div></article>`; },
+    rows(key) { const b = D.board[key], inTop = b.you[0] <= b.rows.length; const tr = (pos, p, you) => `<tr${you ? ' class="you"' : ''}><td class="n">${pos}</td><td class="p"><img class="rkimg" src="${rk(p[2])}" width="152" height="154" alt="" style="width:22px;height:22px">${you ? 'You' : p[0]}</td><td class="r z num">${n(p[3])}</td><td class="r">${mv(p[4])}</td></tr>`;
+      return `<table class="ctab"><thead><tr><th>#</th><th>Blader</th><th class="r" data-unit>${key === 'week' ? 'ZP this week' : 'ZP'}</th><th class="r">Move</th></tr></thead><tbody>${b.rows.map((p, i) => tr(i + 1, p, i + 1 === b.you[0])).join('')}${inTop ? '' : `<tr class="gap" aria-hidden="true"><td colspan="4">· · ·</td></tr>${tr(b.you[0], ['You', 'IR', 'rider', b.you[1], b.you[2]], true)}`}</tbody></table>`; },
+    tribe(key = 'gg') { const t = D.tribes[key], o = D.tribes[key === 'gg' ? 'ym' : 'gg'], g = D.tribes.gg, y = D.tribes.ym; return `<article class="cc" data-card="tribe" data-style="c" data-tribe="${key}">
+      <header class="cc-head"><img src="${t.crest}" alt="" width="${t.cw}" height="${t.ch}" style="width:40px;height:auto"><div><h3>${t.name}</h3><p>${t.note}</p></div>${tribeSwitch(key)}</header>
+      <div class="ctribe"><div class="tug"><div class="ends"><div><img src="${g.crest}" alt="" width="260" height="340"><p><b>Green Greats</b><span class="num">${n(g.zp)} ZP</span></p></div><div><img src="${y.crest}" alt="" width="328" height="444"><p><b>Yellow Mavericks</b><span class="num">${n(y.zp)} ZP</span></p></div></div>
+        <div class="tugbar" role="img" aria-label="Weekly Wars: Green Greats ${n(g.zp)} ZP, Yellow Mavericks ${n(y.zp)} ZP"><i style="flex-grow:${g.zp}"></i><i style="flex-grow:${y.zp}"></i></div>
+        <p class="lead">Weekly Wars · Green Greats lead by <span class="num">${n(g.zp - y.zp)}</span> ZP · war ends Sunday</p></div>
+      <div class="side"><dl class="kv"><div><dt>Members</dt><dd class="num">${t.members}</dd></div><div><dt>Wars won</dt><dd class="num">${t.wars}</dd></div><div><dt>Tribe ZP</dt><dd class="num">${n(t.zp)}</dd></div></dl>
+        <div class="foot"><div class="avs">${t.elite.map(i => av(i, key === 'ym' ? 'gold' : '')).join('')}<span class="more num">Elite Four · +${t.members - 4}</span></div><button type="button" class="btn ${key === 'ym' ? 'btn-gold' : ''}" data-act="toggle" aria-pressed="false"><span class="off">Apply to join</span><span class="on">${ic('check')}Applied</span></button></div></div></div></article>`; },
+    reward() { return `<article class="cc" data-card="reward" data-state="ready">
+      <header class="cc-head">${gi('medal', 'sm gold')}<div><h3>Rewards</h3><p>Season 4</p></div><span class="chip gold" data-show="ready opening">1 new</span><span class="chip dim" data-show="open">All opened</span></header>
+      <div class="cr"><div class="reveal"><span class="rays" aria-hidden="true"></span><span class="seal">${gi('lock', 'lg steel')}</span><span class="prize">${gi('trophy', 'lg gold')}</span><img class="gl" src="assets/ornaments/glint.svg" alt="" width="60" height="60"></div>
+        <div aria-live="polite"><p data-show="ready opening"><b style="color:var(--pearl)">Sealed reward.</b> You won your first Standard Battle.</p><p data-show="open"><b style="color:var(--pearl)">${D.reward.title}.</b> Gold honour added to your Rank Card.</p><p class="xpg" data-show="open"><span class="foil num" data-countup="${D.reward.xp}">+0</span> <span style="font:700 13px var(--f-label);letter-spacing:.14em;color:var(--au300)">XP</span></p></div></div>
+      <div data-show="open"><p class="fl-lab"><span>Rank progress</span><b class="num" data-xpnow>742 XP</b></p><div class="fuller" style="--p:.742" data-xpbar><i></i></div></div>
+      <div class="foot"><span class="status">Opens with one tap</span><div class="acts"><button type="button" class="btn btn-gold" data-act="open" data-show="ready">Open</button><button type="button" class="btn-text" data-act="reseal" data-show="open">Seal it again</button></div></div></article>`; }
+  };
+
+  /* ═════════ 3 · BANNERS ═════════ */
+  const shell = (card, inner, extra = '') => `<article class="bc" data-card="${card}" ${extra}><div class="bc-frame"><div class="bc-in">${inner}</div></div></article>`;
+  const B = {
+    mission() { const id = `brief-${++uid}`; return shell('mission', `<div class="bc-stage">${gi('mission', 'xl')}</div><span class="bc-num gi xs gold">${M.letter}</span>
+      <h3>Checkout flow rebuild</h3><p class="m">${M.kind} · ${M.len} · solo</p><span class="line"></span>
+      <dl class="kv"><div><dt>Reward</dt><dd class="num" style="color:var(--au300)">+${M.xp} XP</dd></div><div><dt>Closes in</dt><dd class="num" data-count="${M.left}">${clock(M.left)}</dd></div></dl>
+      <div class="brief" id="${id}" hidden><p>${M.brief}</p>${rubric()}</div>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="toggle" aria-pressed="false"><span class="off">Accept mission</span><span class="on">${ic('check')}Accepted</span></button><button type="button" class="btn-text" data-act="brief" aria-expanded="false" aria-controls="${id}">Read the brief</button></div>`); },
+    match() { const m = D.match; return shell('match', `<div class="bc-stage"><div class="vsstage">${av(m.you.ini)}<span class="x" aria-label="versus">VS</span>${av(m.foe.ini, 'steel')}</div></div><span class="bc-num gi xs">${ic('bolt').replace('class="ic ', 'style="width:16px;height:16px;color:var(--au300)" class="ic ')}</span>
+      <h3>Standard Battle</h3><p class="m">${m.you.name} vs ${m.foe.name} · rated · 60 min</p><span class="line"></span>
+      <dl class="kv"><div><dt>Win</dt><dd class="num up">+18 ZP</dd></div><div><dt>Loss</dt><dd class="num down">−18 ZP</dd></div></dl>
+      <p class="status" aria-live="polite"><span data-show="idle">Starts in <b class="num" data-count="${m.start}">${clock(m.start)}</b></span><span data-show="wait">Waiting for ${m.foe.name}</span><span data-show="found">Both ready</span><span data-show="live">Live · <b class="num" data-elapsed>00:00</b></span></p>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="match" data-show="idle">Ready up</button><button type="button" class="btn btn-ghost" disabled data-show="wait">${ic('spin', 'spin')}Waiting</button><button type="button" class="btn btn-gold" data-act="match" data-show="found">Enter the arena</button><button type="button" class="btn btn-ghost" data-act="match" data-show="live">Back to lobby</button></div>`, 'data-state="idle"'); },
+    player() { return `<div class="flip" data-card="player">${shell('player', `<div class="bc-stage"><div class="stagepl">${av(P.ini)}<img class="rb" src="${rk('rider')}" width="152" height="154" alt="Blade Rider"></div></div><span class="bc-num gi xs gold">III</span>
+      <h3>${P.name}</h3><p class="m num">${P.id}</p>
+      <div style="width:100%">${track()}</div><p class="m">258 XP to Elite Blader</p>
+      <div class="acts"><button type="button" class="btn btn-ghost" data-act="flip" aria-pressed="false">${ic('replay')}Season stats</button></div>`, 'class="front"').replace('class="bc" data-card="player" class="front"', 'class="bc front" data-card="player-front"')}
+      ${shell('player', `<div class="bc-stage">${gi('verify', 'xl gold')}</div><span class="bc-num gi xs gold">S4</span>
+      <h3>Season 4 record</h3><p class="m">Judged work only</p>
+      <dl class="kv" style="--c:2;row-gap:14px">${statKeys.map(([k, l]) => `<div><dt>${l}</dt><dd class="num">${P.stats.season[k]}</dd></div>`).join('')}</dl>
+      <div class="acts"><button type="button" class="btn btn-ghost" data-act="flip" aria-pressed="true">${ic('replay')}Back to card</button></div>`).replace('class="bc" data-card="player"', 'class="bc back" data-card="player-back"')}</div>`; },
+    board() { return shell('board', `<div class="bc-stage" data-podium>${podium('season')}</div><span class="bc-num gi xs gold">#</span>
+      <h3>Season 4 ladder</h3>${boardTabs()}
+      <div data-rows="b" style="width:100%">${lbRows('season')}</div>`, 'data-style="b"'); },
+    rows(key) { return lbRows(key); },
+    tribe(key = 'gg') { const t = D.tribes[key]; return shell('tribe', `<div class="bc-stage"><img class="crestimg" src="${t.crest}" alt="${t.name} crest" width="${t.cw}" height="${t.ch}"></div><span class="bc-num gi xs ${key === 'ym' ? 'gold' : ''}">${ic('tribe').replace('class="ic ', 'style="width:16px;height:16px;color:var(--au300)" class="ic ')}</span>
+      <h3>${t.name}</h3><p class="m">${t.note}</p><span class="line"></span>
+      <dl class="kv" style="--c:3"><div><dt>Members</dt><dd class="num">${t.members}</dd></div><div><dt>Wars</dt><dd class="num">${t.wars}</dd></div><div><dt>ZP</dt><dd class="num">${(t.zp / 1000).toFixed(1)}k</dd></div></dl>
+      <div class="avs">${t.elite.map(i => av(i, key === 'ym' ? 'gold' : '')).join('')}<span class="more num">+${t.members - 4}</span></div>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="toggle" aria-pressed="false"><span class="off">Apply to join</span><span class="on">${ic('check')}Applied</span></button>${tribeSwitch(key)}</div>`, `data-style="b" data-tribe="${key}" style="--tframe:${t.metal};--tglow:${t.glow}"`); },
+    reward() { return shell('reward', `<div class="bc-stage"><div class="reveal"><span class="rays" aria-hidden="true"></span><span class="seal">${gi('lock', 'xl steel')}</span><span class="prize">${gi('trophy', 'xl gold')}</span><img class="gl" src="assets/ornaments/glint.svg" alt="" width="60" height="60"></div></div><span class="bc-num gi xs gold">${ic('gem').replace('class="ic ', 'style="width:15px;height:15px;color:var(--au300)" class="ic ')}</span>
+      <h3 aria-live="polite"><span data-show="ready opening">Sealed reward</span><span data-show="open">${D.reward.title}</span></h3>
+      <p class="m"><span data-show="ready opening">For your first rated win</span><span data-show="open">Gold honour · on your Rank Card</span></p>
+      <p class="big" data-show="open" style="font:800 46px/.9 var(--f-display)"><span class="foil num" data-countup="${D.reward.xp}">+0</span> <small style="font:700 13px var(--f-label);letter-spacing:.14em;color:var(--au300)">XP</small></p>
+      <div class="acts"><button type="button" class="btn btn-gold" data-act="open" data-show="ready">Open reward</button><button type="button" class="btn-text" data-act="reseal" data-show="open">Seal it again</button></div>`, 'data-state="ready"'); }
+  };
+
+  const T = { f: F, c: C, b: B };
+  $('.f-grid').innerHTML = [['player', 'reward'], ['mission', 'board'], ['match', 'tribe']].map(col => `<div class="col">${col.map(k => F[k]()).join('')}</div>`).join('');
+  $('.c-grid').innerHTML = ['player', 'match', 'mission', 'board', 'reward', 'tribe'].map(k => C[k]()).join('');
+  $('.b-grid').innerHTML = ['mission', 'player', 'match', 'tribe', 'board', 'reward'].map(k => B[k]()).join('');
+  // the banner player is a flip of two banners: give the pair the card role for layout
+  $$('.b-grid .flip').forEach(f => f.querySelectorAll('.bc').forEach(b => b.style.gridArea = '1/1'));
+
+  /* ── behaviour ── */
+  const timers = new WeakMap();
+  const tick = () => {
+    $$('[data-count]').forEach(el => { let s = +el.dataset.count; if (s > 0) { s--; el.dataset.count = s; el.textContent = clock(s); } });
+    $$('[data-state="live"]').forEach(card => { const t = (timers.get(card) || 0) + 1; timers.set(card, t); $$('[data-elapsed]', card).forEach(e => e.textContent = clock(t)); const bar = $('[data-elapsedbar]', card); if (bar) bar.style.setProperty('--p', Math.min(1, t / 3600)); });
+  };
+  setInterval(tick, 1000);
+  const countUp = (el, to) => { if (reduce) { el.textContent = `+${to}`; return; } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = `+${Math.round(to * (1 - Math.pow(1 - k, 3)))}`; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const card = (el) => el.closest('[data-card]');
+  const rerender = (old, html) => { const tmp = document.createElement('div'); tmp.innerHTML = html.trim(); const next = tmp.firstElementChild; old.replaceWith(next); return next; };
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const c = card(b); const act = b.dataset.act;
+    if (act === 'toggle') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); }
+    if (act === 'brief') { const p = document.getElementById(b.getAttribute('aria-controls')); const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); p.hidden = !open; }
+    if (act === 'match') {
+      const st = c.dataset.state;
+      if (st === 'idle') { c.dataset.state = 'wait'; setTimeout(() => { if (c.dataset.state === 'wait') { c.dataset.state = 'found'; $('[data-show="found"][data-act]', c)?.focus(); } }, reduce ? 300 : 2200); }
+      else if (st === 'found') { timers.set(c, 0); $$('[data-elapsed]', c).forEach(x => x.textContent = '00:00'); c.dataset.state = 'live'; $('[data-show="live"][data-act]', c)?.focus(); }
+      else if (st === 'live') { c.dataset.state = 'idle'; $('[data-show="idle"][data-act]', c)?.focus(); }
+    }
+    if (act === 'flip') { const f = b.closest('.flip'); const on = !f.classList.contains('is-flipped'); f.classList.toggle('is-flipped', on); const faces = f.children; faces[0].inert = on; faces[1].inert = !on; setTimeout(() => $('[data-act="flip"]', faces[on ? 1 : 0])?.focus(), reduce ? 0 : 420); }
+    if (act === 'tab') {
+      $$('[data-act="tab"]', c).forEach(x => x.setAttribute('aria-pressed', x === b));
+      const style = c.dataset.style, key = b.dataset.key;
+      $('[data-rows]', c).innerHTML = T[style].rows(key);
+      const pod = $('[data-podium]', c); if (pod) pod.innerHTML = podium(key);
+    }
+    if (act === 'period') { $$('[data-act="period"]', c).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('[data-stat]', c).forEach(d => d.textContent = P.stats[b.dataset.key][d.dataset.stat]); }
+    if (act === 'tribe') { const style = c.dataset.style; const next = rerender(c, T[style].tribe(b.dataset.key)); $(`[data-act="tribe"][data-key="${b.dataset.key}"]`, next)?.focus(); bindTilt(next); }
+    if (act === 'open') {
+      c.dataset.state = 'opening';
+      setTimeout(() => {
+        c.dataset.state = 'open';
+        $$('[data-countup]', c).forEach(x => countUp(x, +x.dataset.countup));
+        const bar = $('[data-xpbar]', c); if (bar) { requestAnimationFrame(() => bar.style.setProperty('--p', .792)); $('[data-xpnow]', c).textContent = '792 XP'; }
+        $('[data-act="reseal"]', c)?.focus();
+      }, reduce ? 0 : 560);
+    }
+    if (act === 'reseal') { c.dataset.state = 'ready'; const bar = $('[data-xpbar]', c); if (bar) bar.style.setProperty('--p', .742); $('[data-act="open"]', c)?.focus(); }
+  });
+
+  /* tilt toward the pointer (forged plates only) */
+  const fine = matchMedia('(pointer: fine)').matches;
+  function bindTilt(el) {
+    if (reduce || !fine || !el.classList.contains('tilt')) return;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty('--ry', `${(x - .5) * 7}deg`); el.style.setProperty('--rx', `${(.5 - y) * 5}deg`); el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`); });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+  }
+  $$('.tilt').forEach(bindTilt);
+  // the back face of each flip starts out of the tab order
+  $$('.flip').forEach(f => { f.children[1].inert = true; });
+})();
+</script>
+</body>
+</html>

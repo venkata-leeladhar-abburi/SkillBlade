@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranks and tiers, two options · Skillblade</title>
+<meta name="description" content="Two options for the Skillblade rank and tier emblems: the poster designs redrawn as sharp vector art, or icon-style hex medallions.">
+<link rel="icon" type="image/png" href="assets/logo/skillblade-z.png">
+<link rel="preload" href="assets/fonts/saira-extra-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/saira-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira Extra Condensed";font-weight:800;font-display:swap;src:url("assets/fonts/saira-extra-condensed-800-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url("assets/fonts/saira-semi-condensed-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url("assets/fonts/saira-semi-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("assets/fonts/inter-latin.woff2") format("woff2")}
+:root{
+  --ink:#030504;--night:#0E1511;--night2:#141D17;--pearl:#F5F5F0;--silver:#B7BEB9;
+  --g300:#4CC468;--g600:#056221;--au300:#F3DB7A;--au400:#E7CA56;--au500:#D29C27;--au700:#8A5E14;
+  --fg:var(--pearl);--fg2:var(--silver);--rule:rgba(245,245,240,.10);--hair:rgba(231,202,86,.32);
+  --foil:linear-gradient(180deg,#FFF8D2 0%,#F7E08A 16%,#E7CA56 30%,#D29C27 49%,#8A5E14 52%,#B98522 64%,#E5C25A 82%,#FBF0AC 100%);
+  --chrome:linear-gradient(180deg,#FFFFFF 0%,#EEF0EE 38%,#A3AAA6 50%,#D9DDDA 66%,#FFFFFF 100%);
+  --f-display:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --f-label:"Saira Semi Condensed","Arial Narrow",sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --gutter:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;color:var(--fg);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;background:radial-gradient(46% 30% at 50% 0%,rgba(231,202,86,.12),transparent 72%),radial-gradient(80% 50% at 50% 100%,rgba(5,98,33,.2),transparent 70%),var(--ink);background-attachment:fixed}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--au400);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gutter);border-bottom:1px solid var(--rule)}
+.bar img{width:34px;height:auto}
+.back{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--fg2);padding:10px 0}
+.back:hover{color:var(--au300)}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+main{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 120px}
+.intro{padding:clamp(56px,8vw,104px) 0 clamp(40px,5vw,64px)}
+h1{font:800 clamp(48px,7.4vw,104px)/.86 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.lede{margin-top:22px;max-width:62ch;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--fg2)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.jump a{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;font:700 12.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--hair);background:rgba(14,21,17,.6);transition:border-color .2s,background .2s}
+.jump a:hover{border-color:var(--au400);background:rgba(231,202,86,.08)}
+.jump b{font:800 18px/1 var(--f-display);color:var(--au400)}
+
+.opt{padding-top:clamp(56px,7vw,88px)}
+.opt-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:start;padding-bottom:28px;margin-bottom:40px;border-bottom:1px solid var(--rule)}
+.letter{font:800 clamp(80px,9vw,128px)/.78 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));user-select:none}
+.opt-head.solo{grid-template-columns:minmax(0,1fr)}
+.opt-head h2{font:800 clamp(36px,4.6vw,64px)/.9 var(--f-display);text-transform:uppercase}
+.opt-head p{margin-top:14px;max-width:60ch;color:var(--fg2)}
+h3{font:700 clamp(18px,1.6vw,22px)/1.1 var(--f-label);letter-spacing:.06em;text-transform:uppercase;margin:56px 0 20px}
+
+.ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.rk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 14px 22px;text-align:center;background:radial-gradient(90% 50% at 50% 0%,var(--rg),transparent 75%),linear-gradient(180deg,#0E1511,#050806);border-top:2px solid var(--rc)}
+.rk img{width:min(100%,210px);aspect-ratio:1;margin-bottom:6px;transition:transform .5s var(--spring)}
+.rk:hover img{transform:translateY(-4px) scale(1.04)}
+.rk .nm{font:800 clamp(24px,2.4vw,32px)/1 var(--f-display);text-transform:uppercase}
+.rk .xp{font:700 11.5px/1.3 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.ba{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:rgba(14,21,17,.55)}
+.pair figure{margin:0;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pair figure+figure{border-left:1px solid var(--rule);background:rgba(231,202,86,.035)}
+.pair img{width:100%;max-width:150px;aspect-ratio:1}
+.pair figcaption{font:700 11px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--fg2)}
+.pair figure+figure figcaption{color:var(--au400)}
+
+.tiers{display:grid;grid-template-columns:132px repeat(5,minmax(0,1fr));align-items:center;gap:4px 10px}
+.tiers .rh{font:700 12px/1 var(--f-label);letter-spacing:.2em;color:var(--au400);text-align:center;padding-bottom:6px}
+.tiers .tn{font:800 22px/1 var(--f-display);text-transform:uppercase}
+.tiers .tn small{display:block;margin-top:5px;font:600 11px/1 var(--f-label);letter-spacing:.14em;color:var(--fg2)}
+.tiers img{width:100%;max-width:132px;aspect-ratio:1;margin:0 auto;transition:transform .3s var(--spring)}
+.tiers img:hover{transform:scale(1.1)}
+.note{margin-top:16px;font-size:14px;line-height:1.5;color:var(--fg2);max-width:72ch}
+
+.sizes{display:grid;grid-template-columns:150px repeat(5,auto);align-items:end;justify-content:start;gap:18px clamp(18px,3vw,40px);padding:28px clamp(16px,2.6vw,32px);border:1px solid var(--rule);background:rgba(14,21,17,.55);overflow-x:auto}
+.sizes .rl{align-self:center;font:700 12.5px/1.2 var(--f-label);letter-spacing:.14em;text-transform:uppercase}
+.sizes .rl small{display:block;margin-top:4px;font:600 11px/1.2 var(--f-label);letter-spacing:.12em;color:var(--fg2)}
+.sizes .px{font:700 11px/1 var(--f-label);letter-spacing:.16em;color:var(--fg2);text-align:center}
+.sizes .cell{display:flex;gap:8px;align-items:end;justify-content:center}
+.sizes .cell img{flex:none}
+
+.ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:20px}
+.ctx>div{border:1px solid var(--rule);background:rgba(14,21,17,.55);padding:18px}
+.ctx .lab{font:700 11px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--au400);margin-bottom:14px}
+.toast{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:linear-gradient(180deg,#101913,#070B08);border:1px solid rgba(231,202,86,.22);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.toast+.toast{margin-top:10px}
+.toast img{width:52px;height:52px}
+.toast .k{font:700 10.5px/1 var(--f-label);letter-spacing:.2em;text-transform:uppercase}
+.toast b{display:block;margin-top:5px;font:800 21px/1 var(--f-display);text-transform:uppercase}
+.toast p{margin-top:4px;font-size:13px;line-height:1.4;color:var(--fg2)}
+.toast time{font:600 11px/1 var(--f-label);letter-spacing:.12em;color:var(--fg2);align-self:start}
+.lb{display:grid;gap:2px}
+.lb>div{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;background:rgba(245,245,240,.03)}
+.lb>div:nth-child(odd){background:rgba(245,245,240,.055)}
+.lb i{font:800 18px/1 var(--f-display);font-style:normal;color:var(--fg2);text-align:center}
+.lb img{width:34px;height:34px}
+.lb span{font:600 14px/1.2 var(--f-body)}
+.lb em{font:700 13px/1 var(--f-label);font-style:normal;letter-spacing:.08em;color:var(--au300)}
+
+.choose{margin-top:clamp(72px,9vw,112px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.choose h2{grid-column:1/-1;font:800 clamp(36px,4.6vw,64px)/.9 var(--f-display);text-transform:uppercase}
+.choose .lead{grid-column:1/-1;max-width:62ch;color:var(--fg2);margin-top:-4px}
+.card{padding:24px;border:1px solid var(--hair);background:linear-gradient(180deg,rgba(231,202,86,.06),rgba(14,21,17,.6))}
+.card .t{display:flex;align-items:baseline;gap:14px}
+.card .t b{font:800 54px/.8 var(--f-display);background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card .t span{font:700 15px/1.2 var(--f-label);letter-spacing:.12em;text-transform:uppercase}
+.card ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--fg2);font-size:15px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--au400);transform:rotate(45deg)}
+.card li.minus::before{background:var(--fg2);opacity:.6}
+
+@media (max-width:900px){
+  .ranks,.ba{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers{grid-template-columns:96px repeat(5,minmax(0,1fr))}
+  .tiers .tn{font-size:18px}
+  .ctx,.choose{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .tiers{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 4px}
+  .tiers .tn{grid-column:1/-1;margin-top:16px;font-size:20px}
+  .tiers .tn small{display:inline;margin-left:10px}
+  .tiers>span:first-child{display:none}
+  .rk{padding:18px 8px 16px}
+  .sizes{grid-template-columns:110px repeat(5,auto);gap:14px 18px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="index.html#ranks"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Design system · Ranks</a>
+  <img src="assets/logo/skillblade-z.webp" width="68" height="68" alt="Skillblade">
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Ranks and tiers, two options</h1>
+    <p class="lede">The current emblems are cut from the Blade Hierarchy poster, where each one is only about 100 pixels wide. The page shows them two to four times bigger, so they blur. Both options below are drawn as vector art, so they stay sharp at every size. Pick the one to go forward with.</p>
+    <nav class="jump" aria-label="Options">
+      <a href="#a"><b>A</b>Poster designs, redrawn</a>
+      <a href="#b"><b>B</b>Icon-style medallions</a>
+      <a href="#sizes">Compare at real sizes</a>
+    </nav>
+  </section>
+
+  <!-- ═════════ A ═════════ -->
+  <section class="opt" id="a" aria-labelledby="a-h">
+    <header class="opt-head">
+      <span class="letter" aria-hidden="true">A</span>
+      <div><h2 id="a-h">Poster designs, redrawn</h2>
+      <p>The same emblems and the same ladder as the poster: a frame, then laurels, then wings. Each one is rebuilt with flat metal facets lit from the top left, a dark keyline and a dark inner plate, so the shapes stay crisp on any background.</p></div>
+    </header>
+    <div class="ranks" data-set="a"></div>
+
+    <h3>Now and redrawn</h3>
+    <div class="ba">
+      <div class="pair"><figure><img src="assets/emblems/rank-challenger.webp" width="200" height="200" alt="Current Challenger emblem"><figcaption>Now</figcaption></figure><figure><img src="assets/emblems/options/a/challenger-rank.svg" width="272" height="272" alt="Redrawn Challenger emblem"><figcaption>Redrawn</figcaption></figure></div>
+      <div class="pair"><figure><img src="assets/emblems/rank-blader.webp" width="200" height="200" alt="Current Blader emblem"><figcaption>Now</figcaption></figure><figure><img src="assets/emblems/options/a/blader-rank.svg" width="272" height="272" alt="Redrawn Blader emblem"><figcaption>Redrawn</figcaption></figure></div>
+      <div class="pair"><figure><img src="assets/emblems/rank-blade-rider.webp" width="200" height="200" alt="Current Blade Rider emblem"><figcaption>Now</figcaption></figure><figure><img src="assets/emblems/options/a/rider-rank.svg" width="272" height="272" alt="Redrawn Blade Rider emblem"><figcaption>Redrawn</figcaption></figure></div>
+      <div class="pair"><figure><img src="assets/emblems/rank-elite.webp" width="200" height="200" alt="Current Elite Blader emblem"><figcaption>Now</figcaption></figure><figure><img src="assets/emblems/options/a/elite-rank.svg" width="272" height="272" alt="Redrawn Elite Blader emblem"><figcaption>Redrawn</figcaption></figure></div>
+    </div>
+
+    <h3>Tiers I – V</h3>
+    <div class="tiers" data-set="a"></div>
+    <p class="note">Tier I is the emblem in its frame. II adds a gold outer frame, III adds laurel sprigs, IV a full laurel wreath, and V adds wings.</p>
+  </section>
+
+  <!-- ═════════ B ═════════ -->
+  <section class="opt" id="b" aria-labelledby="b-h">
+    <header class="opt-head">
+      <span class="letter" aria-hidden="true">B</span>
+      <div><h2 id="b-h">Icon-style medallions</h2>
+      <p>The hex medallion from the icon set: faceted rim, faceted enamel and a solid glyph with cut corners. Each rank keeps its poster shape as the glyph: arrow in a diamond, vortex, throwing star, sword. A numeral plate names the tier.</p></div>
+    </header>
+    <div class="ranks" data-set="b"></div>
+
+    <h3>Tiers I – V</h3>
+    <div class="tiers" data-set="b"></div>
+    <p class="note">Tier I is the medallion with its plate. II adds side fins, III a crest, IV laurels, and at V the fins grow into wings.</p>
+  </section>
+
+  <!-- ═════════ SIZES ═════════ -->
+  <section class="opt" id="sizes" aria-labelledby="s-h">
+    <header class="opt-head solo">
+      <div><h2 id="s-h">At real sizes</h2>
+      <p>Emblems also show up small: in notifications, on leaderboards and next to names. Here is Blade Rider III and Elite V at the sizes the app uses, next to today's images.</p></div>
+    </header>
+    <div class="sizes" id="sizeGrid"></div>
+
+    <div class="ctx">
+      <div><p class="lab">Option A in a notification</p>
+        <div class="toast"><img src="assets/emblems/options/a/rider-rank.svg" width="272" height="272" alt=""><div><p class="k foil">Rank up</p><b>Blade Rider</b><p>742 XP. Standard Battles are open to you now.</p></div><time>1 h</time></div>
+        <div class="toast"><img src="assets/emblems/options/a/elite-5.svg" width="272" height="272" alt=""><div><p class="k foil">Tier up</p><b>Elite V</b><p>Top tier. You represent the tribe.</p></div><time>2 d</time></div>
+      </div>
+      <div><p class="lab">Option B in a notification</p>
+        <div class="toast"><img src="assets/emblems/options/b/rider-rank.svg" width="152" height="154" alt=""><div><p class="k foil">Rank up</p><b>Blade Rider</b><p>742 XP. Standard Battles are open to you now.</p></div><time>1 h</time></div>
+        <div class="toast"><img src="assets/emblems/options/b/elite-5.svg" width="240" height="240" alt=""><div><p class="k foil">Tier up</p><b>Elite V</b><p>Top tier. You represent the tribe.</p></div><time>2 d</time></div>
+      </div>
+      <div><p class="lab">Option A on a leaderboard</p><div class="lb" data-lb="a"></div></div>
+      <div><p class="lab">Option B on a leaderboard</p><div class="lb" data-lb="b"></div></div>
+    </div>
+  </section>
+
+  <section class="choose" aria-labelledby="c-h">
+    <h2 id="c-h">Which one?</h2>
+    <p class="lead">Reply with A or B. The one you pick replaces the emblems in the Ranks chapter, the Rank Card, notifications and the asset library.</p>
+    <div class="card"><p class="t"><b>A</b><span>Poster designs, redrawn</span></p>
+      <ul><li>Keeps the designs you already like, now sharp.</li><li>Feels like a trophy: best on rank-up screens, posters and the Rank Card.</li><li class="minus">Under about 64 px, tiers I to III look alike.</li></ul></div>
+    <div class="card"><p class="t"><b>B</b><span>Icon-style medallions</span></p>
+      <ul><li>Matches the new icon set, so the whole game UI is one family.</li><li>The rank still reads at 24 px, and the tier parts (fins, crest, laurels, wings) tell tiers apart from about 48 px.</li><li class="minus">Less ornate than the poster art. The numeral plate only reads from about 96 px.</li></ul></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const ranks = [
+    {id:'challenger', name:'Challenger', xp:'0 – 99 XP', cls:'chrome', rc:'#C9CFCB', rg:'rgba(154,161,157,.22)', step:'Every 20 XP', old:'rank-challenger', oldt:'tier-challenger'},
+    {id:'blader', name:'Blader', xp:'100 – 499 XP', cls:'', rc:'#7C8580', rg:'rgba(183,190,185,.14)', step:'Every 80 XP', old:'rank-blader', oldt:'tier-blader'},
+    {id:'rider', name:'Blade Rider', xp:'500 – 999 XP', cls:'', color:'#4CC468', rc:'#4CC468', rg:'rgba(37,159,60,.3)', step:'Every 100 XP', old:'rank-blade-rider', oldt:'tier-rider'},
+    {id:'elite', name:'Elite Blader', short:'Elite', xp:'1,000+ XP', cls:'foil', rc:'#E7CA56', rg:'rgba(210,156,39,.3)', step:'Every S-Rank win', old:'rank-elite', oldt:'tier-elite'}
+  ];
+  const roman = ['I','II','III','IV','V'];
+  const src = (set, r, t) => `assets/emblems/options/${set}/${r}-${t}.svg`;
+  const dim = (set, t) => set === 'a' ? 272 : (t === 'rank' ? 152 : 240);
+  const nameEl = r => `<span class="${r.cls}"${r.color ? ` style="color:${r.color}"` : ''}>`;
+
+  document.querySelectorAll('.ranks').forEach(el => {
+    const set = el.dataset.set;
+    el.innerHTML = ranks.map(r => `<div class="rk" style="--rc:${r.rc};--rg:${r.rg}">
+      <img src="${src(set, r.id, 'rank')}" width="${dim(set,'rank')}" height="${dim(set,'rank')}" alt="${r.name} emblem, option ${set.toUpperCase()}">
+      <p class="nm">${nameEl(r)}${r.name}</span></p><p class="xp num">${r.xp}</p></div>`).join('');
+  });
+
+  document.querySelectorAll('.tiers').forEach(el => {
+    const set = el.dataset.set;
+    el.innerHTML = '<span></span>' + roman.map(n => `<span class="rh">${n}</span>`).join('') +
+      ranks.map(r => `<span class="tn">${nameEl(r)}${r.short || r.name}</span><small>${r.step}</small></span>` +
+        roman.map((n, i) => `<img src="${src(set, r.id, i + 1)}" width="${dim(set, 1)}" height="${dim(set, 1)}" alt="${r.short || r.name} ${n}, option ${set.toUpperCase()}" loading="lazy">`).join('')).join('');
+  });
+
+  // real sizes: the same two tiers in every option, side by side
+  const sizes = [24, 32, 48, 72, 120];
+  const rows = [
+    {label:'Option A', sub:'Redrawn poster', set:'a'},
+    {label:'Option B', sub:'Medallions', set:'b'},
+    {label:'Now', sub:'Current images', set:'old'}
+  ];
+  const pick = (set, r, t) => set === 'old' ? `assets/emblems/${ranks.find(x => x.id === r).oldt}-${t}.webp` : src(set, r, t);
+  const grid = document.getElementById('sizeGrid');
+  grid.innerHTML = '<span></span>' + sizes.map(s => `<span class="px num">${s} px</span>`).join('') +
+    rows.map(row => `<span class="rl">${row.label}<small>${row.sub}</small></span>` + sizes.map(s =>
+      `<span class="cell">${[['rider',3,'Blade Rider III'],['elite',5,'Elite V']].map(([r,t,n]) =>
+        `<img src="${pick(row.set, r, t)}" width="${s}" height="${s}" style="width:${s}px;height:${s}px" alt="${n}, ${row.label}, ${s} pixels">`).join('')}</span>`).join('')).join('');
+
+  const players = [['1','Captain 4','elite',5,'2,410'],['2','Alpha 9','elite',2,'1,180'],['3','Fixers','rider',4,'912'],['4','Blader 8','blader',3,'356'],['5','Rookie 12','challenger',1,'48']];
+  document.querySelectorAll('[data-lb]').forEach(el => {
+    const set = el.dataset.lb;
+    el.innerHTML = players.map(([n, who, r, t, xp]) => `<div><i class="num">${n}</i><img src="${src(set, r, t)}" width="34" height="34" alt="${ranks.find(x => x.id === r).short || ranks.find(x => x.id === r).name} ${roman[t - 1]}"><span>${who}</span><em class="num">${xp} XP</em></div>`).join('');
+  });
+})();
+</script>
+</body>
+</html>

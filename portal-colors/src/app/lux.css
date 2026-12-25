@@ -1,0 +1,203 @@
+/* ════════════════════════════════════════════════════════════════════
+   Skillblade colour designs A and B.
+   Colour only: no size, spacing, font or layout rule lives in this file.
+   Every value is an exact brand colour from DESIGN.md, solid or see-through.
+   A · The Cut    colour is PAINT: whole cards in Blade Green and Royal Gold, split by hard 45° facets like the Z.
+   B · Lit Edge   colour is LIGHT: black panels, gold only where light catches an edge or a number, green only when live.
+   ════════════════════════════════════════════════════════════════════ */
+
+[data-lux="a"],[data-lux="b"]{
+  /* the brand, by name */
+  --g950:#001206;--g900:#011A08;--g800:#01320F;--g700:#024B18;--g600:#056221;--g500:#097526;--g400:#259F3C;--g300:#4CC468;--g200:#8AD99A;
+  --au900:#3F2908;--au800:#6D4913;--au700:#8A5E14;--au600:#B07A1C;--au500:#D29C27;--au400:#E7CA56;--au300:#F3DB7A;--au200:#FAEE9A;--au-ink:#7A5414;
+  --ink:#030504;--obs:#080B09;--n1:#0E1511;--n2:#141D17;--n3:#1B261F;--steel:#8E9691;--silver:#B7BEB9;--stone:#ECEBE4;--pearl:#F5F5F0;
+  /* metals: two flat facets with one crisp 45° cut, never a yellow-to-brown blur */
+  --cut-gold:linear-gradient(135deg,var(--au400) 0 38%,var(--au500) 38.2%);
+  --cut-green:linear-gradient(135deg,var(--g500) 0 38%,var(--g600) 38.2%);
+  --cut-steel:linear-gradient(135deg,var(--silver) 0 38%,var(--steel) 38.2%);
+  --foil:linear-gradient(var(--au400),var(--au400));
+  --gloss:var(--cut-green);--gold-flat:var(--cut-gold);
+  --m-gold:var(--cut-gold);--m-steel:var(--cut-steel);--m-green:var(--cut-green);
+  --m-bronze:linear-gradient(135deg,var(--au700) 0 38%,var(--au800) 38.2%);
+  /* roles each design fills in */
+  --cta:var(--g600);--cta-fg:var(--pearl);--cta-hover:var(--g500);--cta-end:var(--g700);--cta-end-fg:var(--pearl);
+  --pick:var(--g800);--pick-fg:var(--pearl);
+  --lit:var(--g400);--track:var(--rule);
+}
+
+/* ── Light ground (both designs) ── */
+[data-lux="a"],[data-lux="b"]{
+  --bg:var(--stone);--bg-art:none;
+  --fg:var(--obs);--fg2:color-mix(in srgb,var(--n3) 84%,transparent);--fg3:color-mix(in srgb,var(--n3) 74%,transparent);
+  --rule:color-mix(in srgb,var(--n3) 17%,transparent);--rule2:color-mix(in srgb,var(--n3) 9%,transparent);--hair:color-mix(in srgb,var(--n3) 30%,transparent);
+  --card:var(--pearl);--card-solid:var(--pearl);--card-edge:color-mix(in srgb,var(--n3) 14%,transparent);
+  --card-shadow:drop-shadow(0 1px 1px color-mix(in srgb,var(--g950) 7%,transparent)) drop-shadow(0 14px 24px color-mix(in srgb,var(--g950) 7%,transparent));
+  --card-hover-edge:var(--au500);
+  --sunk:var(--stone);--sunk-hover:color-mix(in srgb,var(--silver) 42%,var(--stone));--well:var(--stone);
+  --gold-ink:var(--au-ink);--green-ink:var(--g600);--ember-ink:#AE3318;
+  --groove-bg:color-mix(in srgb,var(--n3) 13%,transparent);--groove-in:none;--groove-tick:var(--pearl);
+  --inp:var(--pearl);--inp-edge:color-mix(in srgb,var(--n3) 34%,transparent);--inp-hover:color-mix(in srgb,var(--n3) 60%,transparent);--ph:color-mix(in srgb,var(--n3) 72%,transparent);
+  --ghost-fill:var(--pearl);--ghost-fg:var(--obs);--ghost-edge:color-mix(in srgb,var(--n3) 42%,var(--pearl));
+  --chip-fill:color-mix(in srgb,var(--au500) 13%,transparent);
+  --foil-text:linear-gradient(var(--au-ink),var(--au-ink));
+  --topbar:color-mix(in srgb,var(--stone) 94%,transparent);--scroll:var(--silver);
+  --you-row:color-mix(in srgb,var(--g500) 9%,transparent);--you-edge:color-mix(in srgb,var(--g500) 45%,transparent);
+  --live-edge:var(--g500);--live-glow:drop-shadow(0 0 0 transparent);
+  --note-edge:color-mix(in srgb,var(--au600) 45%,transparent);--note-fill:color-mix(in srgb,var(--au500) 9%,transparent);
+  --focus:var(--g600);
+}
+
+/* ── Dark ground: whole page in Dark, and the dark blocks inside Light ── */
+:is([data-lux="a"],[data-lux="b"])[data-theme="dark"],
+:is([data-lux="a"],[data-lux="b"]) :is(.on-dark,.kv,.fc,.sidebar,.home-grid>.a-hero,.kpis,.ms-now,.sc-card,.tcard,.hof-card.gold){
+  --fg:var(--pearl);--fg2:var(--silver);--fg3:var(--silver);
+  --rule:color-mix(in srgb,var(--pearl) 15%,transparent);--rule2:color-mix(in srgb,var(--pearl) 8%,transparent);--hair:color-mix(in srgb,var(--au400) 38%,transparent);
+  --sunk:color-mix(in srgb,var(--pearl) 6%,transparent);--sunk-hover:color-mix(in srgb,var(--pearl) 11%,transparent);--well:color-mix(in srgb,var(--pearl) 5%,transparent);
+  --gold-ink:var(--au400);--green-ink:var(--g300);--ember-ink:#F08B74;
+  --groove-bg:color-mix(in srgb,var(--pearl) 13%,transparent);--groove-tick:color-mix(in srgb,var(--ink) 60%,transparent);
+  --inp:color-mix(in srgb,var(--ink) 55%,transparent);--inp-edge:color-mix(in srgb,var(--pearl) 32%,transparent);--inp-hover:color-mix(in srgb,var(--pearl) 55%,transparent);--ph:var(--steel);
+  --chip-fill:color-mix(in srgb,var(--au400) 10%,transparent);
+  --foil-text:var(--foil);
+  --you-row:color-mix(in srgb,var(--g400) 20%,transparent);--you-edge:color-mix(in srgb,var(--g300) 55%,transparent);
+  --note-edge:color-mix(in srgb,var(--au400) 34%,transparent);--note-fill:color-mix(in srgb,var(--au400) 6%,transparent);
+  --live-edge:var(--g300);--focus:var(--au400);
+  color:var(--fg);
+}
+
+/* ═════════ A · THE CUT ═════════ */
+[data-lux="a"]{--tab:var(--g800);--tab-fg:var(--au400);--tab-edge:transparent}
+[data-lux="a"][data-theme="dark"]{
+  --bg:var(--g950);--card:var(--g900);--card-solid:var(--g900);--card-edge:color-mix(in srgb,var(--g300) 17%,transparent);
+  --card-shadow:drop-shadow(0 16px 24px color-mix(in srgb,var(--ink) 55%,transparent));
+  --tab:var(--g700);--topbar:color-mix(in srgb,var(--g950) 94%,transparent);--scroll:var(--g700);
+}
+[data-lux="a"][data-theme="dark"],
+[data-lux="a"] :is(.on-dark,.kv,.fc,.sidebar,.home-grid>.a-hero,.kpis,.ms-now,.sc-card,.tcard,.hof-card.gold){
+  --ghost-fill:var(--g800);--ghost-fg:var(--pearl);--ghost-edge:color-mix(in srgb,var(--g300) 60%,var(--g800));
+  --cta:var(--pearl);--cta-fg:var(--g800);--cta-hover:#fff;--cta-end:var(--g600);--cta-end-fg:var(--pearl);
+  --pick:var(--pearl);--pick-fg:var(--g800);
+}
+/* green block: three brand greens meeting on 45° cuts */
+[data-lux="a"] :is(.home-grid>.a-hero,.kpis,.ms-now){
+  --card:linear-gradient(135deg,var(--g700) 0 17%,var(--g800) 17.1% 72%,var(--g900) 72.1%);
+  --card-solid:var(--g800);--card-edge:var(--g700);
+}
+[data-lux="a"] .kpis::after,[data-lux="a"] .ms-now::after{background:var(--card)}
+[data-lux="a"] .ms.ms-now{--ms-frame:var(--g700);--ms-tab:var(--g950)}
+/* gold block: the one card that is all Royal Gold */
+[data-lux="a"] .home-grid>.a-season{
+  /* solid gold, with an engraved bright facet in the empty bottom corner */
+  --card:linear-gradient(135deg,var(--au500) 0 84%,transparent 84.1%),repeating-linear-gradient(135deg,var(--au400) 0 5px,var(--au500) 5px 6px);
+  --card-solid:var(--au500);--card-edge:var(--au400);
+  --fg:var(--ink);--fg2:color-mix(in srgb,var(--ink) 86%,transparent);--fg3:color-mix(in srgb,var(--ink) 80%,transparent);
+  --rule:color-mix(in srgb,var(--ink) 24%,transparent);--rule2:color-mix(in srgb,var(--ink) 14%,transparent);--sunk:color-mix(in srgb,var(--au200) 34%,transparent);--chip-fill:transparent;
+  --gold-ink:var(--ink);--green-ink:var(--g900);color:var(--fg);
+}
+[data-lux="a"] .home-grid>.a-season .stages>li{border-top-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+[data-lux="a"] .home-grid>.a-season .stages>li[data-s="now"]{border-top-color:var(--g800)}
+[data-lux="a"] .home-grid>.a-season .btn{--fill:var(--obs);--edge:var(--obs);--end-bg:var(--g600);--end-fg:var(--pearl);color:var(--pearl)}
+[data-lux="a"] .home-grid>.a-season .btn:hover{--fill:var(--n3);--edge:var(--n3)}
+[data-lux="a"] .sidebar{background:linear-gradient(135deg,var(--g800) 0 170px,var(--g900) 171px);border-right:0}
+[data-lux="a"][data-theme="dark"] .sidebar{background:linear-gradient(135deg,var(--g900) 0 170px,var(--g950) 171px);border-right:1px solid var(--rule)}
+[data-lux="a"] .kv{--slab:var(--g900);background:color-mix(in srgb,var(--g300) 26%,var(--g900));border-color:color-mix(in srgb,var(--g300) 26%,var(--g900))}
+[data-lux="a"] .kv dd{color:var(--au400)}
+
+/* ═════════ B · LIT EDGE ═════════ */
+[data-lux="b"]{--tab:var(--obs);--tab-fg:var(--au400);--tab-edge:var(--au500);--cta:var(--obs);--cta-fg:var(--pearl);--cta-hover:var(--n3);--cta-end:var(--g500);--cta-end-fg:var(--pearl);--pick:var(--obs);--pick-fg:var(--pearl);--lit:var(--au500);--focus:var(--au700);--live-edge:var(--g500)}
+[data-lux="b"][data-theme="dark"]{
+  --bg:var(--ink);--card-shadow:drop-shadow(0 18px 26px color-mix(in srgb,var(--ink) 80%,transparent));
+  --topbar:color-mix(in srgb,var(--ink) 94%,transparent);--scroll:var(--n3);--tab:transparent;--tab-edge:transparent;
+}
+[data-lux="b"][data-theme="dark"],
+[data-lux="b"] :is(.on-dark,.kv,.fc,.sidebar,.home-grid>.a-hero,.kpis,.ms-now,.sc-card,.tcard,.hof-card.gold){
+  --card:linear-gradient(135deg,color-mix(in srgb,var(--silver) 15%,var(--obs)) 0,var(--n1) 24%,var(--obs) 58%);--card-solid:var(--n1);
+  /* light falls from the top left, as on the logo's rim, and dies along the edge */
+  --card-edge:linear-gradient(135deg,var(--au300) 0,var(--au500) 16%,color-mix(in srgb,var(--au500) 34%,var(--n1)) 40%,var(--n3) 66%);
+  --card-hover-edge:linear-gradient(135deg,var(--au300) 0,var(--au400) 26%,var(--au500) 52%,var(--n3));
+  --ghost-fill:var(--n1);--ghost-fg:var(--pearl);--ghost-edge:color-mix(in srgb,var(--silver) 55%,var(--n1));
+  --cta:var(--g500);--cta-fg:var(--pearl);--cta-hover:var(--g400);--cta-end:var(--g700);--cta-end-fg:var(--pearl);
+  --pick:color-mix(in srgb,var(--au500) 18%,var(--n1));--pick-fg:var(--au300);
+  --hair:color-mix(in srgb,var(--silver) 26%,transparent);--focus:var(--au400);
+}
+/* the live card is the only one lit green */
+[data-lux="b"][data-theme="dark"] .cc.live{--live-edge:linear-gradient(135deg,var(--g200) 0,var(--g400) 18%,color-mix(in srgb,var(--g400) 40%,var(--n1)) 42%,var(--n3) 68%);--card:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--g500) 48%,transparent),transparent 74%),linear-gradient(135deg,var(--n2),var(--obs) 60%)}
+[data-lux="b"]:not([data-theme="dark"]) .cc.live{--live-edge:var(--g500)}
+[data-lux="b"] :is(.kpis::after,.ms-now::after){background:var(--card)}
+[data-lux="b"] .ms.ms-now{--card:radial-gradient(60% 130% at 0 0,color-mix(in srgb,var(--g500) 48%,transparent),transparent 74%),linear-gradient(135deg,var(--n2),var(--obs) 60%);--ms-frame:linear-gradient(135deg,var(--g200) 0,var(--g400) 14%,var(--n3) 48%);--ms-tab:var(--ink)}
+[data-lux="b"] .sidebar{background:var(--obs);border-right:1px solid var(--n3)}
+[data-lux="b"] .kv{--slab:var(--obs);background:var(--n3);border-color:var(--n3)}
+[data-lux="b"] .kv dd{color:var(--au400)}
+
+/* ═════════ Shared parts: flat colour, no bevels, no glows ═════════ */
+:is([data-lux="a"],[data-lux="b"]){
+  & .btn{--fill:var(--cta);--edge:var(--cta);--end-bg:var(--cta-end);--end-fg:var(--cta-end-fg);color:var(--cta-fg)}
+  & .btn:hover{--fill:var(--cta-hover);--edge:var(--cta-hover)}
+  & .btn-main{--fill:var(--obs);--edge:var(--obs);--end-bg:var(--g500);--end-fg:var(--pearl);color:var(--pearl)}
+  & .btn-main:hover{--fill:var(--n3);--edge:var(--n3);--end-bg:var(--g400)}
+  &:is([data-theme="dark"]) .btn-main,& .on-dark .btn-main{--fill:var(--pearl);--edge:var(--pearl);color:var(--ink)}
+  &:is([data-theme="dark"]) .btn-main:hover,& .on-dark .btn-main:hover{--fill:#fff;--edge:#fff}
+  & .btn-ghost{--fill:var(--ghost-fill);--edge:var(--ghost-edge);color:var(--ghost-fg)}
+  & .btn-ghost:hover{--fill:var(--ghost-fill);--edge:var(--au500)}
+  & .btn-danger{--fill:#D24A2F;--edge:#D24A2F;color:var(--ink)}
+  & .btn-danger:hover{filter:brightness(1.08)}
+  & .seg{border-color:var(--rule)}
+  & .seg>:is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]){background:var(--pick);color:var(--pick-fg)}
+  & .steps5 button[aria-pressed="true"]{background:var(--pick);color:var(--pick-fg);border-color:var(--pick)}
+  & .cc-tab.gold{background:var(--tab);color:var(--tab-fg);box-shadow:inset 0 -2px 0 var(--tab-edge)}
+  & .cc-tab.steel{background:var(--n3);color:var(--silver)}
+  /* progress: one flat colour, no glow */
+  & :is(.groove>i,.road .rail>i,.xpb i,.xpm-fill){background:var(--lit);box-shadow:none}
+  & .groove.gold>i{background:var(--au500);box-shadow:none}
+  & .groove.ember>i{background:#D24A2F;box-shadow:none}
+  & .seg10::after{background:var(--lit)}
+  & .road .knob i{background:var(--cut-gold);border-color:var(--card-solid)}
+  & .road .knob span{background:var(--obs);border-color:var(--au500);color:var(--pearl)}
+  & .road .stop.now img{filter:none}
+  & .road .stop.now .st{background:var(--au500);color:var(--ink)}
+  & .road .stop.now b{color:var(--fg)}
+  & :is(.xpb,.seg10,.xpm-track){background:var(--groove-bg);box-shadow:none}
+  & .xpb s,& .xpm-stop s::after{background:var(--cut-gold);box-shadow:0 0 0 1.5px var(--ink)}
+  & .zpd{--zd-tick:var(--rule);--zd-lit:var(--gold-ink)}
+  & .zpd-needle>circle{opacity:0}
+  /* sidebar */
+  & .side-me{background:color-mix(in srgb,var(--ink) 34%,transparent);border-color:var(--rule)}
+  & .side-me:hover{border-color:var(--au500);background:color-mix(in srgb,var(--ink) 50%,transparent)}
+  & .side-me .rk{color:var(--silver)}
+  & .nav a .nav-ic{background:transparent;color:var(--silver)}
+  & .nav a[aria-current="page"]{background:color-mix(in srgb,var(--pearl) 8%,transparent)}
+  & .nav a[aria-current="page"]::before{background:var(--au500)}
+  & .nav a[aria-current="page"] .nav-ic{background:var(--cut-gold);color:var(--ink)}
+  & .nav a .count{background:transparent;color:var(--au400);box-shadow:inset 0 0 0 1px var(--au500)}
+  & .side-season{border-color:var(--rule)}
+  & .tbl.lb .no.bronze,& .hof-card:not(.gold,.steel) .hof-no{color:var(--pearl)}
+  & .tt.C,& .tt:not(.B,.A,.S){--tf:var(--n3)}
+  /* number tab on mission cards */
+  & .ms-tab span{color:var(--silver)}
+  & .ms-tab b{color:var(--au400)}
+  & .tseg button[aria-pressed="true"]{background:var(--pick);color:var(--pick-fg)}
+  & .av{--rim:var(--cut-gold)}
+  & .av>i{background:var(--g800)}
+  & .av.steel{--rim:var(--cut-steel)}& .av.steel>i{background:var(--n3)}
+  & .av.gold>i{background:var(--au900);color:var(--au300)}& .av.ink>i{background:var(--obs)}
+}
+[data-lux="a"]:not([data-theme="dark"]) .ms:not(.ms-now){--ms-tab:var(--g800);--ms-frame:color-mix(in srgb,var(--n3) 34%,var(--pearl))}
+[data-lux="b"]:not([data-theme="dark"]) .ms:not(.ms-now){--ms-tab:var(--obs);--ms-frame:color-mix(in srgb,var(--n3) 34%,var(--pearl))}
+[data-lux="a"][data-theme="dark"] :is(.ms:not(.ms-now),.tseg,.tier-h){--ms-frame:color-mix(in srgb,var(--g300) 26%,var(--g900));--ms-tab:var(--g700)}
+[data-lux="b"][data-theme="dark"] :is(.ms:not(.ms-now),.tseg,.tier-h){--ms-frame:var(--n3);--ms-tab:var(--ink)}
+[data-lux="b"][data-theme="dark"] .ms:not(.ms-now){--ms-frame:var(--card-edge)}
+[data-lux="b"] .av>i{background:var(--obs)}
+
+/* A: the XP card is painted green, the ZP card deep gold */
+[data-lux="a"] .sc-card{background:linear-gradient(135deg,var(--g700) 0 17%,var(--g800) 17.1% 72%,var(--g900) 72.1%);--card-solid:var(--g800)}
+[data-lux="a"] .sc-card.zp{background:linear-gradient(135deg,var(--au800) 0 17%,var(--au900) 17.1% 72%,color-mix(in srgb,var(--ink) 34%,var(--au900)) 72.1%);--card-solid:var(--au900);--green-ink:var(--g200)}
+[data-lux="b"] .sc-card{background:var(--card)}
+/* week chart */
+[data-lux="a"] .wk{--bar:var(--g600)}[data-lux="a"][data-theme="dark"] .wk{--bar:var(--g400)}
+[data-lux="b"] .wk{--bar:var(--obs)}[data-lux="b"][data-theme="dark"] .wk{--bar:var(--au500)}
+[data-lux="b"][data-theme="dark"] .cc-tab.steel{background:transparent}
+:is([data-lux="a"],[data-lux="b"]){
+  & .war-vs b{background:var(--foil-text);-webkit-background-clip:text;background-clip:text;filter:none}
+  & .hof-card:is(.gold,.steel) .hof-no,& .tbl.lb .no:is(.gold,.steel){color:var(--ink)}
+}
+/* rank card: keep the top text readable on the green glow */
+:is([data-lux="a"],[data-lux="b"]) .tcard{--k-0e6a2a:var(--g700)}
