@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as Pe, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { CardData } from "@/lib/performance";
@@ -52,7 +53,7 @@ export function fetchWorld(i: number) {
 function Onward({ label, name, pic, onClick }: { label: string; name: string; pic: string; onClick: () => void }) {
   return (
     <button type="button" className="rj-on" onClick={onClick}>
-      <img src={pic} alt="" width={96} height={72} />
+      <Img src={pic} alt="" width={96} height={72} />
       <span>
         <small>{label}</small>
         <b>{name}</b>
@@ -253,12 +254,12 @@ export function Realms({ start, mine, d, missions, sRank, onClose }: { start: nu
       }}
     >
       <canvas ref={cv} aria-hidden="true" />
-      {dead ? <img className="rj-still" src={place.still} alt="" /> : null}
+      {dead ? <Img className="rj-still" src={place.still} alt="" /> : null}
       <i className="rj-edge" aria-hidden="true" />
 
       <header className="rj-top">
         <p>
-          <img src={`/rank/${rank.key}-rank.svg`} alt="" width={44} height={44} />
+          <Img src={`/rank/${rank.key}-rank.svg`} alt="" width={44} height={44} />
           <span>
             <b>{rank.name}</b>
             <small className="num">
@@ -347,7 +348,7 @@ export function Realms({ start, mine, d, missions, sRank, onClose }: { start: nu
       <nav className="rj-rail" aria-label="Places">
         {REALMS.map((r, i) => (
           <button key={r.key} type="button" className={cx(i <= mine && "open")} aria-current={i === at ? "step" : undefined} aria-label={`${r.place}, ${RANKS[i].name}`} onClick={() => i !== go.current && travel(i)} style={{ "--p": i < at ? 1 : i === at ? (s?.t ?? 0) : 0 } as CSSProperties}>
-            <img src={`/rank/${RANKS[i].key}-rank.svg`} alt="" width={34} height={34} />
+            <Img src={`/rank/${RANKS[i].key}-rank.svg`} alt="" width={34} height={34} />
           </button>
         ))}
       </nav>
@@ -356,7 +357,7 @@ export function Realms({ start, mine, d, missions, sRank, onClose }: { start: nu
         {/* the first view of the place as a picture. The live world takes over underneath, from the same spot. */}
         <picture key={to}>
           <source media="(max-aspect-ratio: 1/1)" srcSet={`/ascent/start/${REALMS[to].key}-tall.webp`} />
-          <img src={`/ascent/start/${REALMS[to].key}.webp`} alt="" />
+          <Img src={`/ascent/start/${REALMS[to].key}.webp`} alt="" />
         </picture>
         <i className="rj-edge" aria-hidden="true" />
         <b>{REALMS[to].place}</b>

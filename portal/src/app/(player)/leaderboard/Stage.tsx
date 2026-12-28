@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { CountUp } from "@/components/Motion";
 import { fmt, rankOf } from "@/lib/rank";
@@ -10,12 +11,12 @@ export function Stage({ top, zp, meId }: { top: Player[]; zp: boolean; meId: str
   return (
     <section className="ls on-dark" aria-label={`Top three, ${zp ? "ZP rating" : "XP in all seasons"}`}>
       <div className="ls-pic" aria-hidden="true">
-        <img className="ls-hall" src="/leaderboard/hall.webp" alt="" width={2200} height={1000} fetchPriority="high" />
+        <Img className="ls-hall" src="/leaderboard/hall.webp" alt="" width={2200} height={1000} fetchPriority="high" />
         {top.map((p, i) => (
-          <img key={p.id} className={`ls-p a${i + 1}`} src={`/leaderboard/p${i + 1}.webp`} alt="" fetchPriority="high" />
+          <Img key={p.id} className={`ls-p a${i + 1}`} src={`/leaderboard/p${i + 1}.webp`} alt="" fetchPriority="high" />
         ))}
         {[1, 2, 3].map((n) => (
-          <img key={n} className={`ls-num n${n}`} src={`/leaderboard/num-${n}.webp`} alt="" />
+          <Img key={n} className={`ls-num n${n}`} src={`/leaderboard/num-${n}.webp`} alt="" />
         ))}
       </div>
       <ol className="ls-names">

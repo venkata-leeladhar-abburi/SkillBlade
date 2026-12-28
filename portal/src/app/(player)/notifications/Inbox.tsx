@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ButtonLink, Icon } from "@/components/ui";
@@ -103,7 +104,7 @@ function Call({ n, onOpen, onRead }: { n: Notice; onOpen: () => void; onRead: ()
         <Gong src={x.wide} />
       ) : (
         <div className="nb-art" aria-hidden="true">
-          <img src={x.wide} alt="" width={2000} height={1250} fetchPriority="high" />
+          <Img src={x.wide} alt="" width={2000} height={1250} fetchPriority="high" />
         </div>
       )}
       <div className="nb-in">
@@ -141,7 +142,7 @@ function Clear({ next }: { next?: Notice }) {
   return (
     <section className="nb-top" data-kind="clear" aria-labelledby="nb-top-h">
       <div className="nb-art" aria-hidden="true">
-        <img src="/notifications/chai.webp" alt="" width={2000} height={1250} />
+        <Img src="/notifications/chai.webp" alt="" width={2000} height={1250} />
       </div>
       <div className="nb-in">
         <h2 id="nb-top-h">
@@ -165,7 +166,7 @@ function Row({ n, onOpen }: { n: Notice; onOpen: () => void }) {
     <li>
       <Link href={n.href} onClick={onOpen} className="nb-row" data-new={n.unread ? "" : undefined} data-kind={x.kind}>
         <span className="nb-pic" aria-hidden="true">
-          <img src={x.pic} alt="" width={640} height={400} loading="lazy" />
+          <Img src={x.pic} alt="" width={640} height={400} loading="lazy" />
         </span>
         <span className="nb-txt">
           <span className="nb-meta">

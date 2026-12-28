@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { Metadata } from "next";
 import { MissionArt } from "@/components/MissionArt";
 import { ButtonLink, Icon, MissionRankMark, PageHead, SampleTag } from "@/components/ui";
@@ -67,7 +68,7 @@ function NextReward() {
   const need = nx ? [nx.missionsLeft ? `${nx.missionsLeft} more mission${nx.missionsLeft === 1 ? "" : "s"}` : "", nx.xpLeft ? `${fmt(nx.xpLeft)} XP` : "", nx.sRankLeft ? `${nx.sRankLeft} Project win${nx.sRankLeft === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ") : "";
   return (
     <section className="mnx" aria-labelledby="run-h">
-      {nx ? <img className="mnx-prize" src={`/rank/${nx.rank.key}-rank.svg`} width={168} height={168} alt="" /> : null}
+      {nx ? <Img className="mnx-prize" src={`/rank/${nx.rank.key}-rank.svg`} width={168} height={168} alt="" /> : null}
       <div className="mnx-t">
         <p className="k">Next rank</p>
         <h2 id="run-h">{nx ? nx.rank.name : "Top rank reached"}</h2>
@@ -78,7 +79,7 @@ function NextReward() {
           const goal = goals.find((g) => g.missions === i + 1);
           return (
             <span key={i} className={i < done ? "on" : undefined}>
-              {goal ? <img src={`/rank/${goal.key}-rank.svg`} width={34} height={34} alt="" /> : null}
+              {goal ? <Img src={`/rank/${goal.key}-rank.svg`} width={34} height={34} alt="" /> : null}
               <i />
               <small>{i + 1}</small>
             </span>

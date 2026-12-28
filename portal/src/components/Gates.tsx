@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export interface Gate {
@@ -16,7 +17,7 @@ function GateArt({ id, look }: { id: string; look: "" | "-dark" }) {
   return (
     <picture className={look ? undefined : "lit"}>
       <source media="(max-width:540px)" srcSet={`/kingdom/gate-${id}-tall${look}.webp`} width={560} height={824} />
-      <img src={`/kingdom/gate-${id}${look}.webp`} alt="" width={1080} height={640} />
+      <Img src={`/kingdom/gate-${id}${look}.webp`} alt="" width={1080} height={640} />
     </picture>
   );
 }

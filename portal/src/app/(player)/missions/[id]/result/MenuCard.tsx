@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 /** The sample project itself, built for real: the Menu item card from the Brew & Bloom mission.
  *  Sizes are in container units, so the same card fills a phone or a laptop screen at any scale.
  *  design-system/tools/results/screens/card.html is the same design at 3x, used on the devices in the pictures. */
@@ -13,7 +14,7 @@ export function MenuCard({ wide, fixed, count, setCount }: { wide?: boolean; fix
         </div>
         <div className="mc-card">
           <div className="mc-ph">
-            <img src="/results/coffee.webp" alt="" />
+            <Img src="/results/coffee.webp" alt="" />
             <span className="mc-veg" />
           </div>
           <div className="mc-body">

@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Live } from "@/components/Live";
@@ -12,7 +13,7 @@ export function Score({ n, who, top }: { n: number; who: "you" | "rival"; top?: 
   const digits = String(n).split("");
   return (
     <span className={cx("am-num", who, digits.length > 2 && "long")}>
-      {top ? <img className="am-crown" src="/arena/crown.webp" alt="" width={640} height={499} loading="lazy" /> : null}
+      {top ? <Img className="am-crown" src="/arena/crown.webp" alt="" width={640} height={499} loading="lazy" /> : null}
       {digits.map((d, i) => (
         <i key={i} data-d={d} style={{ "--d": Number(d) } as CSSProperties} />
       ))}
@@ -35,7 +36,7 @@ export function Results({ meId, matches }: { meId: string; matches: Match[] }) {
           <li key={m.id} className={cx("am-card", won && "won")}>
             <Live />
             <div className="am-pic" aria-hidden="true">
-              <img className="am-hall" src="/arena/match.webp" alt="" width={1200} height={900} loading="lazy" />
+              <Img className="am-hall" src="/arena/match.webp" alt="" width={1200} height={900} loading="lazy" />
               <Score n={mine} who="you" top={won} />
               <Score n={theirs} who="rival" top={!won} />
             </div>

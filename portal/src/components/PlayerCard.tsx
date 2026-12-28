@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import { MATRIX, MISSIONS } from "@/lib/data";
 import { art } from "@/lib/game";
 import { fmt, rankOf } from "@/lib/rank";
@@ -14,9 +15,9 @@ export function PlayerCard({ p, isMe }: { p: Player; isMe?: boolean }) {
     <article className={cx("tcard", cls)} aria-label={`${p.tag}'s player card`}>
       <div className="art-panel">
         <span className="tag-top">{r.name}</span>
-        <img className="side-art" src={art("blades")} alt="" width={120} height={120} style={{ left: "-6%", bottom: "4%" }} />
-        <img className="side-art" src={art("xp")} alt="" width={120} height={120} style={{ right: "-4%", top: "10%", width: "26%" }} />
-        <img className="burst" src={`/rank/${r.key}-rank.svg`} alt={`${r.name} emblem`} width={220} height={220} style={{ bottom: "8%", width: "58%" }} />
+        <Img className="side-art" src={art("blades")} alt="" width={120} height={120} style={{ left: "-6%", bottom: "4%" }} />
+        <Img className="side-art" src={art("xp")} alt="" width={120} height={120} style={{ right: "-4%", top: "10%", width: "26%" }} />
+        <Img className="burst" src={`/rank/${r.key}-rank.svg`} alt={`${r.name} emblem`} width={220} height={220} style={{ bottom: "8%", width: "58%" }} />
       </div>
       <div className="nameplate">
         <b>{p.tag}</b>

@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties, ReactNode } from "react";
 import { ButtonLink, Icon, cx } from "@/components/ui";
 import { MATCHES, SEASON } from "@/lib/data";
@@ -13,7 +14,7 @@ function Format({ img, at, state, open, name, about, facts, need, children }: { 
   return (
     <li className={cx("af-card", open && "open")}>
       <div className="af-pic">
-        <img src={img} alt="" width={2000} height={1250} loading="lazy" style={{ objectPosition: at }} />
+        <Img src={img} alt="" width={2000} height={1250} loading="lazy" style={{ objectPosition: at }} />
       </div>
       <div className="af-in">
         <p className="af-st">

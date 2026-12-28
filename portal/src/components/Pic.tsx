@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties, ReactNode } from "react";
 import "./pic.css";
 import { cx } from "./ui";
@@ -7,7 +8,7 @@ export function PicHero({ img, at = "60% 50%", kicker, title, art, className, ch
   return (
     <section className={cx("pic-hero on-dark", className)}>
       <div className="pic-hero-art" aria-hidden="true">
-        {art ?? <img src={img} alt="" style={{ objectPosition: at }} />}
+        {art ?? <Img src={img} alt="" style={{ objectPosition: at }} />}
       </div>
       <div className="pic-hero-in">
         {kicker ? <p className="pic-k">{kicker}</p> : null}
@@ -23,7 +24,7 @@ export function PicCard({ img, at = "50% 50%", ratio = "16/9", off, className, c
   return (
     <article className={cx("pic-card", className)} data-off={off ? "" : undefined}>
       <div className="pic-card-art" style={{ aspectRatio: ratio } as CSSProperties}>
-        <img src={img} alt="" loading="lazy" style={{ objectPosition: at }} />
+        <Img src={img} alt="" loading="lazy" style={{ objectPosition: at }} />
       </div>
       <div className="pic-card-in">{children}</div>
     </article>

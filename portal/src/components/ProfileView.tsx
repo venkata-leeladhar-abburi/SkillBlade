@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { trophies } from "@/lib/achievements";
 import { MATCHES, MATRIX, MISSIONS, MY_APPLICATION, SAMPLE_RESULT, player, scoreParts, tribe } from "@/lib/data";
@@ -45,7 +46,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
             const body = (
               <>
                 <span className={cx("ch-crest", crest(score))}>
-                  <img src={`/kingdom/crest-${crest(score)}.webp`} alt="" width={760} height={620} />
+                  <Img src={`/kingdom/crest-${crest(score)}.webp`} alt="" width={760} height={620} />
                   <b className="num">
                     {score}
                     <small>of 100</small>
@@ -122,7 +123,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
                     <i aria-hidden="true" />
                   </span>
                 </span>
-                <img src="/kingdom/hilt-gold.webp" alt="" width={300} height={270} />
+                <Img src="/kingdom/hilt-gold.webp" alt="" width={300} height={270} />
                 <span className="mx-n">{m.name}</span>
                 <span className="mx-f">{m.from}</span>
               </li>
@@ -248,7 +249,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
         </div>
         <figure className={cx("ph-art", rank.key)} aria-hidden="true">
           <span>
-            <img src={HERO_ART[rank.key]} alt="" width={573} height={666} />
+            <Img src={HERO_ART[rank.key]} alt="" width={573} height={666} />
           </span>
           <figcaption>
             <b>{rank.name}</b>

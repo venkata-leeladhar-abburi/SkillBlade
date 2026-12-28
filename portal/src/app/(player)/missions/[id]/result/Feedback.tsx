@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useState } from "react";
 import { Icon, cx } from "@/components/ui";
 import { MenuCard } from "./MenuCard";
@@ -46,7 +47,7 @@ export function Feedback({ judge }: { judge: string }) {
         <div className="mrs-set">
         <picture>
           <source media="(max-width:700px)" srcSet="/results/desk-m.webp" />
-          <img src="/results/desk.webp" alt="" width={2400} height={1400} loading="lazy" />
+          <Img src="/results/desk.webp" alt="" width={2400} height={1400} loading="lazy" />
         </picture>
         <div className="mrs-lap">
           <MenuCard wide fixed={fixed} count={count} />

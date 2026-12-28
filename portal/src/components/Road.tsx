@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ME } from "@/lib/data";
@@ -8,13 +9,13 @@ import { Avatar, Groove, Icon, avatarTone, cx } from "./ui";
 
 function Tile({ node }: { node: RoadNode }) {
   const { kind, state } = node;
-  if (kind === "gate" || kind === "chest") return <img className="tile" src={art(state === "locked" && kind === "gate" ? "tile-locked" : "tile-gold")} alt="" width={160} height={160} />;
-  if (state === "done" || state === "judging") return <img className="tile" src={art("tile-done")} alt="" width={160} height={160} />;
-  if (state === "now") return <img className="tile" src={art("tile-next")} alt="" width={160} height={160} />;
+  if (kind === "gate" || kind === "chest") return <Img className="tile" src={art(state === "locked" && kind === "gate" ? "tile-locked" : "tile-gold")} alt="" width={160} height={160} />;
+  if (state === "done" || state === "judging") return <Img className="tile" src={art("tile-done")} alt="" width={160} height={160} />;
+  if (state === "now") return <Img className="tile" src={art("tile-next")} alt="" width={160} height={160} />;
   return (
     <>
-      <img className="tile th-light" src={art("tile-locked")} alt="" width={160} height={160} />
-      <img className="tile th-dark" src={art("tile-night")} alt="" width={160} height={160} />
+      <Img className="tile th-light" src={art("tile-locked")} alt="" width={160} height={160} />
+      <Img className="tile th-dark" src={art("tile-night")} alt="" width={160} height={160} />
     </>
   );
 }
@@ -37,14 +38,14 @@ function NodeView({ node }: { node: RoadNode }) {
   return (
     <Link href={href} className={cx("node", node.kind, node.state === "open" || node.state === "locked" ? "locked" : undefined, node.state === "now" && "now")} style={style} aria-label={label}>
       <Tile node={node} />
-      {node.kind === "gate" && node.gate ? <img className="emb" src={`/rank/${node.gate.rank}-rank.svg`} alt="" width={72} height={72} /> : null}
-      {node.kind === "chest" ? <img className="prop" src={art("chest")} alt="" width={96} height={96} /> : null}
-      {node.kind === "mystery" ? <img className="prop" src={art("mystery")} alt="" width={96} height={96} /> : null}
-      {node.state === "judging" ? <img className="prop !w-[46%]" src={art("timer")} alt="" width={64} height={64} /> : null}
+      {node.kind === "gate" && node.gate ? <Img className="emb" src={`/rank/${node.gate.rank}-rank.svg`} alt="" width={72} height={72} /> : null}
+      {node.kind === "chest" ? <Img className="prop" src={art("chest")} alt="" width={96} height={96} /> : null}
+      {node.kind === "mystery" ? <Img className="prop" src={art("mystery")} alt="" width={96} height={96} /> : null}
+      {node.state === "judging" ? <Img className="prop !w-[46%]" src={art("timer")} alt="" width={64} height={64} /> : null}
       {node.state === "done" && node.mission ? (
         <span className="stars" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <img key={i} src={art(i < starsFor(node.mission!.score) ? "star" : "star-empty")} alt="" width={36} height={36} />
+            <Img key={i} src={art(i < starsFor(node.mission!.score) ? "star" : "star-empty")} alt="" width={36} height={36} />
           ))}
         </span>
       ) : null}
@@ -105,7 +106,7 @@ export function Road() {
         {current ? (
           <div className="cc !gap-3 !p-4 sm:w-[300px]">
             <div className="flex items-center gap-3">
-              <img src={art("tile-next")} alt="" width={52} height={52} className="art -my-1" />
+              <Img src={art("tile-next")} alt="" width={52} height={52} className="art -my-1" />
               <div className="min-w-0">
                 <span className="lab !text-[var(--green-ink)]">Up next · you are here</span>
                 <p className="h-card truncate">{current.title}</p>
@@ -143,7 +144,7 @@ export function Road() {
 
       <div className="road-legend" aria-label="How the road works">
         <span className="chip">
-          <img src={art("star")} alt="" width={18} height={18} /> Stars come from your judged score
+          <Img src={art("star")} alt="" width={18} height={18} /> Stars come from your judged score
         </span>
         <span className="chip proposed">Proposed</span>
       </div>

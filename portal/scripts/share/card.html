@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Social preview, 1200x630. Open in a browser at that size and save as src/app/opengraph-image.jpg -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Edge;src:url(../../public/fonts/skillblade-edge.woff2)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../public/fonts/inter-latin.woff2)}
+*{margin:0;box-sizing:border-box}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#FBFAF6;color:#030504}
+.world{position:absolute;inset:0 0 0 480px;background:url(../../public/worlds/sky.webp) 62% 46%/auto 735px;clip-path:polygon(172px 0,100% 0,100% 100%,0 100%)}
+.edge{position:absolute;inset:0;background:linear-gradient(#F3DB7A,#D29C27 55%,#8A5E14);clip-path:polygon(646px 0,652px 0,480px 100%,474px 100%)}
+.in{position:absolute;inset:0 auto 0 64px;display:grid;align-content:space-between;padding:60px 0 58px}
+.logo{display:flex;align-items:center;gap:18px}.logo img:first-child{width:92px}.logo img:last-child{width:262px}
+h1{font:400 54px/1.12 Edge;text-transform:uppercase}
+p{font:500 26px/1.45 Inter;color:#3a423d;width:400px}
+</style>
+<div class="world"></div><div class="edge"></div>
+<div class="in">
+  <div class="logo"><img src="../../public/brand/skillblade-z.webp"><img src="../../public/brand/skillblade-word-ink.webp"></div>
+  <h1>Prove what<br>you can<br>build</h1>
+  <p>Timed missions, real judges, one Rank Card.</p>
+</div>

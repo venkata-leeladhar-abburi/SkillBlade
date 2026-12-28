@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import "./home.css";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -116,7 +117,7 @@ export default function Home() {
           </div>
         </div>
         <figure className="portrait m-0" aria-hidden="true">
-          <img src={RANK_ART[r.key]} alt="" width={420} height={600} />
+          <Img src={RANK_ART[r.key]} alt="" width={420} height={600} />
           <figcaption className="plate">
             <b>{r.name}</b>
             <span>Your class · Season 5</span>
@@ -128,7 +129,7 @@ export default function Home() {
       <section className="hm-card hm-season" aria-labelledby="season-h">
         <div className="hm-pic grow lv">
           <Live />
-          <img src="/season/season-5.webp" alt="The golden number 5, gate of the Season 5 arena" width={1600} height={1067} />
+          <Img src="/season/season-5.webp" alt="The golden number 5, gate of the Season 5 arena" width={1600} height={1067} />
         </div>
         <div className="hm-in">
           <div>
@@ -164,7 +165,7 @@ export default function Home() {
       {open ? (
         <section className="hm-card hm-next" aria-labelledby="next-h">
           <div className="hm-pic grow">
-            <img src={`/mission-art/real/${open.id}-card.webp`} alt="" />
+            <Img src={`/mission-art/real/${open.id}-card.webp`} alt="" />
           </div>
           <div className="hm-in">
             <div className="flex items-center justify-between gap-3">
@@ -216,7 +217,7 @@ export default function Home() {
       ) : (
         <section className="hm-card hm-next" aria-labelledby="next-h">
           <div className="hm-pic grow">
-            <img src="/worlds/forge.webp" alt="" />
+            <Img src="/worlds/forge.webp" alt="" />
           </div>
           <div className="hm-in">
             <h2 id="next-h" className="hm-h">
@@ -240,7 +241,7 @@ export default function Home() {
               return (
                 <div key={p.id} className={i ? "hm-side r" : "hm-side"}>
                   <div className="hm-fig" data-w={p.women ? "" : undefined} aria-hidden="true">
-                    <img src={c.img} alt="" width={c.w} height={c.h} />
+                    <Img src={c.img} alt="" width={c.w} height={c.h} />
                   </div>
                   <p className="hm-name">
                     {i ? <span className="sr">versus </span> : null}
@@ -301,7 +302,7 @@ export default function Home() {
       <section className="hm-card hm-top" aria-labelledby="top-h">
         <div className="hm-pic hm-champ lv" aria-hidden="true">
           <Live />
-          <img src="/season/trophy.webp" alt="" width={1600} height={1200} loading="lazy" />
+          <Img src="/season/trophy.webp" alt="" width={1600} height={1200} loading="lazy" />
         </div>
         <div className="hm-top-h">
           <h2 id="top-h" className="hm-h">
@@ -332,7 +333,7 @@ export default function Home() {
       <section className="hm-card hm-women" aria-labelledby="women-h">
         <div className="hm-pic lv" aria-hidden="true">
           <Live />
-          <img src="/season/peacock.webp" alt="" width={2000} height={1250} loading="lazy" />
+          <Img src="/season/peacock.webp" alt="" width={2000} height={1250} loading="lazy" />
         </div>
         <div className="hm-in">
           <h2 id="women-h" className="hm-blade !mt-0">
@@ -372,7 +373,7 @@ export default function Home() {
                     </p>
                     <div className="hm-post-in">
                       <p className="by">
-                        <img src="/brand/skillblade-z.webp" alt="" width={30} height={30} />
+                        <Img src="/brand/skillblade-z.webp" alt="" width={30} height={30} />
                         <b>Skillblade</b>
                         <span className="hm-off">Official</span>
                         <span className="when">{ago(f.time)}</span>
@@ -394,12 +395,12 @@ export default function Home() {
               <li key={f.id} className={`hm-post${p ? "" : " on-dark"}`} data-kind={f.kind}>
                 {art ? (
                   <div className="hm-post-art" aria-hidden="true">
-                    <img src={art.img} alt="" loading="lazy" style={{ objectPosition: art.at }} />
+                    <Img src={art.img} alt="" loading="lazy" style={{ objectPosition: art.at }} />
                   </div>
                 ) : null}
                 <div className="hm-post-in">
                   <p className="by">
-                    {p ? <Avatar tag={p.tag} tone={avatarTone(p)} size={32} /> : <img src="/brand/skillblade-z.webp" alt="" width={30} height={30} />}
+                    {p ? <Avatar tag={p.tag} tone={avatarTone(p)} size={32} /> : <Img src="/brand/skillblade-z.webp" alt="" width={30} height={30} />}
                     {p ? <Link href={`/players/${p.id}`}>{p.tag}</Link> : <b>Skillblade</b>}
                     {p ? null : <span className="hm-off">Official</span>}
                     <span className="when">{ago(f.time)}</span>
@@ -417,8 +418,8 @@ export default function Home() {
       {/* Tribes */}
       <section className="hm-card hm-tribe" aria-labelledby="tribe-h">
         <div className="hm-pic hm-flags">
-          <img src={`/tribes/flag-${ga.id}.webp`} alt={`${ga.name} flag`} width={1240} height={1840} loading="lazy" />
-          <img src={`/tribes/flag-${gb.id}.webp`} alt={`${gb.name} flag`} width={1240} height={1840} loading="lazy" />
+          <Img src={`/tribes/flag-${ga.id}.webp`} alt={`${ga.name} flag`} width={1240} height={1840} loading="lazy" />
+          <Img src={`/tribes/flag-${gb.id}.webp`} alt={`${gb.name} flag`} width={1240} height={1840} loading="lazy" />
         </div>
         <div className="hm-in">
           <div>
@@ -432,7 +433,7 @@ export default function Home() {
           <p className="hm-t">Two founding tribes, six spots each. Tribe players fight in Weekly Wars for their tribe&apos;s leaderboard.</p>
           {applied ? (
             <Link href={`/tribes/${applied.id}`} className="hm-applied">
-              <img src={applied.crest} alt="" width={34} height={34} />
+              <Img src={applied.crest} alt="" width={34} height={34} />
               <span>
                 <b>{applied.name}</b>
                 <small>Applied · trials 29–31 Dec</small>

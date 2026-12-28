@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useRef } from "react";
 
 let ac: AudioContext | null = null;
@@ -57,8 +58,8 @@ export function Gong({ src }: { src: string }) {
   }
   return (
     <div className="nb-art" ref={box}>
-      <img src={src} alt="" width={2000} height={1250} fetchPriority="high" />
-      <img className="nb-disc" src={src} alt="" width={2000} height={1250} />
+      <Img src={src} alt="" width={2000} height={1250} fetchPriority="high" />
+      <Img className="nb-disc" src={src} alt="" width={2000} height={1250} />
       <button type="button" className="nb-gong" onClick={strike} aria-label="Strike the gong">
         <i />
         <i />

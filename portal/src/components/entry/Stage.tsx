@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { cx } from "@/components/ui";
@@ -79,29 +80,38 @@ export function Stage({ view, onPick, children }: { view: View; onPick?: ((i: nu
 function Scene({ world, play, need }: { world: string; play: boolean; need: boolean }) {
   const v = useRef<HTMLVideoElement>(null);
   const [seen, setSeen] = useState(false);
-  const [film, setFilm] = useState(false);
+  const [film, setFilm] = useState<"" | "-m" | null>(null);
   const [runs, setRuns] = useState(false);
   useEffect(() => {
     if (need) setSeen(true);
   }, [need]);
   useEffect(() => {
     if (!play) return void v.current?.pause();
-    setFilm(true);
-    const t = window.setTimeout(() => v.current?.play().catch(() => {}), 30);
-    return () => clearTimeout(t);
+    let t = 0;
+    const roll = () => {
+      setFilm(matchMedia("(max-width: 900px)").matches ? "-m" : "");
+      t = window.setTimeout(() => v.current?.play().catch(() => {}), 30);
+    };
+    // the form and the still picture come first, the film only after the page has loaded
+    if (document.readyState === "complete") roll();
+    else window.addEventListener("load", roll, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", roll);
+    };
   }, [play]);
   return (
     <div className="en-scene" aria-hidden="true">
       <div>
-        {need || seen ? <img src={`/worlds/${world}.webp`} alt="" width={1600} height={1200} fetchPriority={play ? "high" : undefined} /> : null}
-        {film ? (
+        {need || seen ? <Img src={`/worlds/${world}.webp`} alt="" width={1600} height={1200} fetchPriority={play ? "high" : undefined} /> : null}
+        {film !== null ? (
           <video
             ref={(el) => {
               v.current = el;
               if (el) el.muted = true;
             }}
             className={cx(runs && "on")}
-            src={`/worlds/${world}.mp4`}
+            src={`/worlds/${world}${film}.mp4`}
             muted
             loop
             playsInline
@@ -118,9 +128,9 @@ function Scene({ world, play, need }: { world: string; play: boolean; need: bool
 export function Logo() {
   return (
     <Link href="/" className="en-logo" aria-label="Skillblade, start page">
-      <img src="/brand/skillblade-z.webp" width={54} height={42} alt="" />
-      <img className="ink" src="/brand/skillblade-word-ink.webp" width={150} height={14} alt="" />
-      <img className="pearl" src="/brand/skillblade-word-pearl.webp" width={150} height={14} alt="" />
+      <Img src="/brand/skillblade-z.webp" width={54} height={42} alt="" />
+      <Img className="ink" src="/brand/skillblade-word-ink.webp" width={150} height={14} alt="" />
+      <Img className="pearl" src="/brand/skillblade-word-pearl.webp" width={150} height={14} alt="" />
     </Link>
   );
 }

@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { MISSION_RANKS, RANKS, RANK_STOPS, SKILLS, fmt, initials, rankOf, trackPos } from "@/lib/rank";
@@ -29,7 +30,7 @@ export function Medal({ glyph, tone = "green", size, label }: { glyph: Glyph; to
 export function RankEmblem({ player, rankKey, size = 48 }: { player?: Pick<Player, "xp" | "missions" | "sRank">; rankKey?: string; size?: number }) {
   const key = rankKey ?? (player ? rankOf(player).key : "challenger");
   const name = RANKS.find((r) => r.key === key)?.name ?? "Challenger";
-  return <img src={`/rank/${key}-rank.svg`} width={size} height={size} alt={`${name} rank`} style={{ width: size, height: size }} className="flex-none" />;
+  return <Img src={`/rank/${key}-rank.svg`} width={size} height={size} alt={`${name} rank`} style={{ width: size, height: size }} className="flex-none" />;
 }
 
 export function Avatar({ tag, tone = "green", size = 44 }: { tag: string; tone?: Tone | "ink"; size?: number }) {
@@ -136,7 +137,7 @@ export function XpTrack({ xp, player }: { xp: number; player?: Pick<Player, "xp"
         return (
           <div key={r.key} className={cx("stop", state)}>
             <span className="em">
-              <img src={`/rank/${r.key}-rank.svg`} width={60} height={60} alt="" />
+              <Img src={`/rank/${r.key}-rank.svg`} width={60} height={60} alt="" />
             </span>
             <b>{short[r.key] ?? r.name}</b>
             <small className="num">{fmt(r.minXp)} XP</small>

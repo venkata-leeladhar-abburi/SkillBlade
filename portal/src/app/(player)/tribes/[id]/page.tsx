@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,8 +46,8 @@ export default async function TribePage({ params }: { params: Promise<{ id: stri
         title={`${t.spots} places open`}
         art={
           <>
-            <img className="beast" src={`/tribes/page/beast-${t.id}.webp`} alt="" width={1250} height={1175} />
-            <img className="flag" src={`/tribes/page/flag-${t.id}.webp`} alt="" width={720} height={1068} />
+            <Img className="beast" src={`/tribes/page/beast-${t.id}.webp`} alt="" width={1250} height={1175} />
+            <Img className="flag" src={`/tribes/page/flag-${t.id}.webp`} alt="" width={720} height={1068} />
           </>
         }
       >
@@ -87,8 +88,8 @@ export default async function TribePage({ params }: { params: Promise<{ id: stri
               <ol aria-label={`${r.role}, ${r.count} open`}>
                 {Array.from({ length: r.count }, (_, i) => (
                   <li key={i}>
-                    <img className="crest" src={t.crest} alt="" width={120} height={120} loading="lazy" />
-                    <img className="who" src="/tribes/page/player.webp" alt="" width={724} height={699} loading="lazy" />
+                    <Img className="crest" src={t.crest} alt="" width={120} height={120} loading="lazy" />
+                    <Img className="who" src="/tribes/page/player.webp" alt="" width={724} height={699} loading="lazy" />
                     <span>
                       <b className="num">{r.count > 1 ? i + 1 : <Icon name="user" size="sm" />}</b>
                       Open
@@ -128,7 +129,7 @@ export default async function TribePage({ params }: { params: Promise<{ id: stri
 
       {rival ? (
         <Link href={`/tribes/${rival.id}`} className="tp-rival on-dark" data-t={rival.metal}>
-          <img src={`/tribes/page/beast-${rival.id}.webp`} alt="" width={1250} height={1175} loading="lazy" />
+          <Img src={`/tribes/page/beast-${rival.id}.webp`} alt="" width={1250} height={1175} loading="lazy" />
           <span>
             <small>The other tribe</small>
             <b>{rival.name}</b>

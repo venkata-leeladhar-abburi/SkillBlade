@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { CardData } from "@/lib/performance";
 import { fmt } from "@/lib/rank";
@@ -33,12 +34,12 @@ export function CardFace({ d, tier = d.tier, from, drop, count }: { d: CardData;
   return (
     <>
       <span className="rk-win">
-        <img className="rk-por" src={`${SRC}/${d.kind}-portrait.webp`} alt="" width={960} height={1200} />
+        <Img className="rk-por" src={`${SRC}/${d.kind}-portrait.webp`} alt="" width={960} height={1200} />
         <span className="rk-shade" />
-        <img className="rk-z" src="/brand/skillblade-z.webp" alt="Skillblade" width={84} height={65} />
+        <Img className="rk-z" src="/brand/skillblade-z.webp" alt="Skillblade" width={84} height={65} />
         <span className="rk-id num">{d.playerId}</span>
       </span>
-      <img className="rk-frame" src={`${SRC}/${d.kind}-front.webp`} alt="" width={1056} height={1584} />
+      <Img className="rk-frame" src={`${SRC}/${d.kind}-front.webp`} alt="" width={1056} height={1584} />
       <span className="rk-name">
         <small>
           {d.rank} {d.roman}
@@ -47,7 +48,7 @@ export function CardFace({ d, tier = d.tier, from, drop, count }: { d: CardData;
         <b style={d.tag.length > 7 ? { fontSize: "11cqw" } : undefined}>{d.tag}</b>
       </span>
       <span className="rk-gems" role="img" aria-label={`Tier ${tier} of 5`}>
-        {[1, 2, 3, 4, 5].map((n) => (n <= tier ? <img key={n} className={cx(n === drop && "rk-new")} src={`${SRC}/${d.kind}-gem.webp`} alt="" width={160} height={160} style={{ "--i": n - 1 } as CSSProperties} /> : null))}
+        {[1, 2, 3, 4, 5].map((n) => (n <= tier ? <Img key={n} className={cx(n === drop && "rk-new")} src={`${SRC}/${d.kind}-gem.webp`} alt="" width={160} height={160} style={{ "--i": n - 1 } as CSSProperties} /> : null))}
       </span>
       <dl className="rk-cells num">
         <div>
@@ -114,8 +115,8 @@ export function LuxCard({ d, turns, drop, from, count, flash, children }: { d: C
             <span className="rk-sheen" aria-hidden="true" />
           </article>
           <div className="rk-face rk-back" aria-hidden={!back} inert={!back}>
-            <img className="rk-frame" src={`${SRC}/${d.kind}-back.webp`} alt="" width={704} height={1056} />
-            <img className="rk-backz" src="/brand/skillblade-z.webp" alt="Skillblade" width={210} height={162} />
+            <Img className="rk-frame" src={`${SRC}/${d.kind}-back.webp`} alt="" width={704} height={1056} />
+            <Img className="rk-backz" src="/brand/skillblade-z.webp" alt="Skillblade" width={210} height={162} />
             <span className="rk-sheen" aria-hidden="true" />
           </div>
         </div>

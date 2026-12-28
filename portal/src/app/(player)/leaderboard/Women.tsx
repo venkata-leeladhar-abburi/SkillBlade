@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Flecks, Live } from "@/components/Live";
@@ -27,12 +28,12 @@ export function Women({ list, overall, total, zp, meId }: { list: Player[]; over
           <div className="wb-pic" aria-hidden="true">
             <picture>
               <source media="(max-width:719px)" srcSet="/leaderboard/arches.webp" />
-              <img className="wb-wall" src="/leaderboard/arches-wide.webp" alt="" fetchPriority="high" />
+              <Img className="wb-wall" src="/leaderboard/arches-wide.webp" alt="" fetchPriority="high" />
             </picture>
             <i className="wb-shine" />
             <Flecks n={22} />
             {top.map((p, i) => (
-              <img key={p.id} className={`wb-p a${i + 1}`} src={figs[i].img} alt="" fetchPriority="high" style={{ "--k": figs[i].k, "--b": figs[i].b, "--r": figs[i].r } as CSSProperties} />
+              <Img key={p.id} className={`wb-p a${i + 1}`} src={figs[i].img} alt="" fetchPriority="high" style={{ "--k": figs[i].k, "--b": figs[i].b, "--r": figs[i].r } as CSSProperties} />
             ))}
           </div>
           <ol className="wb-names">
@@ -92,7 +93,7 @@ export function Women({ list, overall, total, zp, meId }: { list: Player[]; over
                   <span className="hr-n num" aria-hidden="true">
                     {n}
                   </span>
-                  <img className="hr-em" src={`/rank/${t.rank.key}-${t.tier}.svg`} width={72} height={72} alt="" />
+                  <Img className="hr-em" src={`/rank/${t.rank.key}-${t.tier}.svg`} width={72} height={72} alt="" />
                   <span className="hr-who">
                     <span className="sr">Number {n}: </span>
                     <Link href={`/players/${p.id}`}>{p.tag}</Link>
@@ -137,7 +138,7 @@ export function WomenBand({ children }: { children: ReactNode }) {
         {children}
       </div>
       <div className="wb-bird lv">
-        <img src="/season/peacock.webp" alt="" loading="lazy" />
+        <Img src="/season/peacock.webp" alt="" loading="lazy" />
       </div>
     </section>
   );

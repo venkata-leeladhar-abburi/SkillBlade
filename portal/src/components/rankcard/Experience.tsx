@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CARD_UPDATE, PLACE, type CardData, type CardKind } from "@/lib/performance";
@@ -96,7 +97,7 @@ export function Experience({ cards, children }: { cards: Entry[]; children: Reac
       <section className="rk-stage" aria-label={`${d.tag}'s Rank Card, ${PLACE[d.kind]}`}>
         <div className="rk-world" aria-hidden="true">
           {KINDS.map((k) => (
-            <img key={k} className={cx(k, k === d.kind && "on")} src={`/ascent/${k}-world.webp`} alt="" width={2000} height={1500} loading={k === "blader" ? "eager" : "lazy"} />
+            <Img key={k} className={cx(k, k === d.kind && "on")} src={`/ascent/${k}-world.webp`} alt="" width={2000} height={1500} loading={k === "blader" ? "eager" : "lazy"} />
           ))}
           <i />
         </div>

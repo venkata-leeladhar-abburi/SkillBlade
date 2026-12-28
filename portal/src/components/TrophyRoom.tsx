@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import type { Trophy } from "@/lib/achievements";
@@ -36,7 +37,7 @@ export function TrophyRoom({ items }: { items: Trophy[] }) {
         <article ref={show} className={cx("tr-show", t.field, !t.won && "locked")} aria-live="polite">
           <div className="tr-art">
             <span className="tr-bg" aria-hidden="true" />
-            <img key={t.img} className="tr-relic" src={t.img} alt="" width={860} height={860} />
+            <Img key={t.img} className="tr-relic" src={t.img} alt="" width={860} height={860} />
           </div>
           <div className="tr-info">
             <p className="tr-st">
@@ -71,7 +72,7 @@ export function TrophyRoom({ items }: { items: Trophy[] }) {
               <button type="button" className={cx("tr-card", a.field, !a.won && "locked")} aria-pressed={a.id === t.id} onClick={() => pick(a.id)}>
                 <span className="tr-art">
                   <span className="tr-bg" aria-hidden="true" />
-                  <img className="tr-relic" src={a.img} alt="" width={860} height={860} loading="lazy" />
+                  <Img className="tr-relic" src={a.img} alt="" width={860} height={860} loading="lazy" />
                 </span>
                 <span className="tr-cap">
                   <b>{a.name}</b>

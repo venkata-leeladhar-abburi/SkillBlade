@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { ReactNode } from "react";
 import { Flecks, Live } from "@/components/Live";
 import { RankEmblem, cx } from "@/components/ui";
@@ -18,7 +19,7 @@ export function FaceOff({ me, rival, mid, meNote, rivalNote, unknown = "Unknown"
     <div className={cx("fo", size, live && "live")}>
       <Live />
       <div className="fo-pic" aria-hidden="true">
-        <img className="hall" src="/ascent/start/court.webp" alt="" width={1920} height={1080} />
+        <Img className="hall" src="/ascent/start/court.webp" alt="" width={1920} height={1080} />
         <Fighter player={me} look="right" className="l" />
         <Fighter key={rival?.id ?? "none"} player={rival} look="left" className="r" />
         {size === "lg" ? <Flecks n={30} /> : rival ? <Flecks n={18} /> : null}

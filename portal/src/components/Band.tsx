@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { placeAt } from "@/lib/standings";
@@ -28,7 +29,7 @@ export function Band({ lead, children, compact, split, cols = 2 }: { lead?: Reac
 export function BandLead({ k, children, moves, art = "/poster-art/arena-gate.webp", tone }: { k: string; children: ReactNode; moves?: ReactNode; art?: string; tone?: "gold" }) {
   return (
     <div className={cx("rb-now", tone)}>
-      <img src={art} alt="" className={art.includes("crest") ? "crest-art" : undefined} />
+      <Img src={art} alt="" className={art.includes("crest") ? "crest-art" : undefined} />
       <div className="rb-lead">
         <p className="rb-k">{k}</p>
         <p className="rb-big">{children}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink, Empty, Icon } from "@/components/ui";
@@ -128,7 +129,7 @@ function Soon({ art, title, children, action }: { art: string; title: string; ch
         <p>{children}</p>
         {action}
       </div>
-      <img src={art} alt="" />
+      <Img src={art} alt="" />
     </section>
   );
 }

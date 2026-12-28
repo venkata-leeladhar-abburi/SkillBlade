@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties } from "react";
 import { Live } from "@/components/Live";
 import { Icon } from "@/components/ui";
@@ -27,15 +28,15 @@ export function Preview({ p, card }: { p: Prefs; card: CardInfo }) {
     <section className="lk-me" aria-labelledby="lk-me-h" data-lit={p.publicCard ? "" : undefined}>
       <div className="lk-bay" aria-hidden="true">
         <Live />
-        <img src="/settings/locker-off.webp" alt="" width={1200} height={1800} />
-        <img className="on" src="/settings/locker.webp" alt="" width={1200} height={1800} />
+        <Img src="/settings/locker-off.webp" alt="" width={1200} height={1800} />
+        <Img className="on" src="/settings/locker.webp" alt="" width={1200} height={1800} />
         <div className="lk-card" key={p.element} data-kind={card.kind}>
           <span className="lk-win">
-            <img className="lk-place" src={`${src}-world.webp`} alt="" />
-            <img className="lk-em" src={`/rank/${card.rankKey}-rank.svg`} alt="" width={152} height={154} />
-            <img className="lk-el" src={`/settings/${p.element.toLowerCase()}.webp`} alt="" width={720} height={720} />
+            <Img className="lk-place" src={`${src}-world.webp`} alt="" />
+            <Img className="lk-em" src={`/rank/${card.rankKey}-rank.svg`} alt="" width={152} height={154} />
+            <Img className="lk-el" src={`/settings/${p.element.toLowerCase()}.webp`} alt="" width={720} height={720} />
           </span>
-          <img className="lk-frame" src={`${src}-front.webp`} alt="" width={1056} height={1584} />
+          <Img className="lk-frame" src={`${src}-front.webp`} alt="" width={1056} height={1584} />
           <span className="lk-cname">
             <small>
               {card.rank} {card.roman} · {p.element}
@@ -43,7 +44,7 @@ export function Preview({ p, card }: { p: Prefs; card: CardInfo }) {
             <b style={tag.length > 7 ? { fontSize: `${Math.max(6.4, 100 / tag.length)}cqw` } : undefined}>{tag}</b>
           </span>
           <span className="lk-gems">
-            {[1, 2, 3, 4, 5].map((n) => (n <= card.tier ? <img key={n} src={`${src}-gem.webp`} alt="" style={{ "--i": n - 1 } as CSSProperties} /> : null))}
+            {[1, 2, 3, 4, 5].map((n) => (n <= card.tier ? <Img key={n} src={`${src}-gem.webp`} alt="" style={{ "--i": n - 1 } as CSSProperties} /> : null))}
           </span>
           <span className="lk-cells num">
             {[

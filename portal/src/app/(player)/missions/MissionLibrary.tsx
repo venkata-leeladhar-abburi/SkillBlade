@@ -1,5 +1,7 @@
 "use client";
 
+import { Img } from "@/components/Img";
+import { PREVIEW } from "@/lib/preview";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MissionArt } from "@/components/MissionArt";
@@ -24,7 +26,7 @@ export function MissionLibrary({ missions, activeId }: { missions: Mission[]; ac
   const [card, setCard] = useState<"a" | "b">("b");
   useEffect(() => {
     try {
-      if (localStorage.getItem("sb-card") === "a") setCard("a");
+      if (PREVIEW && localStorage.getItem("sb-card") === "a") setCard("a");
     } catch {}
   }, []);
   const show = (v: "a" | "b") => {
@@ -63,10 +65,10 @@ export function MissionLibrary({ missions, activeId }: { missions: Mission[]; ac
         <p className="num" aria-live="polite">
           {list.length} mission{list.length === 1 ? "" : "s"}
         </p>
-        <div className="msn-pick">
+        {PREVIEW ? <div className="msn-pick">
           <span>Card design</span>
           <Seg label="Card design" value={card} onChange={show} options={[["a", "A"], ["b", "B new"]]} />
-        </div>
+        </div> : null}
       </div>
       <div className="msn-bar">
         <div className="msn-tiers" role="group" aria-label="Mission tier">
@@ -131,7 +133,7 @@ function MissionCard({ m }: { m: Mission }) {
           </span>
           {m.status === "done" && m.score ? (
             <span className="msn-score">
-              <img src={`/kingdom/crest-${m.score >= 85 ? "gold" : m.score >= 70 ? "green" : "steel"}.webp`} alt="" width={760} height={620} />
+              <Img src={`/kingdom/crest-${m.score >= 85 ? "gold" : m.score >= 70 ? "green" : "steel"}.webp`} alt="" width={760} height={620} />
               <b className="num">{m.score}</b>
               <span className="sr">out of 100</span>
             </span>

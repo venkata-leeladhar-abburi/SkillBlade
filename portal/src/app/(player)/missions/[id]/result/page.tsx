@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -146,7 +147,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         </div>
         <div className="mrs-pic lv">
           <Live />
-          <img src="/results/stage.webp" width={2100} height={1500} alt="Your menu card on a laptop and a phone, on marble steps with a gold laurel" fetchPriority="high" />
+          <Img src="/results/stage.webp" width={2100} height={1500} alt="Your menu card on a laptop and a phone, on marble steps with a gold laurel" fetchPriority="high" />
         </div>
       </section>
 
@@ -198,7 +199,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       <section className="mrs-port" aria-labelledby="port-h">
         <div className="mrs-frame">
           <Live />
-          <img src="/results/port.webp" alt="" loading="lazy" width={1800} height={1200} />
+          <Img src="/results/port.webp" alt="" loading="lazy" width={1800} height={1200} />
         </div>
         <div className="mrs-pub">
           <h2 id="port-h">On your profile</h2>

@@ -997,7 +997,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 
 /* Logo shine: one light band crosses the Z when a page opens and on hover. The logo itself is never redrawn or recoloured. */
 .glint{position:relative;display:inline-block;flex:none;line-height:0}
-.glint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,rgba(255,251,226,.95) 48%,transparent 62%) no-repeat;background-size:300% 100%;background-position:-50% 0;-webkit-mask:url(/brand/skillblade-z.webp) center/contain no-repeat;mask:url(/brand/skillblade-z.webp) center/contain no-repeat;animation:glint 1.1s var(--ease) .45s both}
+.glint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,rgba(255,251,226,.95) 48%,transparent 62%) no-repeat;background-size:300% 100%;background-position:-50% 0;-webkit-mask:url(/brand/skillblade-z-s.webp) center/contain no-repeat;mask:url(/brand/skillblade-z-s.webp) center/contain no-repeat;animation:glint 1.1s var(--ease) .45s both}
 @media (hover:hover) and (pointer:fine){a:hover .glint::after{animation:glint-again .9s var(--ease) both}}
 @keyframes glint{from{background-position:150% 0}to{background-position:-50% 0}}
 @keyframes glint-again{from{background-position:150% 0}to{background-position:-50% 0}}
@@ -1306,3 +1306,10 @@ a.charter:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--focus)}
 .se-list span{grid-row:2;font-size:14px;color:var(--fg2)}
 .se-list em{grid-row:1/3;grid-column:2;align-self:center;font:800 23px/1 var(--font-display);color:var(--gold-ink)}
 @media (prefers-reduced-motion:reduce){.mx-blade i,.tr-show .tr-relic{animation:none}.gate,.gate-art .lit,.tr-relic,.tr-bg,.ch-crest img,.mt{transition:none}}
+
+/* phones get smaller ink pictures */
+@media (max-width:700px){
+.tr-bg,.ch-crest::before{background-image:url(/kingdom/ink-green-m.webp)}
+.gold .tr-bg,.ch-crest.gold::before{background-image:url(/kingdom/ink-gold-m.webp)}
+.locked .tr-bg,.ch-crest.steel::before{background-image:url(/kingdom/ink-steel-m.webp)}
+}

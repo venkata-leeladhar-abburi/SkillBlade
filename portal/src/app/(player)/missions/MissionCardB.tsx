@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { MissionArt } from "@/components/MissionArt";
 import { Icon, TierTile, cx } from "@/components/ui";
@@ -18,7 +19,7 @@ export function MissionCardB({ m }: { m: Mission }) {
         <MissionArt id={m.id} />
         {m.status === "done" && m.score ? (
           <span className="msn-score">
-            <img src={`/kingdom/crest-${m.score >= 85 ? "gold" : m.score >= 70 ? "green" : "steel"}.webp`} alt="" width={760} height={620} />
+            <Img src={`/kingdom/crest-${m.score >= 85 ? "gold" : m.score >= 70 ? "green" : "steel"}.webp`} alt="" width={760} height={620} />
             <b className="num">{m.score}</b>
             <span className="sr">out of 100</span>
           </span>

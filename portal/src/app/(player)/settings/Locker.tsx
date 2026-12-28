@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, SampleTag } from "@/components/ui";
 import { SKILLS } from "@/lib/rank";
@@ -126,7 +127,7 @@ export function Locker({ card }: { card: CardInfo }) {
                 {(Object.keys(SKILLS) as Skill[]).map((s) => (
                   <label key={s} className="lk-tile">
                     <input type="checkbox" checked={p.skills.includes(s)} onChange={(e) => set({ skills: swap(p.skills, s, e.target.checked) })} />
-                    <img src={SKILL_ART[s].pic} alt="" width={1200} height={900} />
+                    <Img src={SKILL_ART[s].pic} alt="" width={1200} height={900} />
                     <span className="lk-tick" aria-hidden="true">
                       <Icon name="check" size="sm" />
                     </span>
@@ -149,7 +150,7 @@ export function Locker({ card }: { card: CardInfo }) {
                 {ELEMENTS.map((x) => (
                   <label key={x} className="lk-tile">
                     <input type="radio" name="element" checked={p.element === x} onChange={() => set({ element: x })} />
-                    <img src={`/settings/${x.toLowerCase()}.webp`} alt="" width={720} height={720} />
+                    <Img src={`/settings/${x.toLowerCase()}.webp`} alt="" width={720} height={720} />
                     <span className="lk-tick" aria-hidden="true">
                       <Icon name="check" size="sm" />
                     </span>
@@ -192,7 +193,7 @@ export function Locker({ card }: { card: CardInfo }) {
         <Section id="notifications" title="Notifications" text="Pick where each one reaches you.">
           {MOMENTS.map((m) => (
             <div key={m.id} className="lk-line lk-mom" role="group" aria-labelledby={`m-${m.id}`}>
-              <img src={m.pic} alt="" width={640} height={400} loading="lazy" />
+              <Img src={m.pic} alt="" width={640} height={400} loading="lazy" />
               <div>
                 <h3 id={`m-${m.id}`}>{m.title}</h3>
                 <p>{m.text}</p>

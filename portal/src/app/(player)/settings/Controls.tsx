@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import { THEME_KEY } from "@/lib/theme";
@@ -104,7 +105,7 @@ function Mini() {
   return (
     <span className="lk-mini" aria-hidden="true">
       <span className="m-side">
-        <img src="/brand/skillblade-z.webp" alt="" />
+        <Img src="/brand/skillblade-z.webp" alt="" />
         <i className="on" />
         <i />
         <i />
@@ -113,7 +114,7 @@ function Mini() {
       <span className="m-page">
         <b>Season 5</b>
         <span className="m-hero">
-          <img src="/notifications/cup-s.webp" alt="" />
+          <Img src="/notifications/cup-s.webp" alt="" />
           <span>
             <em>2,036</em>
             <i />

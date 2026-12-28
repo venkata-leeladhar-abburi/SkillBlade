@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { cx } from "@/components/ui";
 import type { Player } from "@/lib/types";
@@ -93,14 +94,14 @@ export function Hall({ a, b, crown, children, ref, onLive }: { a: Player; b: Pla
     <div className="dz-pic" ref={box} data-live={live || undefined}>
       <picture>
         <source media="(max-width: 760px)" srcSet="/arena/hall-m.webp" />
-        <img className="dz-hall" src="/arena/hall.webp" alt="" width={2400} height={1000} fetchPriority="high" />
+        <Img className="dz-hall" src="/arena/hall.webp" alt="" width={2400} height={1000} fetchPriority="high" />
       </picture>
       {([["a", a, "right"], ["b", b, "left"]] as const).map(([k, p, look]) => (
         <div key={k} className={cx("dz-arch", k)} aria-hidden="true">
           <div className="dz-in">
             <Fighter player={p} look={look} />
           </div>
-          {crown === k ? <img className="dz-crown" src="/arena/crown.webp" alt="" width={640} height={499} /> : null}
+          {crown === k ? <Img className="dz-crown" src="/arena/crown.webp" alt="" width={640} height={499} /> : null}
         </div>
       ))}
       <div className="dz-still" aria-hidden="true">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, ZpDelta, cx } from "@/components/ui";
@@ -135,17 +136,17 @@ export function Halls({ list, zp, meId }: { list: Player[]; zp: boolean; meId: s
                 {zp ? (
                   <div className="hall-crest">
                     <div>
-                      <img src={`/kingdom/crest-${h.key === "low" ? "steel" : h.key}.webp`} alt="" loading="lazy" />
+                      <Img src={`/kingdom/crest-${h.key === "low" ? "steel" : h.key}.webp`} alt="" loading="lazy" />
                       <h3 id={`hall-${h.key}`} className="num">{h.name}</h3>
                     </div>
                   </div>
                 ) : (
-                  <img className="hall-pic" src={`/worlds/${WORLD[h.key]}.webp`} alt="" loading="lazy" />
+                  <Img className="hall-pic" src={`/worlds/${WORLD[h.key]}.webp`} alt="" loading="lazy" />
                 )}
                 <div className="hall-plate">
                   {zp ? null : (
                     <>
-                      <img src={`/rank/${h.key}-rank.svg`} width={54} height={54} alt="" />
+                      <Img src={`/rank/${h.key}-rank.svg`} width={54} height={54} alt="" />
                       <h3 id={`hall-${h.key}`}>{h.name}</h3>
                     </>
                   )}
@@ -161,7 +162,7 @@ export function Halls({ list, zp, meId }: { list: Player[]; zp: boolean; meId: s
                       <span className="hr-n num" aria-hidden="true">
                         {n}
                       </span>
-                      <img className="hr-em" src={`/rank/${t.rank.key}-${t.tier}.svg`} width={72} height={72} alt="" />
+                      <Img className="hr-em" src={`/rank/${t.rank.key}-${t.tier}.svg`} width={72} height={72} alt="" />
                       <span className="hr-who">
                         <span className="sr">Number {n}: </span>
                         <Link href={`/players/${p.id}`}>{p.tag}</Link>

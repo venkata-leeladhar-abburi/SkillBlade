@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useState } from "react";
 import { Live } from "@/components/Live";
 import { SB_W100 } from "@/lib/rank";
@@ -63,7 +64,7 @@ export function Stairs({ steps, had, now }: { steps: number; had: number; now: n
   return (
     <>
       {Array.from({ length: steps }, (_, i) => (
-        <img key={i} src={src(i < had ? "ivory-top" : i < now ? "green-top" : "glass-top")} alt="" width={480} height={480} style={{ "--i": i } as React.CSSProperties} data-new={(i >= had && i < now) || undefined} />
+        <Img key={i} src={src(i < had ? "ivory-top" : i < now ? "green-top" : "glass-top")} alt="" width={480} height={480} style={{ "--i": i } as React.CSSProperties} data-new={(i >= had && i < now) || undefined} />
       ))}
     </>
   );

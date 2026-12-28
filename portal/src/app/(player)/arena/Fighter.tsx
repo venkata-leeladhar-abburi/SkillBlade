@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties } from "react";
 import { cx } from "@/components/ui";
 import { CHAMPIONS, championOf, type Champion } from "@/lib/champions";
@@ -23,7 +24,7 @@ export function Fighter({ player, look, className }: { player?: Player | null; l
   const h = HEAD[c.img] ?? { x: 0.5, y: 0.03, h: 0.3, s: 1 };
   const flip = c.faces !== look;
   return (
-    <img
+    <Img
       className={cx("fg", !player && "hid", (h.s ?? 1) > 1 && "bust", className)}
       src={c.img}
       alt=""

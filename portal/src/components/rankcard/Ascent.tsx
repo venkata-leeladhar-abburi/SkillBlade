@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LEGS, STOPS } from "@/lib/ascent-path";
 import { OPENS, type CardData } from "@/lib/performance";
@@ -70,7 +71,7 @@ export function Ascent({ d, missions, sRank }: { d: CardData; missions: number; 
       </div>
       <div className="rk-map" ref={map}>
         <div className={cx("rk-map-in", inside >= 0 && "dive")} style={inside >= 0 ? ({ "--ox": `${STOPS[inside][0] * 100}%`, "--oy": `${STOPS[inside][1] * 100 - 5}%` } as CSSProperties) : undefined}>
-          <img className="rk-mt" src="/ascent/mountain.webp" alt="" width={VW} height={VH} loading="lazy" />
+          <Img className="rk-mt" src="/ascent/mountain.webp" alt="" width={VW} height={VH} loading="lazy" />
           <MapAir paused={inside >= 0} />
           <svg viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true" key={d.id}>
             <path className="glow" d={toPath(walked)} pathLength={1} />
@@ -78,7 +79,7 @@ export function Ascent({ d, missions, sRank }: { d: CardData; missions: number; 
           </svg>
           {STOPS.map((s, i) => (
             <button key={OPENS[i].key} type="button" className={cx("rk-stop", `s${i}`, OPENS[i].key, i === mine && "mine")} style={{ left: `${s[0] * 100}%`, top: `${s[1] * 100}%` }} onPointerEnter={() => fetchWorld(i)} onFocus={() => fetchWorld(i)} onClick={() => setInside(i)} aria-label={`Step into ${REALMS[i].place}, ${OPENS[i].name}`}>
-              <img src={`/rank/${OPENS[i].key}-rank.svg`} alt="" width={44} height={44} />
+              <Img src={`/rank/${OPENS[i].key}-rank.svg`} alt="" width={44} height={44} />
               <span>
                 <b>{OPENS[i].name}</b>
                 <small className="num">{i < mine ? "Reached" : i === mine ? "Your rank" : `${fmt(Math.max(0, RANKS[i].minXp - d.xp))} XP away`}</small>
@@ -89,7 +90,7 @@ export function Ascent({ d, missions, sRank }: { d: CardData; missions: number; 
             </button>
           ))}
           <span className="rk-me" style={{ left: `${at[0] * 100}%`, top: `${at[1] * 100}%` }}>
-            <img src={`/ascent/${d.kind}-portrait.webp`} alt="" width={960} height={1200} />
+            <Img src={`/ascent/${d.kind}-portrait.webp`} alt="" width={960} height={1200} />
             <b>{d.tag}</b>
           </span>
         </div>

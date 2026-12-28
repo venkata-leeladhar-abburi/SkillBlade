@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { Metadata } from "next";
 import { Live } from "@/components/Live";
 import { TribeBanner } from "@/components/TribeBanner";
@@ -28,7 +29,7 @@ export default function Tribes() {
             <li key={t.id} className="tw-card" data-t={t.metal}>
               <Live />
               <div className="tw-beast">
-                <img src={`/tribes/page/beast-${t.id}.webp`} alt="" width={1250} height={1175} />
+                <Img src={`/tribes/page/beast-${t.id}.webp`} alt="" width={1250} height={1175} />
               </div>
               <div className="tw-flag">
                 <TribeBanner t={t} />
@@ -89,7 +90,7 @@ export default function Tribes() {
           <ol className="tw-table">
             {TRIBES.map((t) => (
               <li key={t.id}>
-                <img src={t.crest} alt="" width={44} height={44} />
+                <Img src={t.crest} alt="" width={44} height={44} />
                 <b>{t.name}</b>
                 <span className="num">
                   <strong>0</strong> points

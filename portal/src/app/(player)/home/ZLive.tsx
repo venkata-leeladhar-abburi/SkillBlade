@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "@/components/Img";
 import { useEffect, useRef, useState } from "react";
 import type { ZStage } from "./z-engine";
 
@@ -64,9 +65,9 @@ export function ZLive() {
   };
   return (
     <div className="hz" ref={box} data-live={ready || undefined}>
-      <img className="hz-hall" src="/season/z-hall.webp" alt="" width={2000} height={833} loading="lazy" />
+      <Img className="hz-hall" src="/season/z-hall.webp" alt="" width={2000} height={833} loading="lazy" />
       <canvas ref={canvas} aria-hidden="true" />
-      <img className="hz-still" src="/season/z-key.webp" alt="" width={2400} height={1000} loading="lazy" />
+      <Img className="hz-still" src="/season/z-key.webp" alt="" width={2400} height={1000} loading="lazy" />
       {ready ? (
         <>
           <button

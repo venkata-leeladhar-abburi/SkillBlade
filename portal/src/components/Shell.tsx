@@ -1,7 +1,9 @@
+import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ME, SEASON, SUBMISSIONS } from "@/lib/data";
 import { fmt, nextRank, rankOf } from "@/lib/rank";
+import { PREVIEW } from "@/lib/preview";
 import type { Role } from "@/lib/types";
 import { XpBar } from "./Meters";
 import { BellLink, NavLinks, type NavItem } from "./NavLinks";
@@ -90,9 +92,9 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       <aside className="sidebar" aria-label="Main">
         <Link className="brand" href={nav.home}>
           <span className="glint">
-            <img className="mark" src="/brand/skillblade-z.webp" width={40} height={31} alt="" />
+            <Img className="mark" src="/brand/skillblade-z.webp" width={40} height={31} alt="" />
           </span>
-          <img className="word" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="Skillblade" />
+          <Img className="word" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="Skillblade" />
         </Link>
 
         {role === "player" ? (
@@ -133,7 +135,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
 
         <div className="foot">
           <Link href={role === "player" ? "/missions" : nav.home} className="side-season">
-            <img src="/poster-art/arena-gate.webp" alt="" width={248} height={112} />
+            <Img src="/poster-art/arena-gate.webp" alt="" width={248} height={112} sizes="290px" loading="lazy" />
             <span className="k">The road to Blade King</span>
             <b>{SEASON.name}</b>
             <span>{seasonLine()} · 1 Jan 2027</span>
@@ -142,7 +144,9 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
           <div className="side-tools">
             <span className="lab">Theme</span>
             <ThemeToggle />
-            <span className="lab">Preview as</span>
+            {PREVIEW ? (
+              <>
+                <span className="lab">Preview as</span>
             <div className="seg" role="group" aria-label="Preview the portal as" style={{ ["--n" as string]: 3 } as CSSProperties}>
               {(["player", "judge", "admin"] as Role[]).map((r2) => (
                 <Link key={r2} href={NAV[r2].home} aria-current={r2 === role ? "page" : undefined}>
@@ -150,6 +154,8 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
                 </Link>
               ))}
             </div>
+              </>
+            ) : null}
           </div>
         </div>
       </aside>
@@ -158,7 +164,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         <header className="topbar">
           <Link href={nav.home} aria-label="Skillblade home">
             <span className="glint">
-              <img className="mark" src="/brand/skillblade-z.webp" width={34} height={26} alt="" />
+              <Img className="mark" src="/brand/skillblade-z.webp" width={34} height={26} alt="" />
             </span>
           </Link>
           <span className="chip gold">
@@ -176,26 +182,32 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
             <span className="chip gold fill">{ROLE_LABEL[role]}</span>
           )}
           <ThemeButton />
-          <details className="relative">
-            <summary className="btn-icon list-none" aria-label="Preview as another role">
-              <Icon name="menu" />
-            </summary>
-            <div className="cc quiet absolute right-0 top-12 z-40 w-56 gap-2 p-3">
-              <span className="lab">Preview as</span>
-              <div className="rows">
-                {(["player", "judge", "admin"] as Role[]).map((r2) => (
-                  <Link key={r2} href={NAV[r2].home}>
-                    <span className="t">{ROLE_LABEL[r2]}</span>
-                  </Link>
-                ))}
-                {role === "player" ? (
-                  <Link href="/settings">
-                    <span className="t">Settings</span>
-                  </Link>
-                ) : null}
+          {PREVIEW ? (
+            <details className="relative">
+              <summary className="btn-icon list-none" aria-label="Preview as another role">
+                <Icon name="menu" />
+              </summary>
+              <div className="cc quiet absolute right-0 top-12 z-40 w-56 gap-2 p-3">
+                <span className="lab">Preview as</span>
+                <div className="rows">
+                  {(["player", "judge", "admin"] as Role[]).map((r2) => (
+                    <Link key={r2} href={NAV[r2].home}>
+                      <span className="t">{ROLE_LABEL[r2]}</span>
+                    </Link>
+                  ))}
+                  {role === "player" ? (
+                    <Link href="/settings">
+                      <span className="t">Settings</span>
+                    </Link>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </details>
+            </details>
+          ) : role === "player" ? (
+            <Link href="/settings" className="btn-icon" aria-label="Settings">
+              <Icon name="sliders" />
+            </Link>
+          ) : null}
         </header>
         <main id="main" className="main">
           <div className="page">{children}</div>

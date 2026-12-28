@@ -1,3 +1,4 @@
+import { Img } from "@/components/Img";
 import type { CSSProperties } from "react";
 import { MISSIONS, scoreParts, tribe } from "@/lib/data";
 import { SB_W100, SKILLS, tierOf } from "@/lib/rank";
@@ -26,7 +27,7 @@ export function RankCard({ p }: { p: Player }) {
       <span className="tc-holo" aria-hidden="true" />
       <span className="tc-line" aria-hidden="true" />
       <span className="glint tc-seal">
-        <img src="/brand/skillblade-z.webp" alt="Skillblade" width={76} height={58} />
+        <Img src="/brand/skillblade-z.webp" alt="Skillblade" width={76} height={58} />
       </span>
       <div className="tc-top">
         <span className="k">Rank card</span>
@@ -36,12 +37,12 @@ export function RankCard({ p }: { p: Player }) {
       <div className="tc-por">
         <div className="tc-archfr">
           <div className="tc-arch">
-            <img src={RANK_ART[t.rank.key]} alt="" width={420} height={600} />
+            <Img src={RANK_ART[t.rank.key]} alt="" width={420} height={600} />
           </div>
         </div>
         <span className="tc-medal">
-          <img src="/orn/hex-medal-dark.svg" alt="" width={200} height={224} />
-          <img className="rk" src={`/rank/${t.rank.key}-${t.tier}.svg`} alt={`${t.rank.name} ${t.roman} emblem`} width={200} height={200} />
+          <Img src="/orn/hex-medal-dark.svg" alt="" width={200} height={224} />
+          <Img className="rk" src={`/rank/${t.rank.key}-${t.tier}.svg`} alt={`${t.rank.name} ${t.roman} emblem`} width={200} height={200} />
         </span>
         <span className="tc-tag">{tr ? tr.name : `Since ${p.since}`}</span>
       </div>
