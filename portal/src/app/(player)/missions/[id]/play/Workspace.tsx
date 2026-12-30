@@ -12,7 +12,7 @@ interface Shot {
   url: string;
 }
 
-const PRESENCE = ["Anjali", "Divya", "Teja", "Pooja", "Ravi"];
+const PRESENCE = ["Blader 8", "Cap 7", "Alpha 1", "Cap 1", "Blader 12"];
 
 function clockText(ms: number) {
   const s = Math.ceil(ms / 1000);

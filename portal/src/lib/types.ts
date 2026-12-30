@@ -16,7 +16,7 @@ export type IconName =
   | "medal" | "scroll" | "hourglass" | "lock" | "code" | "team" | "cal" | "bell" | "arrow" | "up"
   | "down" | "check" | "x" | "info" | "alert" | "copy" | "left" | "right" | "menu" | "spin"
   | "replay" | "ext" | "download" | "image" | "home" | "search" | "plus" | "sliders" | "logout"
-  | "heart" | "comment" | "share" | "link" | "github" | "eye" | "edit" | "upload" | "flag";
+  | "heart" | "college" | "comment" | "share" | "link" | "github" | "eye" | "edit" | "upload" | "flag";
 
 export type Role = "player" | "judge" | "admin";
 export type TribeId = "green-greats" | "yellow-mavericks";
@@ -44,9 +44,9 @@ export interface Player {
   element?: "Earth" | "Water" | "Air" | "Fire"; // chosen by the player, shown on the Rank Card
   role: Role;
   globalXp: number; // position on the global XP board
-  globalZp: number;
+  globalZp: number | null; // null until the first rated match
+  startZp?: number; // the rating a player began with, when it was not 2,000
   publicCard: boolean;
-  women?: boolean; // the player chose to also be listed on the women's board
 }
 
 export interface HandIn {

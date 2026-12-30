@@ -50,7 +50,7 @@ export function RankCard({ p }: { p: Player }) {
       <div className="tc-ribbon">
         <small>
           {t.rank.name} {t.roman}
-          {p.element ? ` · ${p.element}` : ""}
+          {` · ${p.college}`}
         </small>
         <b>{p.tag}</b>
       </div>

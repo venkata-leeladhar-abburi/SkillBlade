@@ -5,10 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink, Empty, Icon } from "@/components/ui";
 import { SKILLS } from "@/lib/rank";
+import { rated } from "@/lib/standings";
 import type { Player, Skill } from "@/lib/types";
 import { Halls } from "./Halls";
 import { Stage } from "./Stage";
-import { Women, WomenBand } from "./Women";
 
 type Tab = "xp" | "zp" | "season" | "tribes";
 const TABS: [Tab, string][] = [
@@ -18,40 +18,21 @@ const TABS: [Tab, string][] = [
   ["tribes", "Tribes"],
 ];
 
-export function Board({ players, meId }: { players: Player[]; meId: string }) {
-  const [tab, setTab] = useState<Tab>("xp");
+export function Board({ players: all, meId }: { players: Player[]; meId: string }) {
+  const params = useSearchParams();
+  const [tab, setTab] = useState<Tab>(params.get("tab") === "zp" ? "zp" : "xp");
   const [skill, setSkill] = useState<"all" | Skill>("all");
-  const [college, setCollege] = useState("all");
-  const colleges = Array.from(new Set(players.map((p) => p.college)));
   const zp = tab === "zp";
+  // the ZP board holds only players with a rated match
+  const players = zp ? all.filter(rated) : all;
+  const colleges = Array.from(new Set(all.map((p) => p.college))).toSorted();
+  const [college, setCollege] = useState(() => colleges.find((c) => c === params.get("college")) ?? "all");
   const score = (p: Player) => (zp ? p.zp : p.xp);
-  // which board is open lives in the address, so it can be shared and the back button works
-  const ladies = useSearchParams().get("board") === "women";
-  const women = players.filter((p) => p.women).toSorted((a, b) => score(b) - score(a));
-  const open = (w: boolean) => {
-    const url = new URL(window.location.href);
-    if (w) url.searchParams.set("board", "women");
-    else url.searchParams.delete("board");
-    window.history.pushState(null, "", url);
-  };
-  const every = players.toSorted((a, b) => score(b) - score(a));
-  const list = (ladies ? women : players).filter((p) => (skill === "all" || p.skills.includes(skill)) && (college === "all" || p.college === college)).toSorted((a, b) => score(b) - score(a));
+  const list = players.filter((p) => (skill === "all" || p.skills.includes(skill)) && (college === "all" || p.college === college)).toSorted((a, b) => score(b) - score(a));
   const view = `${tab}-${skill}-${college}`;
 
   return (
     <div className="lb-page">
-      <fieldset className="lb-who">
-        <legend className="sr">Whose board</legend>
-        {[false, true].map((w) => (
-          <label key={String(w)}>
-            <input type="radio" name="board" checked={ladies === w} onChange={() => open(w)} />
-            <span>
-              {w ? "Women" : "All players"}
-              <small className="num">{w ? women.length : players.length}</small>
-            </span>
-          </label>
-        ))}
-      </fieldset>
       <div className="lb-bar">
         <div className="seg" role="group" aria-label="Leaderboard">
           {TABS.map(([k, l]) => (
@@ -97,23 +78,10 @@ export function Board({ players, meId }: { players: Player[]; meId: string }) {
             Try another skill or college.
           </Empty>
         </div>
-      ) : ladies ? (
-        <Women key={`w-${view}`} list={list} overall={(id) => every.findIndex((p) => p.id === id) + 1} total={women.length} zp={zp} meId={meId} />
       ) : (
         <>
           <Stage key={`s-${view}`} top={list.slice(0, 3)} zp={zp} meId={meId} />
           <Halls key={`r-${view}`} list={list} zp={zp} meId={meId} />
-          {women.length ? (
-            <WomenBand>
-              <p>
-                {women.length} {women.length === 1 ? "woman" : "women"} on the board, led by {women[0].tag}.
-              </p>
-              <ButtonLink href="/leaderboard?board=women" variant="main">
-                See the board
-                <Icon name="arrow" size="sm" />
-              </ButtonLink>
-            </WomenBand>
-          ) : null}
         </>
       )}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Button, Icon, RankEmblem, cx } from "@/components/ui";
+import { College, Button, Icon, RankEmblem, cx } from "@/components/ui";
 import type { Player } from "@/lib/types";
 import { Score } from "../../Results";
 import { Hall, type HallHandle } from "./Hall";
@@ -99,6 +99,7 @@ export function Replay({ id, a, b, you, won, by, zp, parts }: { id: string; a: P
   const side = (p: Player, k: "a" | "b") => (
     <div className={cx("dz-side", k)}>
       <b>{p.tag}</b>
+      <College name={p.college} />
       <span>
         <RankEmblem player={p} size={36} />
         {you ? (

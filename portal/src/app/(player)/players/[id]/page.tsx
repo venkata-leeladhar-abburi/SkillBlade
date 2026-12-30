@@ -21,7 +21,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
   if (!p.publicCard) {
     return (
       <>
-        <PageHead named back={{ href: "/leaderboard", label: "Leaderboards" }} title={p.tag} />
+        <PageHead named back={{ href: "/leaderboard", label: "Leaderboards" }} title={p.tag} lede={p.college} />
         <Panel quiet>
           <Empty glyph="lock" title="This profile is private">
             {p.tag} hasn&apos;t made their Rank Card public. You can still meet them in the Arena.

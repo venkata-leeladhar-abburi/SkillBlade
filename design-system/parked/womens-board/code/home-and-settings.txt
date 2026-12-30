@@ -1,0 +1,34 @@
+/* Home card: goes after Top 5 in home/page.tsx */
+      {/* Women's board */}
+      <section className="hm-card hm-women" aria-labelledby="women-h">
+        <div className="hm-pic lv" aria-hidden="true">
+          <Live />
+          <Img src="/season/peacock.webp" alt="" width={2000} height={1250} loading="lazy" />
+        </div>
+        <div className="hm-in">
+          <h2 id="women-h" className="hm-blade !mt-0">
+            Women of the Arena
+          </h2>
+          <p className="hm-t">
+            {women.length ? `${women.length} on the board, led by ${women[0].tag} with ${fmt(women[0].xp)} XP.` : "The first three arches are open. Choose to be listed in Settings."}
+          </p>
+          <Link href="/leaderboard?board=women" className="hm-link">
+            See the women&apos;s board
+            <Icon name="arrow" size="sm" />
+          </Link>
+        </div>
+      </section>
+
+/* home.css */
+/* Home. Pictures stay clear; words sit beside or under them. The hero and its numbers come from globals.css. */
+.home-grid.hm{gap:22px;grid-template-areas:"hero" "next" "duel" "season" "top" "feed" "women" "tribe"}
+.hm>.hm-season{grid-area:season}.hm>.hm-next{grid-area:next}.hm>.hm-duel{grid-area:duel}.hm>.hm-top{grid-area:top}.hm>.hm-tribe{grid-area:tribe}.hm>.hm-women{grid-area:women}
+@media (min-width:768px){.home-grid.hm{grid-template-areas:"hero hero" "duel duel" "next season" "feed feed" "top women" "tribe tribe"}}
+@media (min-width:1400px){.home-grid.hm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(330px,.92fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"hero hero season" "next duel duel" "feed feed top" "feed feed women" "feed feed tribe"}}
+/* ── Women of the Arena: the gold and emerald peacock ── */
+.hm-women .hm-pic{aspect-ratio:16/10;background:#06110B}
+.hm-women .hm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Settings switch: Locker.tsx, Privacy */
+          <Line id="p-women" title="List me on the women's board" text="Your overall place never changes.">
+            <Toggle label="List me on the women's board" hint="p-women" on={p.women} set={(v) => set({ women: v })} />
+          </Line>

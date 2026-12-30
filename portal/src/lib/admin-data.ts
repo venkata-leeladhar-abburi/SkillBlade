@@ -34,26 +34,27 @@ export interface Application {
   status: "new" | "trial" | "accepted" | "declined";
 }
 
+/** Tribes follow the colour of the Z on the posters. */
 export const APPLICATIONS: Application[] = [
-  { id: "ap-1", player: "p-meera", tribe: "green-greats", sent: "16 Dec", why: "Led two S-rank teams last season. I want to coach newer designers.", link: "https://www.figma.com/design/sample-meera", status: "trial" },
-  { id: "ap-2", player: "p-arjun", tribe: "yellow-mavericks", sent: "16 Dec", why: "Full stack lead. I want to build the tribe's war playbook.", link: "https://github.com/sample-arjun", status: "trial" },
-  { id: "ap-3", player: "p-sana", tribe: "green-greats", sent: "17 Dec", why: "I design and build. Tribes need both.", link: "https://table-booking-sana.vercel.app", status: "new" },
-  { id: "ap-4", player: "p-divya", tribe: "yellow-mavericks", sent: "17 Dec", why: "I want to train for Weekly Wars with a team.", link: "https://www.figma.com/design/sample-divya", status: "trial" },
-  { id: "ap-5", player: "p-kiran", tribe: "green-greats", sent: "19 Dec", why: "I want to compete in Weekly Wars and learn from stronger designers.", link: "https://www.figma.com/design/sample-kiran", status: "new" },
-  { id: "ap-6", player: "p-teja", tribe: "yellow-mavericks", sent: "19 Dec", why: "Fast builder, 7–3 in duels. Looking for a team.", link: "https://teja-search.netlify.app", status: "new" },
-  { id: "ap-7", player: "p-harsha", tribe: "green-greats", sent: "20 Dec", why: "First year, but I finish every mission I start.", link: "https://menu-harsha.vercel.app", status: "new" },
+  { id: "ap-1", player: "p-cap-3", tribe: "yellow-mavericks", sent: "16 Dec", why: "Led two S-rank teams last season. I want to coach newer designers.", link: "https://www.figma.com/design/sample-cap-3", status: "trial" },
+  { id: "ap-2", player: "p-blader-2", tribe: "green-greats", sent: "16 Dec", why: "Top of the ZP board. I want to build the tribe's war playbook.", link: "https://github.com/sample/blader-2", status: "trial" },
+  { id: "ap-3", player: "p-cap-7", tribe: "yellow-mavericks", sent: "17 Dec", why: "I design and build. Tribes need both.", link: "https://table-booking.example.com", status: "new" },
+  { id: "ap-4", player: "p-blader-12", tribe: "green-greats", sent: "17 Dec", why: "I want to train for Weekly Wars with a team.", link: "https://www.figma.com/design/sample-blader-12", status: "trial" },
+  { id: "ap-5", player: "p-alpha-2", tribe: "yellow-mavericks", sent: "19 Dec", why: "I want to compete in Weekly Wars and learn from stronger designers.", link: "https://www.figma.com/design/sample-alpha-2", status: "new" },
+  { id: "ap-6", player: "p-alpha-1", tribe: "yellow-mavericks", sent: "19 Dec", why: "Fast builder, 3–2 in duels. Looking for a team.", link: "https://search.example.com", status: "new" },
+  { id: "ap-7", player: "p-blader-15", tribe: "green-greats", sent: "20 Dec", why: "First year, but I finish every mission I start.", link: "https://menu.example.com", status: "new" },
 ];
 
 export const ADMIN_LOG = [
   { id: "l1", who: "Admin", what: "Published mission “Café landing page (build)”", when: "Today 10:12" },
   { id: "l2", who: "Admin", what: "Assigned Judge 02 to Order status page", when: "Yesterday 18:03" },
-  { id: "l3", who: "Admin", what: "Moved Divya to trial for Yellow Mavericks", when: "Yesterday 16:40" },
-  { id: "l4", who: "Admin", what: "Adjusted XP for Zoya: +60 (mission judged twice by mistake, reversed)", when: "18 Dec" },
+  { id: "l3", who: "Admin", what: "Moved Blader 12 to trial for Green Greats", when: "Yesterday 16:40" },
+  { id: "l4", who: "Admin", what: "Adjusted XP for Blader 15: +60 (mission judged twice by mistake, reversed)", when: "18 Dec" },
 ];
 
 export const POSTS = [
-  { id: "f2", who: "Vikram", text: "Vikram is now a Blade Rider", when: "4 h", reports: 0, hidden: false },
-  { id: "f4", who: "Sana", text: "Shared a project: Table booking app", when: "Yesterday", reports: 0, hidden: false },
+  { id: "f2", who: "Alpha 9", text: "Alpha 9 is now a Blade Rider", when: "4 h", reports: 0, hidden: false },
+  { id: "f4", who: "Cap 7", text: "Shared a project: Table booking app", when: "Yesterday", reports: 0, hidden: false },
   { id: "c-77", who: "Player SB-CH-000199", text: "Comment: “judges are biased lol, this was rigged”", when: "Yesterday", reports: 3, hidden: false },
   { id: "c-71", who: "Player SB-CH-000187", text: "Comment: link to an outside giveaway", when: "2 days", reports: 5, hidden: true },
 ];
@@ -74,11 +75,11 @@ export const ANNOUNCEMENTS: Announcement[] = [
 ];
 
 export const IMPORT_PREVIEW = [
-  { playerId: "SB-BL-000231", tag: "Kiran", xp: 340, zp: 2036, missions: 4, s: 0, ok: true, note: "" },
-  { playerId: "SB-EB-000012", tag: "Meera", xp: 1420, zp: 2162, missions: 12, s: 2, ok: true, note: "" },
-  { playerId: "SB-BR-000044", tag: "Sana", xp: 905, zp: 2108, missions: 8, s: 1, ok: true, note: "" },
+  { playerId: "SB-BL-000231", tag: "Alpha 2", xp: 498, zp: 2018, missions: 4, s: 0, ok: true, note: "" },
+  { playerId: "SB-EB-000012", tag: "Cap 3", xp: 1350, zp: 2036, missions: 13, s: 2, ok: true, note: "" },
+  { playerId: "SB-BR-000163", tag: "Cap 2", xp: 950, zp: 2000, missions: 8, s: 1, ok: true, note: "" },
   { playerId: "SB-BL-000999", tag: "Unknown", xp: 120, zp: 2000, missions: 2, s: 0, ok: false, note: "No account with this Player ID yet. Kept until they sign up." },
-  { playerId: "SB-BL-000140", tag: "Harsha", xp: -20, zp: 2054, missions: 4, s: 0, ok: false, note: "XP can't be negative." },
+  { playerId: "SB-BL-000208", tag: "Blader 15", xp: -20, zp: 1005, missions: 2, s: 0, ok: false, note: "XP can't be negative." },
 ];
 
 export const MISSION_BANDS: Record<MissionRank, { min: number; max: number; minutes: number }> = {

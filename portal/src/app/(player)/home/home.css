@@ -1,8 +1,8 @@
 /* Home. Pictures stay clear; words sit beside or under them. The hero and its numbers come from globals.css. */
-.home-grid.hm{gap:22px;grid-template-areas:"hero" "next" "duel" "season" "top" "feed" "women" "tribe"}
-.hm>.hm-season{grid-area:season}.hm>.hm-next{grid-area:next}.hm>.hm-duel{grid-area:duel}.hm>.hm-top{grid-area:top}.hm>.hm-tribe{grid-area:tribe}.hm>.hm-women{grid-area:women}
-@media (min-width:768px){.home-grid.hm{grid-template-areas:"hero hero" "duel duel" "next season" "feed feed" "top women" "tribe tribe"}}
-@media (min-width:1400px){.home-grid.hm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(330px,.92fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"hero hero season" "next duel duel" "feed feed top" "feed feed women" "feed feed tribe"}}
+.home-grid.hm{gap:22px;grid-template-areas:"hero" "next" "duel" "season" "top" "feed" "tribe"}
+.hm>.hm-season{grid-area:season}.hm>.hm-next{grid-area:next}.hm>.hm-duel{grid-area:duel}.hm>.hm-top{grid-area:top}.hm>.hm-tribe{grid-area:tribe}
+@media (min-width:768px){.home-grid.hm{grid-template-areas:"hero hero" "duel duel" "next season" "feed feed" "top tribe"}}
+@media (min-width:1400px){.home-grid.hm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(330px,.92fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"hero hero season" "next duel duel" "feed feed top" "feed feed tribe"}}
 
 /* words */
 .hm-k{font:700 13px/1.25 var(--font-label);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink)}
@@ -51,9 +51,9 @@
 .hm-fig{--in:90px;position:relative;flex:1;min-height:330px;margin-right:calc(var(--in)*-1);overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent 97%) 0 0/100% 100%,linear-gradient(90deg,#000 calc(100% - var(--in) - 20px),transparent) 0 0/100% 100%;-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent 97%),linear-gradient(90deg,#000 calc(100% - var(--in) - 20px),transparent);mask-composite:intersect}
 .hm-side.r .hm-fig{margin:0 0 0 calc(var(--in)*-1);-webkit-mask-image:linear-gradient(#000 80%,transparent 97%),linear-gradient(270deg,#000 calc(100% - var(--in) - 20px),transparent);mask-image:linear-gradient(#000 80%,transparent 97%),linear-gradient(270deg,#000 calc(100% - var(--in) - 20px),transparent)}
 .hm-fig img{position:absolute;top:-4%;left:calc(50% - var(--in)/2);height:176%;width:auto;max-width:none;translate:-49% 0}
-.hm-fig[data-w] img{top:3%;left:calc(50% + var(--in)/2);height:146%;translate:-50% 0}
+.hm-rk{font-style:normal}
 .hm-name{position:relative;display:grid;gap:7px;padding:0 26px 22px}
-.hm-name>b{font:800 clamp(44px,4.4vw,68px)/.84 var(--font-display);text-transform:uppercase;letter-spacing:-.005em}
+.hm-name>b{white-space:nowrap;font:800 clamp(38px,3.5vw,58px)/.84 var(--font-display);text-transform:uppercase;letter-spacing:-.005em}
 .hm-name>span:last-child{display:flex;align-items:center;gap:8px;font:600 15px/1.2 var(--font-label);color:var(--fg2)}
 .hm-side.r .hm-name>span:last-child{justify-content:flex-end}
 .hm-when{position:relative;grid-row:1;grid-column:2;display:grid;align-content:center;justify-items:center;gap:16px;padding:26px 6px;text-align:center}
@@ -74,10 +74,6 @@
 .hm-champ{aspect-ratio:4/3;background:#ECEBE4}
 .hm-champ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ── Women of the Arena: the gold and emerald peacock ── */
-.hm-women .hm-pic{aspect-ratio:16/10;background:#06110B}
-.hm-women .hm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-
 .hm-top-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 16px}
 .hm-top li{position:relative;display:grid;grid-template-columns:24px 44px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:6px 22px;border-top:1px solid var(--rule2)}
 .hm-top li>img{justify-self:center}
@@ -86,6 +82,7 @@
 .hm-top li a::after{content:"";position:absolute;inset:0}
 .hm-top li:hover a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .hm-top li a:focus-visible{outline:0}.hm-top li:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:-4px}
+.hm-tp{display:grid;justify-items:start;gap:3px;min-width:0}.hm-tp .col{font-size:13px}
 .hm-top .xp{font:800 24px/1 var(--font-display)}.hm-top .xp small{font:700 12px/1 var(--font-label);letter-spacing:.08em;color:var(--fg2)}
 .hm-top li>i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--color-g400)}
 .hm-top li:first-child{min-height:82px;border:0;background:var(--color-g900);color:#F5F5F0}
@@ -133,6 +130,8 @@
 /* ── Tribes ── */
 .hm-flags{display:grid;flex:1;grid-template-columns:1fr 1fr;align-items:center;gap:4px;padding:16px 14px 18px;background:#ECEBE4 url(/leaderboard/hall.webp) 50% 50%/cover}
 .hm-flags img{width:100%;max-width:250px;justify-self:center;height:auto;filter:drop-shadow(0 12px 14px rgba(8,11,9,.28))}
+/* beside the long feed the card is tall, so the flags hang one above the other */
+@media (min-width:1400px){.hm-flags{grid-template-columns:1fr;align-content:space-evenly}.hm-flags img{max-width:218px}}
 [data-theme="dark"] .hm-flags{background-color:#B7BEB9;background-blend-mode:multiply}
 .hm-applied{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:60px;padding:8px 14px;background:var(--sunk);color:var(--fg);text-decoration:none}
 .hm-applied:hover{background:var(--sunk-hover)}.hm-applied img{height:34px;width:auto}
@@ -141,7 +140,7 @@
 @media (max-width:640px){
   .hm-h{font-size:30px}
   .hm-vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}.hm-side.r{grid-column:2}.hm-when{grid-row:2;grid-column:1/-1;padding:4px 16px 24px}
-  .hm-fig{--in:26px;min-height:250px}.hm-name{padding:0 16px 20px}.hm-name>b{font-size:44px}.hm-name>span:last-child{font-size:14px}.hm-time b{font-size:128px}.hm-when .btn{width:100%}
+  .hm-rk{display:none}.hm-fig{--in:26px;min-height:250px}.hm-name{padding:0 16px 20px}.hm-name>b{font-size:44px}.hm-name>span:last-child{font-size:14px}.hm-time b{font-size:128px}.hm-when .btn{width:100%}
   .hm-stakes{margin-inline:16px}.hm-stakes>div,.hm-stakes>div:nth-child(n){flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px 0 20px}.hm-stakes dd{flex-direction:column;align-items:flex-start}
   .hz{aspect-ratio:16/11}.hm-news-in{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 16px 20px}.hm-date{padding:0 0 20px;border:0;border-bottom:1px solid var(--rule)}.hm-date b{font-size:128px}.hm-news h3{font-size:34px}
   .hm-post{grid-template-columns:minmax(0,1fr)}

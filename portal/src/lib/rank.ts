@@ -121,6 +121,9 @@ export function timeLimit(minutes: number) {
   return `${minutes} min`;
 }
 
+/** "Arjun R" is AR, and "Blader 12" is B12, so numbered players stay apart. */
 export function initials(tag: string) {
+  const numbered = tag.match(/^(\p{L}).*?(\d{1,2})$/u);
+  if (numbered) return (numbered[1] + numbered[2]).toUpperCase();
   return tag.replace(/[^A-Za-z0-9 ]/g, "").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 }

@@ -76,9 +76,9 @@ export function Preview({ p, card }: { p: Prefs; card: CardInfo }) {
             <Icon name={p.publicCard ? "eye" : "lock"} size="sm" />
             {p.publicCard ? "Anyone with your link sees this card" : "Only you see this card"}
           </li>
-          <li data-on={p.boards || p.women ? "" : undefined}>
-            <Icon name={p.boards || p.women ? "board" : "lock"} size="sm" />
-            {p.boards ? (p.women ? "On the leaderboards and the women's board" : "On the leaderboards") : p.women ? "On the women's board only" : "Not on any leaderboard"}
+          <li data-on={p.boards ? "" : undefined}>
+            <Icon name={p.boards ? "board" : "lock"} size="sm" />
+            {p.boards ? "On the leaderboards" : "Not on any leaderboard"}
           </li>
         </ul>
       </div>

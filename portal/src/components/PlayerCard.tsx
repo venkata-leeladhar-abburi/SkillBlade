@@ -4,6 +4,7 @@ import { art } from "@/lib/game";
 import { fmt, rankOf } from "@/lib/rank";
 import type { Player } from "@/lib/types";
 import { Icon, cx } from "./ui";
+import { zpText } from "@/lib/standings";
 
 /** Collectible player card: frame colour by rank, emblem breaking out of the art panel, a name plate and stat rows. */
 export function PlayerCard({ p, isMe }: { p: Player; isMe?: boolean }) {
@@ -30,7 +31,7 @@ export function PlayerCard({ p, isMe }: { p: Player; isMe?: boolean }) {
         </div>
         <div>
           <dt>ZP · rating</dt>
-          <dd className="num">{fmt(p.zp)}</dd>
+          <dd className="num">{zpText(p)}</dd>
         </div>
         {best ? (
           <div>

@@ -67,13 +67,16 @@ export function Swords({ wins, losses }: { wins: number; losses: number }) {
 }
 
 /** The players just above and below, with you in gold. */
-export function Ladder({ rows }: { rows: { id: string; n: number; name: string; points: number; me?: boolean }[] }) {
+export function Ladder({ rows }: { rows: { id: string; n: number; name: string; college?: string; points: number; me?: boolean }[] }) {
   return (
     <ol className="rb-ladder">
       {rows.map((r) => (
         <li key={r.id} className={cx(r.me && "me")}>
           <b className="num">#{r.n}</b>
-          {r.me ? <span>{r.name}</span> : <Link href={`/players/${r.id}`}>{r.name}</Link>}
+          <span>
+            {r.me ? r.name : <Link href={`/players/${r.id}`}>{r.name}</Link>}
+            {r.college ? <small>{r.college}</small> : null}
+          </span>
           <span className="num">{fmt(r.points)}</span>
         </li>
       ))}

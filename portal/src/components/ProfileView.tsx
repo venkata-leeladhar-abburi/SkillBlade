@@ -9,14 +9,14 @@ import type { CSSProperties } from "react";
 import { Gates } from "./Gates";
 import { RatingBand } from "./RatingBand";
 import { TrophyRoom } from "./TrophyRoom";
-import { ButtonLink, Empty, Icon, RankEmblem, SampleTag, XpTrack, ZpDelta, cx } from "./ui";
+import { ButtonLink, College, Empty, Icon, RankEmblem, SampleTag, XpTrack, ZpDelta, cx } from "./ui";
+import { zpText } from "@/lib/standings";
 
 const PART: Record<string, string> = { brief: "Answering the brief", ia: "Information architecture", visual: "Visual design", ux: "UX", content: "Content", technical: "Technical build", polish: "Polish" };
 
 const SEASONS = [
   { s: "Season 5", note: "Starts 1 Jan. XP and ZP carry over", rec: "Next" },
-  { s: "Season 4", note: "Reached Blader · +150 XP", rec: "3–2" },
-  { s: "Season 3", note: "First season · +190 XP", rec: "2–1" },
+  { s: "Season 4", note: "First season · +498 XP", rec: "1–0" },
 ];
 
 /** The crest a score earns: winged gold from 85, laurel from 70, plain steel below. */
@@ -155,7 +155,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
                       <span className="mt-w">
                         <b>vs {opp.tag}</b>
                         <span>
-                          {m.brief} · {m.when.split(" · ")[0]}
+                          {opp.college} · {m.brief} · {m.when.split(" · ")[0]}
                         </span>
                       </span>
                       <span className="mt-s num">
@@ -195,8 +195,9 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
     <div className="pf">
       <section className="cc ph" aria-labelledby="pf-h">
         <div className="ph-in">
-          <p className="lab">
-            {p.college} · {p.year}
+          <p className="ph-col">
+            <College name={p.college} />
+            <span className="lab">{p.year}</span>
           </p>
           <h1 id="pf-h" style={{ "--n": Math.max(6, p.tag.length) } as CSSProperties}>
             <RankEmblem player={p} size={96} />
@@ -213,7 +214,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
             </div>
             <div>
               <dt>ZP</dt>
-              <dd className="num">{fmt(p.zp)}</dd>
+              <dd className="num">{zpText(p)}</dd>
             </div>
             <div>
               <dt>Global</dt>
@@ -247,7 +248,8 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
             </div>
           </div>
         </div>
-        <figure className={cx("ph-art", rank.key)} aria-hidden="true">
+        {/* The Elite jacket is printed "Blader 2", so everyone else gets a crop without the name. */}
+        <figure className={cx("ph-art", rank.key, p.tag === "Blader 2" && "named")} aria-hidden="true">
           <span>
             <Img src={HERO_ART[rank.key]} alt="" width={573} height={666} />
           </span>
@@ -262,7 +264,7 @@ export function ProfileView({ p, isMe }: { p: Player; isMe: boolean }) {
         gates={[
           { id: "achievements", label: "Achievements", value: String(won), unit: `of ${items.length} won`, note: won < items.length ? `${items.length - won} left to win` : "All won", content: <TrophyRoom items={items} /> },
           { id: "projects", label: "Projects", value: String(projects.length), unit: "judged", note: projects.length ? `Best score ${best}` : "None yet", content: projectRoom },
-          { id: "matches", label: "Matches", value: `${p.wins}–${p.losses}`, unit: "won–lost", note: `${Math.round((p.wins / Math.max(1, p.wins + p.losses)) * 100)}% win rate`, content: matchRoom },
+          { id: "matches", label: "Matches", value: `${p.wins}–${p.losses}`, unit: "won–lost", note: p.wins + p.losses ? `${Math.round((p.wins / (p.wins + p.losses)) * 100)}% win rate` : "First match waiting", content: matchRoom },
         ]}
       />
     </div>

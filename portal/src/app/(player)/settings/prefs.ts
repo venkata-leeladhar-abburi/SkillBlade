@@ -28,7 +28,6 @@ export interface Prefs {
   element: ElementName;
   publicCard: boolean;
   boards: boolean;
-  women: boolean;
   companies: boolean;
   app: MomentId[];
   mail: MomentId[];
@@ -43,14 +42,13 @@ export const START: Prefs = {
   element: ME.element ?? "Water",
   publicCard: ME.publicCard,
   boards: true,
-  women: ME.women ?? false,
   companies: false,
   app: ["matches", "results", "tribe"],
   mail: [],
 };
 
 /** SAMPLE ONLY: choices live in this browser. Swap load and savePrefs for the database later. */
-const KEY = "sb-settings";
+const KEY = "sb-settings-2"; // 2: the sample player changed on 30 Dec 2026
 const text = (v: unknown, d: string, max = 80) => (typeof v === "string" && v.trim() ? v.slice(0, max) : d);
 const flag = (v: unknown, d: boolean) => (typeof v === "boolean" ? v : d);
 const pick = <T extends string>(v: unknown, all: readonly T[], d: T[]) => (Array.isArray(v) ? all.filter((x) => v.includes(x)) : d);
@@ -70,7 +68,6 @@ function read(raw: string | null): Prefs {
       element: ELEMENTS.find((e) => e === v.element) ?? START.element,
       publicCard: flag(v.publicCard, START.publicCard),
       boards: flag(v.boards, START.boards),
-      women: flag(v.women, START.women),
       companies: flag(v.companies, START.companies),
       app: pick(v.app, ids, START.app),
       mail: pick(v.mail, ids, START.mail),

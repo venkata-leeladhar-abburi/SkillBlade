@@ -65,7 +65,7 @@ export default async function AdminPlayer({ params }: { params: Promise<{ id: st
                 {
                   label: "Record",
                   value: `${p.wins}–${p.losses}`,
-                  bar: { label: `${p.wins} wins, ${p.losses} losses`, of: games, parts: [{ v: p.wins }, { v: p.losses, tone: "rest" }] },
+                  bar: { label: `${p.wins} ${p.wins === 1 ? "win" : "wins"}, ${p.losses} ${p.losses === 1 ? "loss" : "losses"}`, of: games, parts: [{ v: p.wins }, { v: p.losses, tone: "rest" }] },
                   note: games ? `${Math.round((p.wins / games) * 100)}% win rate` : "No rated duels yet",
                 },
               ]}

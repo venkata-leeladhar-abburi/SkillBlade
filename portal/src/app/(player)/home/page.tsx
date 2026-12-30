@@ -7,8 +7,8 @@ import { Band, BandCell, Swords } from "@/components/Band";
 import { ZpDial, ZpStakes } from "@/components/Meters";
 import { seasonLine } from "@/components/Shell";
 import { Live } from "@/components/Live";
-import { Avatar, ButtonLink, Groove, Icon, MissionRankMark, RankEmblem, SampleTag, SkillTag, XpTrack, avatarTone } from "@/components/ui";
-import { FEED, MATCHES, ME, MISSIONS, PLAYERS, SEASON, TRIBES, player, tribe } from "@/lib/data";
+import { Avatar, ButtonLink, College, Groove, Icon, MissionRankMark, RankEmblem, SampleTag, SkillTag, XpTrack, avatarTone } from "@/components/ui";
+import { FEED, MATCHES, ME, MISSIONS, MY_APPLICATION, PLAYERS, SEASON, TRIBES, player, tribe } from "@/lib/data";
 import type { FeedItem } from "@/lib/types";
 import { championOf } from "@/lib/champions";
 import { SKILLS, ZP_DRAW, ZP_LOSS, ZP_WIN, ago, fmt, nextRank, rankOf, timeLimit } from "@/lib/rank";
@@ -47,8 +47,7 @@ export default function Home() {
   const duel = MATCHES.find((m) => m.status === "scheduled" && (m.a === ME.id || m.b === ME.id));
   const rival = duel ? player(duel.a === ME.id ? duel.b : duel.a) : null;
   const top = PLAYERS.toSorted((a, b) => b.xp - a.xp).slice(0, 5);
-  const women = PLAYERS.filter((p) => p.women).toSorted((a, b) => b.xp - a.xp);
-  const applied = ME.tribeStatus === "applied" ? tribe("green-greats") : null;
+  const applied = ME.tribeStatus === "applied" ? tribe(MY_APPLICATION.tribe) : null;
   const [ga, gb] = TRIBES;
 
   return (
@@ -65,6 +64,9 @@ export default function Home() {
               <p className="name mt-1">{ME.tag}</p>
               <p className="meta num mt-2">
                 {ME.playerId} · {r.name}
+              </p>
+              <p className="mt-2.5">
+                <College name={ME.college} />
               </p>
             </div>
             <div className="rc-link">
@@ -90,7 +92,7 @@ export default function Home() {
             <ZpDial p={ME} size="mini" />
             <div className="grid min-w-0 content-center gap-4">
               <Band compact>
-                <BandCell k="Record" note={`${ME.wins} wins, ${ME.losses} losses`}>
+                <BandCell k="Record" note={`${ME.wins} ${ME.wins === 1 ? "win" : "wins"}, ${ME.losses} ${ME.losses === 1 ? "loss" : "losses"}`}>
                   <b className="num">
                     {ME.wins}–{ME.losses}
                   </b>
@@ -240,15 +242,19 @@ export default function Home() {
               const c = championOf(p);
               return (
                 <div key={p.id} className={i ? "hm-side r" : "hm-side"}>
-                  <div className="hm-fig" data-w={p.women ? "" : undefined} aria-hidden="true">
+                  <div className="hm-fig" aria-hidden="true">
                     <Img src={c.img} alt="" width={c.w} height={c.h} />
                   </div>
                   <p className="hm-name">
                     {i ? <span className="sr">versus </span> : null}
                     <b>{p.tag}</b>
+                    <span className="hm-col">
+                      <College name={p.college} />
+                    </span>
                     <span className="num">
                       <RankEmblem player={p} size={26} />
-                      {rankOf(p).name} · {fmt(p.zp)} ZP
+                      <i className="hm-rk">{rankOf(p).name} · </i>
+                      {fmt(p.zp)} ZP
                     </span>
                   </p>
                 </div>
@@ -315,7 +321,10 @@ export default function Home() {
             <li key={p.id} data-me={p.id === ME.id ? "" : undefined}>
               <b className="n num">{i + 1}</b>
               <RankEmblem player={p} size={i ? 34 : 44} />
-              <Link href={`/players/${p.id}`}>{p.tag}</Link>
+              <span className="hm-tp">
+                <Link href={`/players/${p.id}`}>{p.tag}</Link>
+                <College name={p.college} plain />
+              </span>
               <span className="xp num">
                 {fmt(p.xp)} <small>XP</small>
               </span>
@@ -327,26 +336,6 @@ export default function Home() {
           All leaderboards
           <Icon name="arrow" size="sm" />
         </Link>
-      </section>
-
-      {/* Women's board */}
-      <section className="hm-card hm-women" aria-labelledby="women-h">
-        <div className="hm-pic lv" aria-hidden="true">
-          <Live />
-          <Img src="/season/peacock.webp" alt="" width={2000} height={1250} loading="lazy" />
-        </div>
-        <div className="hm-in">
-          <h2 id="women-h" className="hm-blade !mt-0">
-            Women of the Arena
-          </h2>
-          <p className="hm-t">
-            {women.length} women on the board. {women[0].tag} leads with {fmt(women[0].xp)} XP, and she leads the overall board too.
-          </p>
-          <Link href="/leaderboard?board=women" className="hm-link">
-            See the women&apos;s board
-            <Icon name="arrow" size="sm" />
-          </Link>
-        </div>
       </section>
 
       {/* Feed */}
@@ -402,6 +391,7 @@ export default function Home() {
                   <p className="by">
                     {p ? <Avatar tag={p.tag} tone={avatarTone(p)} size={32} /> : <Img src="/brand/skillblade-z.webp" alt="" width={30} height={30} />}
                     {p ? <Link href={`/players/${p.id}`}>{p.tag}</Link> : <b>Skillblade</b>}
+                    {p ? <College name={p.college} /> : null}
                     {p ? null : <span className="hm-off">Official</span>}
                     <span className="when">{ago(f.time)}</span>
                   </p>

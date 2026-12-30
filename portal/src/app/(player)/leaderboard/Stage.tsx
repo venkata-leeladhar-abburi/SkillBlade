@@ -1,6 +1,7 @@
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import { CountUp } from "@/components/Motion";
+import { College } from "@/components/ui";
 import { fmt, rankOf } from "@/lib/rank";
 import type { Player } from "@/lib/types";
 
@@ -34,6 +35,9 @@ export function Stage({ top, zp, meId }: { top: Player[]; zp: boolean; meId: str
               <span className="sr">Number {i + 1}: </span>
               <Link href={`/players/${p.id}`}>{p.tag}</Link>
               <span>{p.id === meId ? "You" : rankOf(p).name}</span>
+              <div className="ls-col">
+                <College name={p.college} />
+              </div>
               <b className="num">
                 <CountUp value={score(p)} ms={900} delay={200} />
                 <small> {unit}</small>

@@ -10,11 +10,6 @@ const HEAD: Record<string, { x: number; y: number; h: number; s?: number }> = {
   [CHAMPIONS.crown.img]: { x: 0.49, y: 0.015, h: 0.28 },
   [CHAMPIONS.cross.img]: { x: 0.53, y: 0.08, h: 0.17 },
   [CHAMPIONS.wings.img]: { x: 0.54, y: 0.005, h: 0.195 },
-  [CHAMPIONS.star.img]: { x: 0.4, y: 0.03, h: 0.44, s: 1.62 },
-  [CHAMPIONS.storm.img]: { x: 0.48, y: 0.045, h: 0.37, s: 1.62 },
-  [CHAMPIONS.gear.img]: { x: 0.45, y: 0.08, h: 0.38, s: 1.62 },
-  [CHAMPIONS.peacock.img]: { x: 0.44, y: 0.02, h: 0.46, s: 1.62 },
-  [CHAMPIONS.falcon.img]: { x: 0.5, y: 0.02, h: 0.37, s: 1.62 },
 };
 
 /** One player's poster figure. The parent sets --head (head height), --top (top of the hair) and --cx (centre of the head).

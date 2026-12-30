@@ -441,7 +441,14 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
   .main{padding:30px clamp(24px,2.6vw,48px) 80px}
 }
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:2px 6px}
-.brand img.mark{width:40px;height:auto}
+/* the Z on a white coin with a gold rim: clear on every sidebar colour and in both themes */
+.coin{position:relative;display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 24%,#fff 42%,#ECEBE4 100%) padding-box,conic-gradient(from 215deg,#8A5E14,#F3DB7A,#FFF8D2,#D29C27,#8A5E14,#E7CA56,#FFF3C4,#B07A1C,#8A5E14) border-box;border:2.5px solid transparent}
+.coin img{width:36px;height:auto}
+.coin.sm{width:42px;height:42px;border-width:2px}.coin.sm img{width:29px}
+.coin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 40%,#FFF3C4 50%,transparent 60%) 120% 0/320% 100% no-repeat;mix-blend-mode:multiply;animation:coin 1.2s var(--ease) .45s}
+@keyframes coin{to{background-position:-20% 0}}
+@media (hover:hover) and (pointer:fine){a:hover>.coin::after{background-position:-20% 0;transition:background-position .9s var(--ease)}}
+@media (prefers-reduced-motion:reduce){.coin::after{display:none}}
 .brand img.word{width:132px;height:auto}
 /* phones: the logo and buttons keep their size; the season label is on Home */
 .topbar>a,.topbar .btn-icon{flex:none}
@@ -452,6 +459,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .side-me .top{display:flex;align-items:center;gap:11px;min-width:0}
 .side-me b{display:block;font:800 22px/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
 .side-me .rk{display:flex;align-items:center;gap:6px;margin-top:4px;font:700 12px/1 var(--font-label);letter-spacing:.1em;text-transform:uppercase;color:#8AD99A}
+.side-me .col{margin-top:7px;font-size:13.5px;color:var(--s-rk,var(--gold-ink))}
 .side-me .xp{display:flex;justify-content:space-between;gap:8px;font:700 11.5px/1 var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
 .side-me .xp b{display:inline;font:700 11.5px/1 var(--font-label);color:var(--fg)}
 /* nav */
@@ -704,6 +712,12 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .tbl.lb tr.zone.elite th span{color:var(--gold-ink)}.tbl.lb tr.zone.rider th span{color:var(--green-ink)}.tbl.lb tr.zone.challenger th span{color:var(--fg3)}
 .tbl.lb tr.zone:hover{background:none}
 
+/* ── College of a player: gold, so it is read right after the name ── */
+.col{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:4px 11px 4px 7px;font:700 14px/1.2 var(--font-label);letter-spacing:.02em;text-transform:none;text-align:left;color:var(--gold-ink);background:linear-gradient(108deg,rgba(210,156,39,.3),rgba(210,156,39,.12) 42%,rgba(255,248,210,.55) 50%,rgba(210,156,39,.14) 58%,rgba(210,156,39,.24));clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+.col>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.col.plain{padding:0;background:none;clip-path:none}
+:is([data-theme="dark"],.on-dark,.sidebar) .col:not(.plain){background:linear-gradient(108deg,rgba(231,202,86,.24),rgba(231,202,86,.09) 42%,rgba(255,248,210,.26) 50%,rgba(231,202,86,.1) 58%,rgba(231,202,86,.18))}
+
 /* ── Arena band: how player stats look on every page (components/Band.tsx) ── */
 .rb-c{container-type:inline-size}
 .rb{position:relative;display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,2fr);background:#030504;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
@@ -734,6 +748,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .rb-ladder li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 10px;font:600 14px/1.2 var(--font-label);letter-spacing:.02em;color:#B7BEB9}
 .rb-ladder b{font:800 18px/1 var(--font-display)}
 .rb-ladder a,.rb-ladder li>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}.rb-ladder a:hover{color:#F5F5F0;text-decoration:underline}
+.rb-ladder li>span:nth-child(2) small{display:block;margin-top:2px;font:600 12px/1.15 var(--font-label);color:#E7CA56}.rb-ladder .me small{color:inherit!important}
 .rb-ladder .me{color:#080B09;background:#E7CA56;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
 .rb-ladder .me b{font-size:27px}.rb-ladder .me span{font-weight:700}
 .rb-lead{display:contents}
@@ -1122,6 +1137,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .ph-in{position:relative;z-index:1;display:grid;gap:18px;align-content:center;width:52.5cqw;min-height:540px;padding:32px 0 30px 34px}
 .ph h1{display:flex;align-items:center;gap:.12em;margin:-4px 0 -6px;font:800 min(118px,calc(54cqw/var(--n)*1.35))/.8 var(--font-display);text-transform:uppercase;letter-spacing:-.005em}
 .ph h1 img{width:.86em!important;height:.86em!important;flex:none}
+.ph-col{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.ph-col .col{font-size:17px;padding-block:6px}
 .ph-s{font:600 16px/1.35 var(--font-label);color:var(--fg2)}
 .ph-s b{color:var(--gold-ink);font-weight:700}
 .ph-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,540px);padding:15px 8px 14px;background:radial-gradient(70% 130% at 50% 0,rgba(37,159,60,.34),transparent 70%),linear-gradient(180deg,#01320F,#030504);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
@@ -1143,7 +1159,9 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .ph-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .ph-art.challenger img{object-position:50% 30%}
 .ph-art.elite img{object-position:50% 42%}
+.ph-art.elite:not(.named) img{object-position:50% 0;scale:1.3;transform-origin:62% 0}
 .ph-art figcaption{position:absolute;inset:auto 0 0;padding:90px 24px 22px;text-align:center;color:#F5F5F0;background:linear-gradient(0deg,rgba(3,5,4,.9) 26%,transparent)}
+.ph-art.elite:not(.named) figcaption{background:linear-gradient(0deg,#030504 30%,rgba(3,5,4,.86) 52%,transparent)}
 .ph-art figcaption b{display:block;font:800 clamp(22px,2.2vw,31px)/1.08 var(--font-blade);text-transform:uppercase}
 .ph-art figcaption span{display:block;margin-top:8px;font:700 12.5px/1 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#F3DB7A}
 @container (max-width:980px){.ph-in{width:58cqw;padding-left:26px}.ph-art{--sl:84px;width:calc(40cqw + 16px)}.ph-n dd{font-size:36px}.ph .road{margin-inline:-4%}}
@@ -1151,7 +1169,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
   .ph-art{--sl:0px;position:relative;width:100%;height:330px;clip-path:none;background:none}
   .ph{display:flex;flex-direction:column-reverse;gap:0}
   .ph-art>span{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
-  .ph-art img{object-position:50% 9%}
+  .ph-art img{object-position:50% 9%}.ph-art.elite:not(.named) img{scale:1}
   .ph-art figcaption{inset:auto 0 0;padding:70px 20px 44px;text-align:left;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
   .ph-in{width:100%;min-height:0;padding:16px 20px 28px}
   .ph h1{font-size:min(84px,calc(88cqw/var(--n)*1.35))}

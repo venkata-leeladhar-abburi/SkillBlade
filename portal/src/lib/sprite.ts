@@ -25,6 +25,7 @@ export const SPRITE = `  <symbol id="i-xp" viewBox="0 0 24 24"><path d="M5 20l7-
   <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7 2.5c0 5 10 5 10 9.5s-10 4.5-10 9.5M17 2.5c0 5-10 5-10 9.5s10 4.5 10 9.5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5ZM8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-college" viewBox="0 0 24 24"><path d="M12 4 1.8 9 12 14l10.2-5ZM6 11.4V17c1.6 1.6 3.6 2.4 6 2.4s4.4-.8 6-2.4v-5.6M22.2 9v7"/></symbol>
   <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M1.5 18.5c.4-2.2 1.6-3.5 3.5-3.6M22.5 18.5c-.4-2.2-1.6-3.5-3.5-3.6"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15ZM10 21h4"/></symbol>

@@ -1,0 +1,40 @@
+import type { Player } from "./types";
+
+/** The poster figure that stands for a player when there is no photo of their own.
+ *  img: cut-out with a clear background · w, h: its size · faces: the way the figure looks · on: the ground it reads best on */
+export interface Champion {
+  img: string;
+  w: number;
+  h: number;
+  faces: "left" | "right";
+  on: "light" | "dark" | "any";
+}
+
+const C = {
+  crown: { img: "/leaderboard/p1.webp", w: 1340, h: 1124, faces: "left", on: "any" },
+  cross: { img: "/leaderboard/p2.webp", w: 1146, h: 1332, faces: "right", on: "any" },
+  wings: { img: "/leaderboard/p3.webp", w: 1002, h: 1212, faces: "left", on: "any" },
+  star: { img: "/champions/meera.webp", w: 1290, h: 1611, faces: "left", on: "light" },
+  storm: { img: "/champions/anjali.webp", w: 1320, h: 2070, faces: "left", on: "any" },
+  gear: { img: "/champions/divya.webp", w: 996, h: 1635, faces: "left", on: "light" },
+  peacock: { img: "/champions/sana.webp", w: 1194, h: 1518, faces: "left", on: "dark" },
+  falcon: { img: "/champions/zoya.webp", w: 1455, h: 1800, faces: "right", on: "dark" },
+} satisfies Record<string, Champion>;
+
+/** Figures seen from behind: they stand for anyone. */
+const OF: Record<string, Champion> = {
+  "p-alpha-2": C.cross,
+  "p-cap-3": C.crown,
+  "p-blader-2": C.crown,
+  "p-blader-6": C.crown,
+  "p-alpha-1": C.cross,
+  "p-cap-1": C.crown,
+};
+/** The five women of the posters. Used only for players who chose to be on the women's board. */
+const WOMEN = [C.star, C.storm, C.gear, C.peacock, C.falcon];
+
+export const CHAMPIONS = C;
+export function championOf(p: Pick<Player, "id" | "women">): Champion {
+  if (p.women) return WOMEN[[...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % WOMEN.length];
+  return OF[p.id] ?? C.wings;
+}

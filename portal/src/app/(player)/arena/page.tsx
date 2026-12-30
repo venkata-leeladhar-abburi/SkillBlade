@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ButtonLink, Icon, PageHead, Panel, PanelHead, RankEmblem, SampleTag } from "@/components/ui";
+import { ButtonLink, College, Icon, PageHead, Panel, PanelHead, RankEmblem, SampleTag } from "@/components/ui";
 import { RatingBand } from "@/components/RatingBand";
 import { MATCHES, ME, player } from "@/lib/data";
 import { SKILLS, ZP_DRAW } from "@/lib/rank";
+import { Active } from "./Active";
 import { FaceOff } from "./FaceOff";
 import { Formats } from "./Formats";
 import { NextTime } from "./NextTime";
@@ -23,11 +24,16 @@ export default function Arena() {
   const history = mine.filter((m) => m.status === "done");
   const next = mine.find((m) => m.status === "scheduled");
   const others = MATCHES.filter((m) => !mine.includes(m));
+  const played = ME.wins + ME.losses;
   const around = [...others.filter((m) => m.status === "live"), ...others.filter((m) => m.status === "judging"), ...others.filter((m) => m.status === "done")].slice(0, 3);
+  // your own results first, then the newest of everyone else
+  const latest = [...history, ...others.filter((m) => m.status === "done" && !around.includes(m))].slice(0, 4);
 
   return (
     <>
       <PageHead title="Arena" lede="Same brief, same clock, two builders. Judges score both entries without names. Rated matches move your ZP; XP is never lost." action={<SampleTag />} />
+
+      <Active />
 
       {next ? (
         <section className="nx" aria-labelledby="up-h">
@@ -100,11 +106,14 @@ export default function Arena() {
                     {m.mode === "duel" ? "Build Duel" : "Standard Battle"} · {SKILLS[m.skill].short}
                   </p>
                   <p className="now-vs">
-                    <RankEmblem player={a} size={40} />
-                    <b>
-                      {a.tag} <i>vs</i> {b.tag}
-                    </b>
-                    <RankEmblem player={b} size={40} />
+                    {[a, b].map((p, i) => (
+                      <span key={p.id}>
+                        {i ? <i className="sr">versus </i> : null}
+                        <RankEmblem player={p} size={36} />
+                        <b>{p.tag}</b>
+                        <College name={p.college} plain />
+                      </span>
+                    ))}
                   </p>
                   {won ? (
                     <p className="now-res">
@@ -131,13 +140,13 @@ export default function Arena() {
 
       <section aria-labelledby="hist-h" className="ar-sec">
         <div className="ar-top">
-          <h2 id="hist-h">Your matches</h2>
+          <h2 id="hist-h">Latest results</h2>
           <p>
-            Last {Math.min(4, history.length)} of {ME.wins + ME.losses}
+            {played ? `You have played ${played} rated ${played === 1 ? "match" : "matches"}` : "Your first result will show here"}
           </p>
         </div>
         <div className="ar-row">
-          <Results meId={ME.id} matches={history.slice(0, 4)} />
+          <Results meId={ME.id} matches={latest} />
         </div>
       </section>
     </>

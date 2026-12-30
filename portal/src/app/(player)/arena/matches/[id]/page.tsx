@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ButtonLink, Icon, PageHead, RankEmblem } from "@/components/ui";
+import { ButtonLink, College, Icon, PageHead, RankEmblem } from "@/components/ui";
 import { MATCHES, ME, match, player } from "@/lib/data";
 import { PART_NOTES, buildOf, split } from "@/lib/duels";
 import { SB_W100, SKILLS, fmt } from "@/lib/rank";
@@ -43,6 +43,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
             {[a, b].map((p, i) => (
               <div key={p.id} className={i ? "dz-side b" : "dz-side a"} style={{ order: i ? 2 : 0 }}>
                 <b>{p.tag}</b>
+                <College name={p.college} />
                 <span>
                   <RankEmblem player={p} size={36} />
                   <i>{fmt(p.zp)} ZP</i>

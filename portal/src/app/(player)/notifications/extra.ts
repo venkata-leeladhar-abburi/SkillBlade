@@ -31,8 +31,8 @@ const BY_GLYPH: Partial<Record<Notice["glyph"], Kind>> = { judge: "result", aren
 /** Facts for the sample notices. With the database these come as fields of the notice itself. */
 const FACTS: Record<string, Partial<Extra>> = {
   n1: { big: "84", unit: "of 100", head: "Your mission was judged", line: "Menu item card. You earned +60 XP. The judge left you feedback." },
-  n2: { big: "7:00", unit: "pm", head: "Duel today against Anjali", line: "UX/UI Build Duel. Be ready 5 minutes early." },
-  n4: { big: "74–66", unit: "won", head: "You won a Build Duel" , line: "You beat Pooja. +18 ZP." },
+  n2: { big: "7:00", unit: "pm", head: "Duel today against Blader 8", line: "UX/UI Build Duel. Be ready 5 minutes early." },
+  n4: { big: "74–66", unit: "won", head: "You won a Build Duel" , line: "You beat Cap 1. +18 ZP." },
   n5: { action: "Go to Home" },
 };
 

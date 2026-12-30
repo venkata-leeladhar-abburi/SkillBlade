@@ -70,12 +70,15 @@
 .ar-now li{display:grid;align-content:center;gap:9px;padding:14px 22px;border-top:1px solid var(--rule)}
 .now-st{font:600 14.5px/1.2 var(--font-label);color:var(--fg2)}
 .now-st span{display:inline-flex;align-items:center;gap:7px;margin-right:10px;font-weight:700;color:var(--fg)}
-.now-vs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
-.now-vs b{font:800 clamp(25px,2vw,31px)/1 var(--font-display);text-transform:uppercase;text-align:center;white-space:nowrap}
-.now-vs i{padding:0 5px;font:italic 700 .66em/1 var(--font-rally);text-transform:none;color:var(--fg2)}
+.now-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.now-vs>span{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 9px}
+.now-vs img{grid-row:1/3}
+.now-vs b{align-self:end;font:800 25px/1 var(--font-display);text-transform:uppercase;white-space:nowrap}
+.now-vs .col{align-self:start;font-size:13px}.now-vs .col .ic{display:none}
+.ar-now li[data-s="live"] .col{color:var(--color-au400)}
 .now-res{font:600 15px/1.2 var(--font-label);color:var(--green-ink);text-align:center}
 .ar-now li[data-s="live"]{background:var(--color-obsidian);color:var(--color-pearl);border:0}
-.ar-now li[data-s="live"] :is(.now-st,.now-vs i){color:color-mix(in srgb,var(--color-pearl) 78%,transparent)}
+.ar-now li[data-s="live"] .now-st{color:color-mix(in srgb,var(--color-pearl) 78%,transparent)}
 .ar-now li[data-s="live"] .now-st span{color:var(--color-g300)}
 .ar-now li[data-s="live"] .now-st span::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;animation:now-on 1.6s ease-in-out infinite}
 @keyframes now-on{50%{opacity:.35;transform:scale(.7)}}
@@ -98,6 +101,7 @@
 /* phone: the same poster, the time moves under the names */
 @container (max-width:620px){
   .fo.lg .fo-names,.fo .fo-names{gap:0 12px}
+  .fo-side>b,.fo.lg .fo-side>b{font-size:clamp(36px,11.4cqw,64px)}
   .fo-side>span{gap:8px;min-height:38px;font-size:15px}
   .fo-note{display:grid}
   .fo-side>span img{width:34px!important;height:34px!important}

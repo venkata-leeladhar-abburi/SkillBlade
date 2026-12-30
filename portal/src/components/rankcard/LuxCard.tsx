@@ -43,7 +43,7 @@ export function CardFace({ d, tier = d.tier, from, drop, count }: { d: CardData;
       <span className="rk-name">
         <small>
           {d.rank} {d.roman}
-          {d.element ? ` · ${d.element}` : ""}
+          {` · ${d.college}`}
         </small>
         <b style={d.tag.length > 7 ? { fontSize: "11cqw" } : undefined}>{d.tag}</b>
       </span>

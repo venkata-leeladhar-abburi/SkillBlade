@@ -8,19 +8,20 @@ import { cardData } from "@/lib/performance";
 import { fmt, rankOf } from "@/lib/rank";
 import "./rank-card.css";
 import "./realms.css";
+import { zpText } from "@/lib/standings";
 
 export const metadata: Metadata = { title: "Rank Card" };
 
 export default function RankCardPage() {
-  // Kiran is the signed-in player. Sana and Meera let the founder review the other two card types.
-  const sana = player("p-sana");
-  const meera = player("p-meera");
+  // The first card is the signed-in player. The other two let the founder review the other card types.
+  const rider = player("p-cap-2");
+  const elite = player("p-cap-3");
   const cards = [
     { d: cardData(ME, true), missions: ME.missions, sRank: ME.sRank },
-    { d: cardData(sana), missions: sana.missions, sRank: sana.sRank },
-    { d: cardData(meera), missions: meera.missions, sRank: meera.sRank },
+    { d: cardData(rider), missions: rider.missions, sRank: rider.sRank },
+    { d: cardData(elite), missions: elite.missions, sRank: elite.sRank },
   ];
-  const url = `skillblade.app/p/${ME.tag.toLowerCase()}`;
+  const url = `skillblade.app/p/${ME.tag.toLowerCase().replaceAll(" ", "-")}`;
   const board = PLAYERS.filter((p) => p.role === "player").toSorted((a, b) => b.xp - a.xp);
   const at = board.findIndex((p) => p.id === ME.id);
   const from = Math.max(0, Math.min(at - 2, board.length - 5));
@@ -74,13 +75,13 @@ export default function RankCardPage() {
                   <RankEmblem player={p} size={me ? 38 : 28} />
                   <span className="w">
                     <b>{p.tag}</b>
-                    <span>{rankOf(p).name}</span>
+                    <span>{rankOf(p).name} · {p.college}</span>
                   </span>
                   <span className="v num">
                     <b>{fmt(p.xp)}</b> XP
                   </span>
                   <span className="v num">
-                    <b>{fmt(p.zp)}</b> ZP
+                    <b>{zpText(p)}</b> ZP
                   </span>
                 </li>
               );

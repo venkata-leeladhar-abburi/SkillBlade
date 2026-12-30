@@ -21,19 +21,23 @@ export function Score({ n, who, top }: { n: number; who: "you" | "rival"; top?: 
   );
 }
 
-/** Last matches in one row. You are always on the left, always in emerald, and both scores have the same size and the same light:
+/** Latest matches in one row, yours first. You are always on the left, always in emerald, and both scores have the same size and the same light:
  *  a lost match is still your work. The winner is told by the crown and by name. */
 export function Results({ meId, matches }: { meId: string; matches: Match[] }) {
   return (
     <ul className="am row-x">
       {matches.map((m) => {
-        const home = m.a === meId;
+        const mineToo = m.a === meId || m.b === meId;
+        // your own match: you stand on the left. Someone else's: as it was played.
+        const home = m.b !== meId;
+        const me = player(home ? m.a : m.b);
+        const name = mineToo ? "You" : me.tag;
         const opp = player(home ? m.b : m.a);
         const mine = (home ? m.scoreA : m.scoreB) ?? 0;
         const theirs = (home ? m.scoreB : m.scoreA) ?? 0;
-        const won = m.winner === meId;
+        const won = m.winner === me.id;
         return (
-          <li key={m.id} className={cx("am-card", won && "won")}>
+          <li key={m.id} className={cx("am-card", mineToo && won && "won")}>
             <Live />
             <div className="am-pic" aria-hidden="true">
               <Img className="am-hall" src="/arena/match.webp" alt="" width={1200} height={900} loading="lazy" />
@@ -41,27 +45,33 @@ export function Results({ meId, matches }: { meId: string; matches: Match[] }) {
               <Score n={theirs} who="rival" top={!won} />
             </div>
             <p className="am-who" aria-hidden="true">
-              <b>You</b>
-              <b>{opp.tag}</b>
+              <b>
+                {name}
+                <small>{me.college}</small>
+              </b>
+              <b>
+                {opp.tag}
+                <small>{opp.college}</small>
+              </b>
             </p>
             <div className="am-in">
               <p className="am-res">
-                <b>{won ? "You won" : `${opp.tag} won`}</b> by {Math.abs(mine - theirs)}
+                <b>{won ? name : opp.tag} won</b> by {Math.abs(mine - theirs)}
                 <span className="sr">
                   {" "}
-                  points. You {mine}, {opp.tag} {theirs}.
+                  points. {name} {mine}, {opp.tag} {theirs}.
                 </span>
               </p>
               <h3>{m.brief.replace(/-/g, "\u2011")}</h3>
               <p className="am-meta">
                 {SKILLS[m.skill].short} · {m.when.split(" · ")[0]}
                 <b>
-                  {won ? "+" : "−"}
+                  {mineToo ? (won ? "+" : "−") : "±"}
                   {m.zp} ZP
                 </b>
               </p>
               <Link href={`/arena/matches/${m.id}`} className="am-link">
-                {won ? "See the match" : "Read your feedback"}
+                {mineToo && !won ? "Read your feedback" : "See the match"}
                 <span className="sr">, {m.brief}</span>
                 <Icon name="arrow" size="sm" />
               </Link>

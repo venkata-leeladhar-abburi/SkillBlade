@@ -3,7 +3,7 @@
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
-import { Button, ButtonLink, Icon, ZpDelta, cx } from "@/components/ui";
+import { Button, ButtonLink, College, Icon, ZpDelta, cx } from "@/components/ui";
 import { XpBar } from "@/components/Meters";
 import { MISSION_RANKS, RANKS, ZP_DRAW, ZP_LOSS, ZP_START, ZP_WIN, fmt, nextRank, rankOf, tierOf } from "@/lib/rank";
 import type { MissionRank, Player } from "@/lib/types";
@@ -168,8 +168,9 @@ export function Halls({ list, zp, meId }: { list: Player[]; zp: boolean; meId: s
                         <Link href={`/players/${p.id}`}>{p.tag}</Link>
                         {mine ? <i>You</i> : null}
                         <small>
-                          {t.rank.name} {t.roman} · {p.college.replace("RGUKT ", "")}
+                          {t.rank.name} {t.roman}
                         </small>
+                        <College name={p.college} />
                       </span>
                       <span className="hr-bar">
                         <Track p={p} zp={zp} />

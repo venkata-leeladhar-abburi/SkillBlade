@@ -8,7 +8,7 @@ import type { Role } from "@/lib/types";
 import { XpBar } from "./Meters";
 import { BellLink, NavLinks, type NavItem } from "./NavLinks";
 import { ThemeButton, ThemeToggle } from "./ThemeToggle";
-import { Avatar, Icon, RankEmblem, avatarTone } from "./ui";
+import { Avatar, College, Icon, RankEmblem, avatarTone } from "./ui";
 
 const waiting = SUBMISSIONS.filter((s) => s.status === "waiting" && s.judge === "j-1").length;
 const unassigned = SUBMISSIONS.filter((s) => s.status === "waiting" && !s.judge).length;
@@ -91,8 +91,8 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       </a>
       <aside className="sidebar" aria-label="Main">
         <Link className="brand" href={nav.home}>
-          <span className="glint">
-            <Img className="mark" src="/brand/skillblade-z.webp" width={40} height={31} alt="" />
+          <span className="coin">
+            <Img src="/brand/skillblade-z.webp" width={36} height={28} alt="" />
           </span>
           <Img className="word" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="Skillblade" />
         </Link>
@@ -107,6 +107,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
                   <RankEmblem player={ME} size={18} />
                   {r.name} · <span className="num">{fmt(ME.zp)} ZP</span>
                 </span>
+                <College name={ME.college} plain />
               </span>
             </span>
             <XpBar p={ME} />
@@ -163,8 +164,8 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       <div className="min-w-0">
         <header className="topbar">
           <Link href={nav.home} aria-label="Skillblade home">
-            <span className="glint">
-              <Img className="mark" src="/brand/skillblade-z.webp" width={34} height={26} alt="" />
+            <span className="coin sm">
+              <Img src="/brand/skillblade-z.webp" width={28} height={22} alt="" />
             </span>
           </Link>
           <span className="chip gold">

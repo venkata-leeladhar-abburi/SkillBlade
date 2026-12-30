@@ -176,9 +176,6 @@ export function Locker({ card }: { card: CardInfo }) {
           <Line id="p-boards" title="Show me on leaderboards" text="Your player name, rank, XP and ZP.">
             <Toggle label="Show me on leaderboards" hint="p-boards" on={p.boards} set={(v) => set({ boards: v })} />
           </Line>
-          <Line id="p-women" title="List me on the women's board" text="Your overall place never changes.">
-            <Toggle label="List me on the women's board" hint="p-women" on={p.women} set={(v) => set({ women: v })} />
-          </Line>
           <Line id="p-find" title="Let companies find me" text="Coming later. Nothing is shared until you turn this on.">
             <Toggle label="Let companies find me" hint="p-find" on={p.companies} set={(v) => set({ companies: v })} />
           </Line>

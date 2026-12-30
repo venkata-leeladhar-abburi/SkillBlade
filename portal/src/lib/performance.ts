@@ -33,6 +33,7 @@ export interface CardData {
   tier: number;
   element: string | null;
   discipline: string;
+  college: string;
   since: string;
   xp: number;
   zp: number;
@@ -59,19 +60,19 @@ const skill = (name: string, value: number | null, from: string): Skill => ({ na
 const build = (label: string, what: string, score: number): Build => ({ label, what, score });
 
 const SHEETS: Record<string, Sheet> = {
-  "p-sana": {
+  "p-cap-2": {
     parts: { brief: 13, ia: 12, visual: 14, ux: 13, content: 8, technical: 17, polish: 7 },
     skills: [skill("Design quality", 90, "6 judged hand-ins"), skill("Technical quality", 86, "4 judged hand-ins"), skill("Execution speed", 82, "15 timed builds"), skill("Problem solving", 84, "5 judged hand-ins"), skill("Teamwork", 79, "1 team mission"), skill("Leadership", null, "Opens with a tribe role")],
-    builds: [build("Sep", "Clinic booking flow", 71), build("Oct", "Order status page", 76), build("Oct", "Fest ticket card", 80), build("Nov", "Duel vs Rahul K", 79), build("Nov", "Café landing page", 85), build("Dec", "Table booking app", 88)],
+    builds: [build("Sep", "Clinic booking flow", 71), build("Oct", "Order status page", 76), build("Oct", "Fest ticket card", 80), build("Nov", "Menu item card", 79), build("Nov", "Café landing page", 85), build("Dec", "Table booking app", 88)],
   },
-  "p-meera": {
+  "p-cap-3": {
     parts: { brief: 14, ia: 13, visual: 15, ux: 14, content: 9, technical: 17, polish: 9 },
     skills: [skill("Design quality", 96, "11 judged hand-ins"), skill("Technical quality", 85, "3 judged hand-ins"), skill("Execution speed", 91, "18 timed builds"), skill("Problem solving", 92, "8 judged hand-ins"), skill("Teamwork", 88, "2 team missions"), skill("Leadership", 84, "2 team missions led")],
     builds: [build("Aug", "Fest ticket card", 82), build("Sep", "Café landing page", 85), build("Oct", "Clinic booking flow", 88), build("Oct", "Campus fest app", 91), build("Nov", "Table booking app", 93), build("Dec", "Clinic home page", 86)],
   },
 };
 
-/** Kiran: read from the missions and matches in data.ts. */
+/** The signed-in player: read from the missions and matches in data.ts. */
 function mySheet(p: Player): Sheet {
   const done = MISSIONS.filter((m) => m.status === "done" && m.score);
   const parts = Object.fromEntries(SB_W100.map((c) => [c.key, Math.round(done.reduce((s, m) => s + (scoreParts(m.id, m.score ?? 0)[c.key] ?? 0), 0) / Math.max(1, done.length))]));
@@ -103,6 +104,7 @@ export function cardData(p: Player, isMe = false): CardData {
     tier: t.tier,
     element: p.element ?? null,
     discipline: p.skills.map((s) => SKILLS[s].short).join(" + "),
+    college: p.college,
     since: p.since,
     xp: p.xp,
     zp: p.zp,
@@ -132,5 +134,5 @@ export const OPENS: { key: RankKey; name: string; xp: number; needs: string; giv
   { key: "elite", name: "Elite Blader", xp: 1000, needs: "1,000 XP, 8 missions and 2 S-ranks", gives: ["The highest rank in Skillblade", "Marble and gold card, set in the Crown Court"] },
 ];
 
-/** The last thing that changed on Kiran's card: the judged Menu item card mission (+60 XP) that also reached tier IV. */
-export const CARD_UPDATE = { id: "menu-card-judged", fromXp: 280, fromTier: 3, lines: ["+60 XP", "Menu item card, 84 of 100", "Blader IV reached"] };
+/** The last thing that changed on the signed-in player's card: the judged Menu item card mission (+60 XP). */
+export const CARD_UPDATE = { id: "menu-card-judged", fromXp: 438, fromTier: 5, lines: ["+60 XP", "Menu item card, 84 of 100", "2 XP to Blade Rider"] };

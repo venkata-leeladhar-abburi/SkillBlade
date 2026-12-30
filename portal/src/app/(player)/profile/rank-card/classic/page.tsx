@@ -5,13 +5,14 @@ import { RankCard } from "@/components/RankCard";
 import { Button, Icon, PageHead, Panel, PanelHead, RankEmblem } from "@/components/ui";
 import { ME, PLAYERS } from "@/lib/data";
 import { fmt, rankOf } from "@/lib/rank";
+import { zpText } from "@/lib/standings";
 
 export const metadata: Metadata = { title: "Classic Rank Card" };
 
 /** The earlier Rank Card, kept next to the new one until the founder picks. */
 
 export default function ClassicRankCardPage() {
-  const url = `skillblade.app/p/${ME.tag.toLowerCase()}`;
+  const url = `skillblade.app/p/${ME.tag.toLowerCase().replaceAll(" ", "-")}`;
   const board = PLAYERS.filter((p) => p.role === "player").toSorted((a, b) => b.xp - a.xp);
   const at = board.findIndex((p) => p.id === ME.id);
   // Five places around the player, kept inside the board
@@ -64,13 +65,13 @@ export default function ClassicRankCardPage() {
                   <RankEmblem player={p} size={me ? 38 : 28} />
                   <span className="w">
                     <b>{p.tag}</b>
-                    <span>{rankOf(p).name}</span>
+                    <span>{rankOf(p).name} · {p.college}</span>
                   </span>
                   <span className="v num">
                     <b>{fmt(p.xp)}</b> XP
                   </span>
                   <span className="v num">
-                    <b>{fmt(p.zp)}</b> ZP
+                    <b>{zpText(p)}</b> ZP
                   </span>
                 </li>
               );

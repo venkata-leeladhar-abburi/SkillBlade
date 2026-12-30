@@ -1,7 +1,7 @@
 import { Img } from "@/components/Img";
 import type { ReactNode } from "react";
 import { Flecks, Live } from "@/components/Live";
-import { RankEmblem, cx } from "@/components/ui";
+import { College, RankEmblem, cx } from "@/components/ui";
 import { fmt, rankOf } from "@/lib/rank";
 import type { Player } from "@/lib/types";
 import { Fighter } from "./Fighter";
@@ -27,6 +27,9 @@ export function FaceOff({ me, rival, mid, meNote, rivalNote, unknown = "Unknown"
       <div className="fo-names">
         <div className="fo-side">
           <b>{me.tag}</b>
+          <div>
+            <College name={me.college} />
+          </div>
           <span>
             <RankEmblem player={me} size={44} />
             {meNote ?? note(me)}
@@ -42,6 +45,11 @@ export function FaceOff({ me, rival, mid, meNote, rivalNote, unknown = "Unknown"
         </div>
         <div className="fo-side r">
           <b className={rival ? undefined : "un"}>{rival ? rival.tag : unknown}</b>
+          {rival ? (
+            <div>
+              <College name={rival.college} />
+            </div>
+          ) : null}
           <span>
             {rival ? <RankEmblem player={rival} size={44} /> : null}
             {rivalNote ?? (rival ? note(rival) : null)}

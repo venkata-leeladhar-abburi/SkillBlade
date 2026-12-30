@@ -41,6 +41,16 @@ export function Avatar({ tag, tone = "green", size = 44 }: { tag: string; tone?:
   );
 }
 
+/** The college of a player, in gold so it stands out beside the name. `plain` drops the plate for tight rows. */
+export function College({ name, plain }: { name: string; plain?: boolean }) {
+  return (
+    <span className={cx("col", plain && "plain")}>
+      <Icon name="college" size="sm" />
+      <span>{name}</span>
+    </span>
+  );
+}
+
 export function avatarTone(p: Pick<Player, "xp" | "missions" | "sRank">): Tone | "ink" {
   const k = rankOf(p).key;
   return k === "elite" ? "gold" : k === "rider" ? "green" : k === "blader" ? "ink" : "steel";

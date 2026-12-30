@@ -191,7 +191,7 @@ export function DuelRoom({ me, rivals }: { me: Player; rivals: Player[] }) {
                   <select id="duel-target" className="inp" value={opp?.id ?? ""} onChange={(e) => setTarget(e.target.value)} aria-describedby="duel-target-h">
                     {pool.map((r) => (
                       <option key={r.id} value={r.id}>
-                        {r.tag} · {rankOf(r).name} · {zp(r.zp)}
+                        {r.tag} · {r.college} · {rankOf(r).name} · {zp(r.zp)}
                       </option>
                     ))}
                   </select>

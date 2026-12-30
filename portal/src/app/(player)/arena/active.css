@@ -1,0 +1,33 @@
+/* Active players: the count in enamel and gold on the podium, the colleges beside it. Words stay off the picture. */
+.ac{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);margin-bottom:26px;overflow:hidden;background:radial-gradient(90% 130% at 100% 0,rgba(231,202,86,.2),transparent 58%),linear-gradient(120deg,var(--color-g700),var(--color-g800) 48%,var(--color-g900));clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.ac-pic{position:relative;min-height:312px;overflow:hidden;container-type:inline-size;background:var(--color-stone)}
+.ac-hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;scale:1.05;translate:calc(var(--px,0)*-1.2%) calc(var(--py,0)*-1%)}
+.ac .am-num{--h:min(204px,48cqw);left:50%;bottom:26px;translate:calc(var(--px,0)*8px) 0}
+.ac .am-num.long{--h:min(176px,34cqw)}
+.ac .am-num::before{height:7%;bottom:-1%;filter:blur(7px)}
+/* light runs over the metal: the same digit strip is the mask, so only the number shines */
+.ac .am-num i::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 42%,rgba(255,251,226,.95) 50%,transparent 58%) 120% 0/320% 100% no-repeat;-webkit-mask:url(/arena/digits-you.webp) calc(var(--d)/9*100%) 0/1000% 100%;mask:url(/arena/digits-you.webp) calc(var(--d)/9*100%) 0/1000% 100%;animation:ac-shine 5.5s var(--ease) .7s infinite}
+.ac .am-num i+i::after{animation-delay:.85s}
+@keyframes ac-shine{0%{background-position:120% 0}26%,100%{background-position:-20% 0}}
+
+.ac-in{display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;padding:26px clamp(18px,2.4vw,34px)}
+.ac-in header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.ac-in h2{font:800 clamp(38px,3.6vw,50px)/.9 var(--font-display);text-transform:uppercase;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ac-in header>p:last-child{flex-basis:100%;font:600 15px/1.4 var(--font-label);color:var(--color-stone)}
+.ac-live{display:inline-flex;align-items:center;gap:7px;font:700 15px/1 var(--font-label);color:var(--color-g200)}
+.ac-live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--color-g300);animation:now-on 1.6s ease-in-out infinite}
+.ac-in ul{display:grid;gap:8px}
+.ac-in li a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:12px;min-height:62px;padding:8px 14px;overflow:hidden;color:var(--color-pearl);text-decoration:none;background:linear-gradient(100deg,rgba(231,202,86,.24),rgba(231,202,86,.07));box-shadow:inset 0 0 0 1px rgba(231,202,86,.42);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:background-color var(--t-fast)}
+.ac-in li a:hover{background-color:rgba(231,202,86,.16)}
+.ac-in li a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 44%,rgba(255,251,226,.5) 50%,transparent 56%) 120% 0/320% 100% no-repeat}
+.ac-in li a:hover::after{background-position:-20% 0;transition:background-position .8s var(--ease)}
+.ac-in li a:focus-visible{outline:2.5px solid var(--color-au400);outline-offset:-4px}
+.ac-in li a>.ic:first-child{color:var(--color-au400)}
+.ac-in li a>b{font:800 27px/1 var(--font-display);text-transform:uppercase;color:var(--color-au200);overflow-wrap:anywhere}
+.ac-av{display:flex}.ac-av .av+.av{margin-left:-7px}
+.ac-n{font:600 14px/1 var(--font-label);white-space:nowrap}.ac-n b{margin-right:2px;font:800 27px/1 var(--font-display);vertical-align:-2px}
+.ac-more{align-self:flex-start;font:700 15px/1 var(--font-label);padding:10px 0}
+@media (max-width:1279px){.ac-av .av:nth-child(n+4){display:none}}
+@media (max-width:860px){.ac{grid-template-columns:minmax(0,1fr)}.ac-pic{min-height:220px}.ac .am-num{--h:min(150px,44cqw);bottom:18px}}
+@media (max-width:480px){.ac-av{display:none}.ac-in li a{grid-template-columns:auto minmax(0,1fr) auto auto}.ac-in li a>b{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.ac-hall{scale:none;translate:none}.ac .am-num{translate:none}.ac .am-num i::after,.ac-live::before{animation:none}.ac-in li a::after{display:none}}

@@ -121,7 +121,7 @@ export function Experience({ cards, children }: { cards: Entry[]; children: Reac
         </header>
 
         <div className="rk-hold">
-          <LuxCard d={d} turns={turns} drop={run && mine ? d.tier : undefined} from={run && mine ? CARD_UPDATE.fromXp : undefined} count={`${d.id}-${run}`} flash={phase === "opening"}>
+          <LuxCard d={d} turns={turns} drop={run && mine && CARD_UPDATE.fromTier < d.tier ? d.tier : undefined} from={run && mine ? CARD_UPDATE.fromXp : undefined} count={`${d.id}-${run}`} flash={phase === "opening"}>
             {sealed ? (
               <button type="button" className="rk-seal" onClick={reveal}>
                 <b>Your card changed</b>
