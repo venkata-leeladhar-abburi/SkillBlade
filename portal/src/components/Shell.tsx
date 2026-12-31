@@ -7,13 +7,14 @@ import { PREVIEW } from "@/lib/preview";
 import type { Role } from "@/lib/types";
 import { XpBar } from "./Meters";
 import { BellLink, NavLinks, type NavItem } from "./NavLinks";
-import { ThemeButton, ThemeToggle } from "./ThemeToggle";
+import { MENU_ID, PhoneMenu } from "./PhoneMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import { Avatar, College, Icon, RankEmblem, avatarTone } from "./ui";
 
 const waiting = SUBMISSIONS.filter((s) => s.status === "waiting" && s.judge === "j-1").length;
 const unassigned = SUBMISSIONS.filter((s) => s.status === "waiting" && !s.judge).length;
 
-const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; bottom: NavItem[]; home: string }> = {
+const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; home: string }> = {
   player: {
     home: "/home",
     main: [
@@ -28,23 +29,12 @@ const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; bottom: NavItem[]; 
       { href: "/notifications", label: "Notifications", icon: "bell" },
       { href: "/settings", label: "Settings", icon: "sliders" },
     ],
-    bottom: [
-      { href: "/home", label: "Home", icon: "home" },
-      { href: "/tribes", label: "Tribes", icon: "tribe" },
-      { href: "/missions", label: "Missions", icon: "mission" },
-      { href: "/arena", label: "Arena", icon: "arena" },
-      { href: "/profile", label: "Profile", icon: "user" },
-    ],
   },
   judge: {
     home: "/judge",
     main: [
       { href: "/judge", label: "Judging queue", icon: "judge", count: waiting, exact: true },
       { href: "/judge/rubric", label: "SB-W100 guide", icon: "scroll" },
-    ],
-    bottom: [
-      { href: "/judge", label: "Queue", icon: "judge", exact: true },
-      { href: "/judge/rubric", label: "Rubric", icon: "scroll" },
     ],
   },
   admin: {
@@ -58,13 +48,6 @@ const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; bottom: NavItem[]; 
       { href: "/admin/tribes", label: "Tribes", icon: "tribe" },
       { href: "/admin/seasons", label: "Seasons", icon: "cal" },
       { href: "/admin/announcements", label: "Announcements", icon: "bell" },
-    ],
-    bottom: [
-      { href: "/admin", label: "Dashboard", icon: "board", exact: true },
-      { href: "/admin/players", label: "Players", icon: "team" },
-      { href: "/admin/missions", label: "Missions", icon: "mission" },
-      { href: "/admin/judging", label: "Judging", icon: "judge" },
-      { href: "/admin/tribes", label: "Tribes", icon: "tribe" },
     ],
   },
 };
@@ -89,12 +72,16 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       <a href="#main" className="sr focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn btn-main btn-sm">
         Skip to content
       </a>
-      <aside className="sidebar" aria-label="Main">
+      <aside className="sidebar" id={MENU_ID} popover="auto" aria-label="Main">
+        <button type="button" className="btn-icon side-x" popoverTarget={MENU_ID} popoverTargetAction="hide" aria-label="Close menu">
+          <Icon name="x" />
+        </button>
         <Link className="brand" href={nav.home}>
           <span className="coin">
             <Img src="/brand/skillblade-z.webp" width={36} height={28} alt="" />
           </span>
-          <Img className="word" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="Skillblade" />
+          <Img className="word ink" src="/brand/skillblade-word-ink.webp" width={132} height={11} alt="Skillblade" />
+          <Img className="word pearl" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="Skillblade" />
         </Link>
 
         {role === "player" ? (
@@ -124,13 +111,13 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
 
         <nav className="nav" aria-label={`${ROLE_LABEL[role]} navigation`}>
           {role === "player" ? <p className="nav-h" aria-hidden="true">Play</p> : null}
-          <NavLinks items={nav.main} variant="side" />
+          <NavLinks items={nav.main} />
         </nav>
 
         {nav.more ? (
           <nav className="nav" aria-label="More">
             <p className="nav-h" aria-hidden="true">More</p>
-            <NavLinks items={nav.more} variant="side" />
+            <NavLinks items={nav.more} />
           </nav>
         ) : null}
 
@@ -161,63 +148,31 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         </div>
       </aside>
 
-      <div className="min-w-0">
+      <div className="min-w-0" id="page">
         <header className="topbar">
-          <Link href={nav.home} aria-label="Skillblade home">
+          <Link className="brand" href={nav.home} aria-label="Skillblade home">
             <span className="coin sm">
               <Img src="/brand/skillblade-z.webp" width={28} height={22} alt="" />
             </span>
+            <Img className="word ink" src="/brand/skillblade-word-ink.webp" width={132} height={11} alt="" />
+            <Img className="word pearl" src="/brand/skillblade-word-pearl.webp" width={132} height={11} alt="" />
           </Link>
           <span className="chip gold">
             S5 · {seasonLine()}
           </span>
           <span className="flex-1" />
-          {role === "player" ? (
-            <>
-              <Link href="/leaderboard" className="btn-icon" aria-label="Leaderboards">
-                <Icon name="board" />
-              </Link>
-              <BellLink />
-            </>
-          ) : (
-            <span className="chip gold fill">{ROLE_LABEL[role]}</span>
-          )}
-          <ThemeButton />
-          {PREVIEW ? (
-            <details className="relative">
-              <summary className="btn-icon list-none" aria-label="Preview as another role">
-                <Icon name="menu" />
-              </summary>
-              <div className="cc quiet absolute right-0 top-12 z-40 w-56 gap-2 p-3">
-                <span className="lab">Preview as</span>
-                <div className="rows">
-                  {(["player", "judge", "admin"] as Role[]).map((r2) => (
-                    <Link key={r2} href={NAV[r2].home}>
-                      <span className="t">{ROLE_LABEL[r2]}</span>
-                    </Link>
-                  ))}
-                  {role === "player" ? (
-                    <Link href="/settings">
-                      <span className="t">Settings</span>
-                    </Link>
-                  ) : null}
-                </div>
-              </div>
-            </details>
-          ) : role === "player" ? (
-            <Link href="/settings" className="btn-icon" aria-label="Settings">
-              <Icon name="sliders" />
-            </Link>
-          ) : null}
+          {role === "player" ? <BellLink /> : <span className="chip gold fill">{ROLE_LABEL[role]}</span>}
+          <button type="button" className="btn-icon menu-btn" popoverTarget={MENU_ID}>
+            <Icon name="menu" />
+            Menu
+          </button>
         </header>
         <main id="main" className="main">
           <div className="page">{children}</div>
         </main>
       </div>
 
-      <nav className="botnav" aria-label={`${ROLE_LABEL[role]} navigation`} style={{ gridTemplateColumns: `repeat(${nav.bottom.length}, minmax(0, 1fr))` } as CSSProperties}>
-        <NavLinks items={nav.bottom} variant="bottom" />
-      </nav>
+      <PhoneMenu />
     </div>
   );
 }

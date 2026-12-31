@@ -38,7 +38,7 @@ function useTheme(): [Theme, (t: Theme) => void] {
   ];
 }
 
-/** Light / Dark switch (sidebar and Settings). */
+/** Light / Dark switch (sidebar, which is also the phone menu, and Settings). */
 export function ThemeToggle({ className }: { className?: string }) {
   const [theme, set] = useTheme();
   return (
@@ -52,16 +52,5 @@ export function ThemeToggle({ className }: { className?: string }) {
         Dark
       </button>
     </div>
-  );
-}
-
-/** One icon button for the phone top bar. */
-export function ThemeButton() {
-  const [theme, set] = useTheme();
-  const next: Theme = theme === "dark" ? "light" : "dark";
-  return (
-    <button type="button" className="btn-icon theme-seg" onClick={() => set(next)} aria-label={`Switch to ${next} theme`}>
-      {theme === "dark" ? <Sun /> : <Moon />}
-    </button>
   );
 }

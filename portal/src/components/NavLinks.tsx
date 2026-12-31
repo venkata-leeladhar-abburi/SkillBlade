@@ -18,7 +18,7 @@ function isActive(path: string, item: NavItem) {
   return path === item.href || path.startsWith(item.href + "/");
 }
 
-export function NavLinks({ items, variant }: { items: NavItem[]; variant: "side" | "bottom" }) {
+export function NavLinks({ items }: { items: NavItem[] }) {
   const path = usePathname();
   const unread = useNotices().filter((n) => n.unread).length;
   return (
@@ -31,7 +31,7 @@ export function NavLinks({ items, variant }: { items: NavItem[]; variant: "side"
             </svg>
           </span>
           <span>{it.label}</span>
-          {variant === "side" && it.count ? (
+          {it.count ? (
             <span className="count num">
               {it.count}
               <span className="sr"> new</span>

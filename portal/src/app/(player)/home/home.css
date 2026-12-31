@@ -1,5 +1,5 @@
 /* Home. Pictures stay clear; words sit beside or under them. The hero and its numbers come from globals.css. */
-.home-grid.hm{gap:22px;grid-template-areas:"hero" "next" "duel" "season" "top" "feed" "tribe"}
+.home-grid.hm{gap:22px;grid-template-areas:"season" "hero" "next" "duel" "top" "feed" "tribe"}
 .hm>.hm-season{grid-area:season}.hm>.hm-next{grid-area:next}.hm>.hm-duel{grid-area:duel}.hm>.hm-top{grid-area:top}.hm>.hm-tribe{grid-area:tribe}
 @media (min-width:768px){.home-grid.hm{grid-template-areas:"hero hero" "duel duel" "next season" "feed feed" "top tribe"}}
 @media (min-width:1400px){.home-grid.hm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(330px,.92fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"hero hero season" "next duel duel" "feed feed top" "feed feed tribe"}}

@@ -183,7 +183,6 @@
   .lk-tiles.four>div{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lk-form{grid-template-columns:minmax(0,1fr)}
   .lk-mom{flex-wrap:wrap}.lk-mom>div{flex:1}.lk-chs{width:100%}.lk-ch{flex:1}
-  .lk-bar{bottom:96px}
 }
 @media (max-width:760px){
   .lk{display:block}
@@ -201,7 +200,7 @@
   .lk-line{gap:12px 18px}
   .lk-line:has(.btn,.set-del){flex-wrap:wrap}.lk-line .btn{width:100%}
   .lk-mom>img{width:112px}.lk-mom h3{font-size:18px}
-  .lk-bar{bottom:88px;padding-left:18px;gap:8px 14px}.lk-bar p{font-size:16px}
+  .lk-bar{padding-left:18px;gap:8px 14px}.lk-bar p{font-size:16px}
   .set-dlg-act .btn{width:100%}
 }
 @media (prefers-reduced-motion:no-preference){html:has(.lk-menu){scroll-behavior:smooth}}

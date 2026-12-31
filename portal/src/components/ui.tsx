@@ -128,11 +128,12 @@ export function Groove({ p, tone, thin, label }: { p: number; tone?: "gold" | "e
 /** Rank road: the four ranks with their emblems, names and XP, and where the player is now. */
 export function XpTrack({ xp, player }: { xp: number; player?: Pick<Player, "xp" | "missions" | "sRank"> }) {
   const p = trackPos(xp);
+  const leg = Math.min(2, Math.floor(p * 3 + 1e-6)); // the gap between two badges the player is in
   const cur = rankOf(player ?? { xp, missions: 99, sRank: 9 });
   const curI = RANKS.findIndex((r) => r.key === cur.key);
   const short: Record<string, string> = { elite: "Elite" };
   return (
-    <div className="road" style={{ "--p": p } as CSSProperties}>
+    <div className="road" style={{ "--p": p, "--leg": leg } as CSSProperties}>
       <div className="rail" role="progressbar" aria-label="XP towards Elite Blader" aria-valuemin={0} aria-valuemax={1000} aria-valuenow={Math.min(xp, 1000)} aria-valuetext={`${fmt(xp)} XP, rank ${cur.name}`}>
         <i />
       </div>
@@ -158,7 +159,9 @@ export function XpTrack({ xp, player }: { xp: number; player?: Pick<Player, "xp"
                   Passed
                 </>
               ) : state === "now" ? (
-                "You are here"
+                <>
+                  <span className="wide">You are</span> here
+                </>
               ) : state === "next" ? (
                 "Next"
               ) : (
