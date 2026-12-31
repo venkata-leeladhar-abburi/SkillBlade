@@ -148,7 +148,7 @@
 .lk-ch[data-fixed]{cursor:default;color:var(--fg);background:none;box-shadow:inset 0 0 0 1px var(--rule)}
 
 /* save bar: only there when something changed */
-.lk-bar{position:sticky;z-index:6;bottom:18px;display:flex;align-items:center;gap:10px 24px;min-height:70px;margin-top:-30px;padding:11px 12px 11px 24px;background:#0B0F0D;color:#F5F5F0;box-shadow:0 18px 34px -12px rgba(3,5,4,.55);visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .2s,transform .3s var(--ease),visibility 0s .2s}
+.lk-bar{position:sticky;z-index:6;bottom:calc(18px + var(--dock,0px));display:flex;align-items:center;gap:10px 24px;min-height:70px;margin-top:-30px;padding:11px 12px 11px 24px;background:#0B0F0D;color:#F5F5F0;box-shadow:0 18px 34px -12px rgba(3,5,4,.55);visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .2s,transform .3s var(--ease),visibility 0s .2s}
 .lk-bar[data-show]{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .3s var(--ease)}
 [data-theme="dark"] .lk-bar{background:#1B261F;box-shadow:inset 0 0 0 1px rgba(245,245,240,.22),0 18px 34px -12px #000}
 .lk-bar p{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 18px/1.2 var(--font-label)}
@@ -188,7 +188,7 @@
   .lk{display:block}
   .lk-left{position:static;margin:0 0 26px}.lk-me{position:relative}
   .lk-who{padding:18px 18px 22px}
-  .lk-all{gap:52px}
+  .lk-all{grid-template-columns:minmax(0,1fr);gap:52px}
   .lk-top{margin:0 -16px -26px;padding:0 16px}.lk-menu{gap:22px}
   .lk-sec>header h2{font-size:40px}
   .field[data-big] .lk-in{min-height:72px;font-size:44px;padding:4px 14px}
@@ -200,7 +200,7 @@
   .lk-line{gap:12px 18px}
   .lk-line:has(.btn,.set-del){flex-wrap:wrap}.lk-line .btn{width:100%}
   .lk-mom>img{width:112px}.lk-mom h3{font-size:18px}
-  .lk-bar{padding-left:18px;gap:8px 14px}.lk-bar p{font-size:16px}
+  .lk-bar{bottom:calc(10px + var(--dock,0px));padding-left:18px;gap:8px 14px}.lk-bar p{font-size:16px}
   .set-dlg-act .btn{width:100%}
 }
 @media (prefers-reduced-motion:no-preference){html:has(.lk-menu){scroll-behavior:smooth}}

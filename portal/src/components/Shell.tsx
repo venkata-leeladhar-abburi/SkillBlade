@@ -1,10 +1,11 @@
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ME, SEASON, SUBMISSIONS } from "@/lib/data";
+import { ME, MISSIONS, SEASON, SUBMISSIONS } from "@/lib/data";
 import { fmt, nextRank, rankOf } from "@/lib/rank";
 import { PREVIEW } from "@/lib/preview";
 import type { Role } from "@/lib/types";
+import { Dock } from "./Dock";
 import { XpBar } from "./Meters";
 import { BellLink, NavLinks, type NavItem } from "./NavLinks";
 import { MENU_ID, PhoneMenu } from "./PhoneMenu";
@@ -14,6 +15,9 @@ import { Avatar, College, Icon, RankEmblem, avatarTone } from "./ui";
 const waiting = SUBMISSIONS.filter((s) => s.status === "waiting" && s.judge === "j-1").length;
 const unassigned = SUBMISSIONS.filter((s) => s.status === "waiting" && !s.judge).length;
 
+const running = MISSIONS.find((m) => m.status === "progress");
+
+/** One list per role. The Menu shows all of it; the phone bar shows the first five of `main`. */
 const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; home: string }> = {
   player: {
     home: "/home",
@@ -33,8 +37,8 @@ const NAV: Record<Role, { main: NavItem[]; more?: NavItem[]; home: string }> = {
   judge: {
     home: "/judge",
     main: [
-      { href: "/judge", label: "Judging queue", icon: "judge", count: waiting, exact: true },
-      { href: "/judge/rubric", label: "SB-W100 guide", icon: "scroll" },
+      { href: "/judge", label: "Judging queue", short: "Queue", icon: "judge", count: waiting, exact: true },
+      { href: "/judge/rubric", label: "SB-W100 guide", short: "Guide", icon: "scroll" },
     ],
   },
   admin: {
@@ -170,6 +174,12 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         <main id="main" className="main">
           <div className="page">{children}</div>
         </main>
+        <Dock
+          items={nav.main.slice(0, 5)}
+          label={`${ROLE_LABEL[role]} quick pages`}
+          blade={role === "player" ? "/missions" : undefined}
+          mission={role === "player" && running ? { title: running.title, stage: running.stage ?? 1 } : undefined}
+        />
       </div>
 
       <PhoneMenu />

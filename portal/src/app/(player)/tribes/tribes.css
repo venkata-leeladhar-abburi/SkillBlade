@@ -53,3 +53,9 @@
   .tw-steps li{padding:0 0 20px 18px;border-top:0;border-left:6px solid color-mix(in srgb,var(--fg) 14%,transparent)}.tw-steps li:last-child{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.tw-beast img{transition:none}}
+/* the smallest phones: a narrower flag and a tighter button, so the arrow stays on the card */
+@media (max-width:359px){
+  .tw-card{--fw:44%}
+  .tw-card .tw-in{padding-right:8px}.tw-card[data-t="gold"] .tw-in{padding-left:10px}
+  .tw-card .tw-in .btn.btn-main{--end:32px;padding:0 40px 0 10px!important;font-size:12px;letter-spacing:.01em}
+}

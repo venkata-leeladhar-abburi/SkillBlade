@@ -8,12 +8,14 @@ import type { IconName } from "@/lib/types";
 export interface NavItem {
   href: string;
   label: string;
+  /** a shorter name for the phone bar */
+  short?: string;
   icon: IconName;
   count?: number;
   exact?: boolean;
 }
 
-function isActive(path: string, item: NavItem) {
+export function isActive(path: string, item: NavItem) {
   if (item.exact) return path === item.href;
   return path === item.href || path.startsWith(item.href + "/");
 }

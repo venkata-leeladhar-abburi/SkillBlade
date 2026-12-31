@@ -123,7 +123,7 @@
 }
 
 /* try a move: stays in reach while the halls scroll */
-.rk-try{position:sticky;bottom:16px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 24px;padding:12px 18px 12px 22px;background:var(--color-g800);box-shadow:0 14px 30px rgba(3,5,4,.34)}
+.rk-try{position:sticky;bottom:calc(16px + var(--dock,0px));z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 24px;padding:12px 18px 12px 22px;background:var(--color-g800);box-shadow:0 14px 30px rgba(3,5,4,.34)}
 .rk-you{display:flex;align-items:center;gap:16px;min-width:0}
 .rk-you>b{min-width:62px;font:800 50px/.8 var(--font-display);color:var(--color-au400)}
 .rk-you span{font:500 14.5px/1.35 var(--font-label);color:var(--color-silver)}
@@ -172,7 +172,7 @@
   .hr-val{align-self:start}.hr-who{align-self:start}
   .hr-val>small{display:none}
   .hr-bar{grid-column:3/5;grid-row:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
-  .rk-try{grid-template-columns:minmax(0,1fr);margin:0 -8px;padding:12px 12px 12px;gap:10px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .rk-try{grid-template-columns:minmax(0,1fr);margin:0 -8px;padding:12px 12px 12px;gap:10px;bottom:calc(8px + var(--dock,env(safe-area-inset-bottom)))}
   .rk-you>b{min-width:50px;font-size:40px}.rk-you span{font-size:13.5px}.rk-you strong{font-size:16px}
   .rk-moves{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
   .rk-moves button{min-width:0;padding:7px 8px;min-height:46px}.rk-moves b{font-size:17px}.rk-moves span{font-size:12px;letter-spacing:-.01em}

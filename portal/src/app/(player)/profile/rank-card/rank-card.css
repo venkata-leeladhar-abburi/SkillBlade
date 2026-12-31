@@ -1,5 +1,5 @@
 /* Rank Card page. Everything here is scoped to .rkc so no other screen can change. */
-.main:has(.rkc){padding:0 0 80px}
+.main:has(.rkc){padding:0 0 max(80px,var(--dock,0px))}
 .page:has(.rkc){max-width:none}
 .rkc{
   --rk-ease:cubic-bezier(.16,1,.3,1);

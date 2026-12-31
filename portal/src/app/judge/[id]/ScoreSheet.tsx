@@ -142,7 +142,7 @@ export function ScoreSheet({ kind, xp, published }: Props) {
         </div>
       </Panel>
 
-      <div className="cc sticky bottom-[76px] z-10 lg:bottom-4" aria-live="polite">
+      <div className="cc sticky bottom-3 z-10 lg:bottom-4" aria-live="polite">
         <div className="flex flex-wrap items-center gap-4">
           <div className="min-w-[160px] flex-1">
             <span className="lab">Total</span>

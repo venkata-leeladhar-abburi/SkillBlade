@@ -26,6 +26,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#030504" },
   ],
   colorScheme: "light dark",
+  // lets the phone bar fill the strip under the home indicator; the shell keeps its content inside the safe area
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
